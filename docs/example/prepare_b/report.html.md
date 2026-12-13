@@ -91,7 +91,7 @@ These paired annual values are the inputs to the two fixed-growth assessment cas
 <footer class="report-record">
 ```
 
-[Saved results](report-data.json) · [Run record](record.json) · [Code 5ac9b0b1](https://github.com/kyuhank/fisheries-workflow-assessment-demo/commit/5ac9b0b1e253d193fc16f913578da49d32cac46e) · [Workflow 26bc5f2f](https://github.com/kyuhank/fisheries-workflow-demo/commit/26bc5f2f291366e6d7df92db7824296e6d8ed052) · Image 9dea950a713b.
+[Saved results](report-data.json) · [Run record](record.json) · [Code 5ac9b0b1](https://github.com/kyuhank/fisheries-workflow-assessment-demo/commit/5ac9b0b1e253d193fc16f913578da49d32cac46e) · [Workflow 15ae74db](https://github.com/kyuhank/fisheries-workflow-demo/commit/15ae74db161cb4d648a717dc174813db79eebd9f) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [Source 1](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [Source 2](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

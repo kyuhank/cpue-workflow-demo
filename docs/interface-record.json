@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "operation": "interface-refresh",
-  "interface_source_commit": "26bc5f2f291366e6d7df92db7824296e6d8ed052",
+  "interface_source_commit": "15ae74db161cb4d648a717dc174813db79eebd9f",
   "analysis_reexecuted": false,
   "saved_analysis_execution": {
     "producing_runs": [
       "Run 001"
     ],
-    "saved_state_sha256": "ba682b268ec26816c2acaeb4c88ef431e84a60f06db5a4f9d1f7e7cb0a03599c",
+    "saved_state_sha256": "8651af61b93caa1cf25cc2b3e4b97c139b8b10086d2f336a2df8a42c9bb35825",
     "jobs": [
       "submission",
       "qc",
@@ -33,21 +33,21 @@
       "mse_report"
     ]
   },
-  "saved_build_record_sha256": "46bfe4868cc9a894af2ee820fae071297599cfdd1dc8f64affe7672d1aa530a6",
-  "saved_payload_sha256": "799ea923b19165c6c393e249e0fef4594e883d46c2c7d946c47a145200518caa",
+  "saved_build_record_sha256": "7123cdff2eab2932ef1ef5ceb30e6b3b3dfa11fd8b985bba7074a25de7ca40e0",
+  "saved_payload_sha256": "05be69541323f5418a7d909488445c04ed22e744a8971bd0a7f253b0cd983c26",
   "interface_input_sha256": {
     "app/index.html": "a7e587a2ca80789df138ef960d0a1ce2b8cceb3c97c083a0d5e7ba4f357f332c",
     "app/style.css": "9dad4116dea593d9cefbe7849fdcd07b9fa2d53fd78e011481f24784cb3181a4",
     "app/vendor/sql-wasm-inline.js": "b2e4d04078fbf750e1d8d4b5b1a6e8e704aa770b88ff2a9a424838ba4ae95259",
     "app/cloud.js": "f253bc315b4624b52a9c5a57c691f7d9d445a1e0ebcc96bbdfc2e2a52fa4c414",
     "app/lineage.js": "12b5b17cc3d9ff6c17e9d29d7ba79b398613d89cb651ed192b70e33dc22cbba1",
-    "app/app.js": "da5489d2a7a793375a2d89bbdc802d051d74440ad626c827a060ecea871743c1",
+    "app/app.js": "3b172cb584259d88b3879753e13524491c88caccfa1ba273cb74a75f5955d340",
     "app/record.js": "091ed62b872659c81c3395444eef904c91a51372630b777f3f2716212801ab9d",
     "app/dataview.js": "9aa286478a77d9bbe0cec5653ac739eb97d53ad15a7b4bbded2e4970427914bf",
     "scripts/refresh-interface.py": "1643ad198d4a0e88a271479dedfc117e1902c7984b0afe06023187e8e371fdba"
   },
   "output_sha256": {
-    "docs/index.html": "b820f5f8cffa495f737c99d8c82e9aa78d8db36ec5cc9b409218dda09d36fe6f",
-    "docs/offline.html": "b820f5f8cffa495f737c99d8c82e9aa78d8db36ec5cc9b409218dda09d36fe6f"
+    "docs/index.html": "b8211b465d31369e92e8335046ffe4d8910ebc45c0cf33271a3ed1b329577a74",
+    "docs/offline.html": "b8211b465d31369e92e8335046ffe4d8910ebc45c0cf33271a3ed1b329577a74"
   }
 }
