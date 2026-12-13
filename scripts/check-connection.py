@@ -64,7 +64,7 @@ try:
         }""", CONFIG)
         assert unit.evaluate('sameAttempt && calls.length === 1')
         unit.clock.fast_forward(8001)
-        unit.wait_for_function("window.failure?.includes('8 seconds')")
+        unit.wait_for_function("window.failure?.includes('5 seconds')")
         unit.evaluate("""async () => {
           calls.length = 0;
           window.fetch = async (url, options) => {

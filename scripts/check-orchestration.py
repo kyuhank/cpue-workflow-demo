@@ -306,7 +306,7 @@ with tempfile.TemporaryDirectory() as directory, sync_playwright() as playwright
     assert page.locator('#status-title').inner_text() == 'New settings · previous results kept'
 
     page.locator('#growth-rate').select_option('0.30')
-    assert page.locator('#filter').is_hidden()
+    assert page.locator('#filter').is_visible() and page.locator('#filter').input_value() == '0'
     # An explicit job rerun creates a new producing record even with unchanged settings.
     page.wait_for_function("settings().growth_rate_2 === 0.30")
     previous = page.evaluate('orchestrationRuns.length')

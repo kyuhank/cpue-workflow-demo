@@ -128,7 +128,9 @@ def main():
         assert page.locator('#reset').is_disabled()
         assert page.locator('.workflow-node.complete').count() == 22
         assert page.locator('#download').is_enabled()
-        assert page.locator('#filter').is_hidden()
+        assert page.locator('#filter').is_visible() and page.locator('#filter').input_value() == '0'
+        assert page.locator('#filter option').evaluate_all('options => options.map(option => option.value)') == ['0', '1000000']
+        assert 'fewer than 1 million hooks' in page.locator('#filter-help').inner_text()
         assert page.locator('#snapshot').input_value() == '2021'
         assert page.locator('#snapshot option').all_text_contents() == ['2021', '2022']
         assert 'without rerunning the analyses' in page.locator('#mode-help').inner_text()

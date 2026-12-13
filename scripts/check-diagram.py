@@ -184,13 +184,13 @@ with hosted_docs() as url, sync_playwright() as playwright:
         page.set_viewport_size({'width': width, 'height': 1050})
         page.evaluate('zoom => document.body.style.zoom = zoom', str(zoom))
         for state, activity, label in (
-            ('running', 'rendering', 'Rendering PDF'),
+            ('running', 'rendering', 'Saving results'),
             ('running', 'calculating', 'Calculating'),
             ('running', 'preparing', 'Preparing'),
             ('unconfirmed', '', 'Status unavailable'),
             ('handover', '', 'Awaiting file'),
             ('outdated', '', 'Inputs changed'),
-            ('retained', '', 'Retained'),
+            ('retained', '', 'Kept'),
             ('waiting', '', 'Waiting'),
         ):
             page.evaluate("""({state, activity}) => {
@@ -229,7 +229,7 @@ with hosted_docs() as url, sync_playwright() as playwright:
                 return problems;
             }""", label)
             assert not problems, (width, zoom, label, problems)
-            if args.screenshots and label == 'Rendering PDF':
+            if args.screenshots and label == 'Saving results':
                 args.screenshots.mkdir(parents=True, exist_ok=True)
                 page.screenshot(path=str(args.screenshots / f'workflow-{width}-{zoom}.png'), full_page=True)
             page.locator('[data-tab="jobs"]').click()
@@ -250,7 +250,7 @@ with hosted_docs() as url, sync_playwright() as playwright:
                 return problems;
             }""")
             assert not problems, (width, zoom, label, problems)
-            if args.screenshots and label == 'Rendering PDF':
+            if args.screenshots and label == 'Saving results':
                 page.screenshot(path=str(args.screenshots / f'jobs-{width}-{zoom}.png'), full_page=True)
             live_checks.append({'viewport': width, 'zoom': zoom, 'state': label, 'nodes': 22})
     assert not errors, errors

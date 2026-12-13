@@ -239,7 +239,7 @@ def main():
           selectJob('cpue_summary'); await refreshPlan();
         }""", baseline)
         expect_plan(page, 'cpue_summary', CPUE_SUMMARY)
-        assert page.locator('#filter').is_hidden()
+        assert page.locator('#filter').is_visible() and page.locator('#filter').input_value() == '0'
         page.locator('#snapshot').select_option('2022')
         page.locator('#growth-rate').select_option('0.35')
         expect_plan(page, 'submission', JOBS)
