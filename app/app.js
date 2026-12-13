@@ -1169,7 +1169,7 @@ function render() {
     $("reuse-message").textContent = "";
   } else if (plan) {
     $("completion").textContent = completedRun
-      ? `${completedRun.run.length} rerun · ${completedRun.retained.length} kept`
+      ? `${completedRun.run.length} completed · ${completedRun.retained.length} kept`
       : busy ? `${plan.run.filter((key) => states[key] === "complete").length} / ${plan.run.length} complete · ${plan.retained.length} kept`
       : `${plan.run.length} jobs to run · ${plan.retained.length} kept`;
     const parentNames = byKey[start].parents.filter((key) =>
@@ -1408,7 +1408,7 @@ $("run").onclick = async () => {
       "Results are ready",
       `${result.run.length} ${
         result.run.length === 1 ? "job" : "jobs"
-      } rerun · ${result.retained.length} kept unchanged. Open a job to see its output.`,
+      } completed · ${result.retained.length} kept unchanged. Open a job to see its output.`,
     );
     nextStepAfterRun = result;
     await refreshPlan();
@@ -1705,12 +1705,12 @@ function displayOutput(title, output, kind = "Job output") {
     $("output-frame").src = outputPdfUrl;
     $("open-output-pdf").href = outputPdfUrl;
     $("open-output-pdf").hidden = false;
-    $("save-output").textContent = "Download PDF";
+    $("save-output").textContent = "Save PDF";
   } else {
     $("output-frame").removeAttribute("src");
     $("output-frame").setAttribute("sandbox", "allow-same-origin");
     $("output-frame").srcdoc = output.html.replace(/<body\b/i, reportStyle + "<body");
-    $("save-output").textContent = "Download HTML";
+    $("save-output").textContent = "Save HTML";
   }
   $("output-frame").hidden = false;
   $("output-json").hidden = true;
