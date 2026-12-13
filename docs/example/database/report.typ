@@ -444,7 +444,7 @@ The saved SQLite snapshot contains fishing records and annual removals. Extracti
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: #NormalTok("report-data.json"); · #NormalTok("record.json"); · #link("https://github.com/kyuhank/fisheries-workflow-cpue-demo/commit/a4fe358e1ca4400556ca7ca9ec14af098e9ea61d")[Code a4fe358e] · #link("https://github.com/kyuhank/fisheries-workflow-demo/commit/2afe2f496bf75dbc9b54410f250405c6f07ad910")[Workflow 2afe2f49] · Image 9dea950a713b.
+Saved files: #NormalTok("report-data.json"); · #NormalTok("record.json"); · #link("https://github.com/kyuhank/fisheries-workflow-cpue-demo/commit/a4fe358e1ca4400556ca7ca9ec14af098e9ea61d")[Code a4fe358e] · #link("https://github.com/kyuhank/fisheries-workflow-demo/commit/26bc5f2f291366e6d7df92db7824296e6d8ed052")[Workflow 26bc5f2f] · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[Source 1] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[Source 2].
 

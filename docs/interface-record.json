@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "operation": "interface-refresh",
-  "interface_source_commit": "bfdbdb95004fb95ddc9c9d79d741c8b766cb9f66",
+  "interface_source_commit": "26bc5f2f291366e6d7df92db7824296e6d8ed052",
   "analysis_reexecuted": false,
   "saved_analysis_execution": {
     "producing_runs": [
       "Run 001"
     ],
-    "saved_state_sha256": "538a0d47701b704004a034409f42395460d4fc0fc994b9b27ff3371ebc3c20a7",
+    "saved_state_sha256": "ba682b268ec26816c2acaeb4c88ef431e84a60f06db5a4f9d1f7e7cb0a03599c",
     "jobs": [
       "submission",
       "qc",
@@ -33,21 +33,21 @@
       "mse_report"
     ]
   },
-  "saved_build_record_sha256": "23923702915e9c27c45a59e674d9f3114179ad34ecb7ccda16a40421a60806b5",
-  "saved_payload_sha256": "9bd82e052527e479b5249d53951963af52d267644680bd6d05ce71de1a95651c",
+  "saved_build_record_sha256": "46bfe4868cc9a894af2ee820fae071297599cfdd1dc8f64affe7672d1aa530a6",
+  "saved_payload_sha256": "799ea923b19165c6c393e249e0fef4594e883d46c2c7d946c47a145200518caa",
   "interface_input_sha256": {
     "app/index.html": "a7e587a2ca80789df138ef960d0a1ce2b8cceb3c97c083a0d5e7ba4f357f332c",
     "app/style.css": "9dad4116dea593d9cefbe7849fdcd07b9fa2d53fd78e011481f24784cb3181a4",
     "app/vendor/sql-wasm-inline.js": "b2e4d04078fbf750e1d8d4b5b1a6e8e704aa770b88ff2a9a424838ba4ae95259",
     "app/cloud.js": "f253bc315b4624b52a9c5a57c691f7d9d445a1e0ebcc96bbdfc2e2a52fa4c414",
     "app/lineage.js": "12b5b17cc3d9ff6c17e9d29d7ba79b398613d89cb651ed192b70e33dc22cbba1",
-    "app/app.js": "27f095c56592308a117b690bc9304b23d18346c08c3fdd8df1bf9c3f307160dd",
+    "app/app.js": "da5489d2a7a793375a2d89bbdc802d051d74440ad626c827a060ecea871743c1",
     "app/record.js": "091ed62b872659c81c3395444eef904c91a51372630b777f3f2716212801ab9d",
     "app/dataview.js": "9aa286478a77d9bbe0cec5653ac739eb97d53ad15a7b4bbded2e4970427914bf",
     "scripts/refresh-interface.py": "1643ad198d4a0e88a271479dedfc117e1902c7984b0afe06023187e8e371fdba"
   },
   "output_sha256": {
-    "docs/index.html": "f9c3c9939d1c79172bb20ba9c4bf50760ca6d047062e022c563e026f9a89e1ce",
-    "docs/offline.html": "f9c3c9939d1c79172bb20ba9c4bf50760ca6d047062e022c563e026f9a89e1ce"
+    "docs/index.html": "b820f5f8cffa495f737c99d8c82e9aa78d8db36ec5cc9b409218dda09d36fe6f",
+    "docs/offline.html": "b820f5f8cffa495f737c99d8c82e9aa78d8db36ec5cc9b409218dda09d36fe6f"
   }
 }

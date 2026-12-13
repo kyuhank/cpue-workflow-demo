@@ -87,7 +87,7 @@ Sets up the management trials from the fitted assessment cases.
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
 ```
 
-Saved files: `report-data.json` · `record.json` · [Code 467732d2](https://github.com/kyuhank/fisheries-workflow-mse-demo/commit/467732d2cc35fec9dcefda2cb54144e3ac37310d) · [Workflow 2afe2f49](https://github.com/kyuhank/fisheries-workflow-demo/commit/2afe2f496bf75dbc9b54410f250405c6f07ad910) · Image 9dea950a713b.
+Saved files: `report-data.json` · `record.json` · [Code 467732d2](https://github.com/kyuhank/fisheries-workflow-mse-demo/commit/467732d2cc35fec9dcefda2cb54144e3ac37310d) · [Workflow 26bc5f2f](https://github.com/kyuhank/fisheries-workflow-demo/commit/26bc5f2f291366e6d7df92db7824296e6d8ed052) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [Source 1](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [Source 2](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 
