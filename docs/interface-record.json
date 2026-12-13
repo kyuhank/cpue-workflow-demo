@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "operation": "interface-refresh",
+  "interface_source_commit": "d269136f399b6c5e03e1d06f11a4fdae1de3efe6",
+  "analysis_reexecuted": false,
+  "saved_analysis_execution": {
+    "producing_runs": [
+      "Run 001"
+    ],
+    "saved_state_sha256": "de72738e6717136ff87df20e35ab48f314fdcb245d196e98d7921074461335ef",
+    "jobs": [
+      "submission",
+      "qc",
+      "database",
+      "extract",
+      "cpue_a",
+      "cpue_b",
+      "cpue_summary",
+      "cpue_report",
+      "prepare_a",
+      "prepare_b",
+      "assessment_a1",
+      "assessment_a2",
+      "assessment_b1",
+      "assessment_b2",
+      "assessment_summary",
+      "assessment_report",
+      "mse_prepare",
+      "mse_constant",
+      "mse_index",
+      "mse_buffered",
+      "mse_summary",
+      "mse_report"
+    ]
+  },
+  "saved_build_record_sha256": "8eb6e9353e8522264d4974557bed164582966c0a1ff187124502a21b553c33df",
+  "saved_payload_sha256": "4de1248fa2f932a12467ad6608e211aac6638bda552fd8690b983ed16d291cfc",
+  "interface_input_sha256": {
+    "app/index.html": "8dd1581e8f3ed396847052f3a66262c18a713eeca77a8712b693f4ca721885e2",
+    "app/style.css": "9dad4116dea593d9cefbe7849fdcd07b9fa2d53fd78e011481f24784cb3181a4",
+    "app/vendor/sql-wasm-inline.js": "b2e4d04078fbf750e1d8d4b5b1a6e8e704aa770b88ff2a9a424838ba4ae95259",
+    "app/cloud.js": "f253bc315b4624b52a9c5a57c691f7d9d445a1e0ebcc96bbdfc2e2a52fa4c414",
+    "app/lineage.js": "12b5b17cc3d9ff6c17e9d29d7ba79b398613d89cb651ed192b70e33dc22cbba1",
+    "app/app.js": "336edb5d695a63cd500f71edd0eada2f07f3a3aea7c771f6ffabc05387812bb2",
+    "app/record.js": "091ed62b872659c81c3395444eef904c91a51372630b777f3f2716212801ab9d",
+    "app/dataview.js": "9aa286478a77d9bbe0cec5653ac739eb97d53ad15a7b4bbded2e4970427914bf",
+    "scripts/refresh-interface.py": "1643ad198d4a0e88a271479dedfc117e1902c7984b0afe06023187e8e371fdba"
+  },
+  "output_sha256": {
+    "docs/index.html": "d3dd636317f9ab2ec8dd152fa12b5c6f88200810a3e49eefd87ad02f659908f5",
+    "docs/offline.html": "d3dd636317f9ab2ec8dd152fa12b5c6f88200810a3e49eefd87ad02f659908f5"
+  }
+}

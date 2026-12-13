@@ -424,8 +424,6 @@
 <data-submission>
 #strong[Data provider] · Run 001 · Years 2000--2021
 
-Calculation finished (container exit 0).
-
 #table(
   columns: 4,
   align: (left,left,left,left,),
@@ -437,6 +435,6 @@ Calculation finished (container exit 0).
 
 #horizontalrule
 
-Saved files: #NormalTok("report-data.json"); · #NormalTok("record.json"); · #link("https://github.com/kyuhank/fisheries-workflow-cpue-demo/commit/7d17fc5962466cdabc27d17e004bed87136b38bc")[Code 7d17fc59] · #link("https://github.com/kyuhank/fisheries-workflow-demo/commit/2a8dc292696fa42866b1f28139c23510dc75f140")[Workflow 2a8dc292] · Image 9dea950a713b.
+Saved files: #NormalTok("report-data.json"); · #NormalTok("record.json"); · #link("https://github.com/kyuhank/fisheries-workflow-cpue-demo/commit/7d17fc5962466cdabc27d17e004bed87136b38bc")[Code 7d17fc59] · #link("https://github.com/kyuhank/fisheries-workflow-demo/commit/0a9e48765626e08f5e8f7cc145f73ac59a3364f9")[Workflow 0a9e4876] · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[Source 1] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[Source 2].
