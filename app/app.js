@@ -1176,7 +1176,7 @@ function render() {
       plan.retained.includes(key)
     ).map((key) => `${byKey[key].title} (${records[key]?.run_id})`);
     $("reuse-message").textContent = parentNames.length
-      ? "Uses kept inputs: " + parentNames.join(" · ")
+      ? "Uses saved inputs: " + parentNames.join(" · ")
       : plan.retained.length
       ? "Other results are kept."
       : "";
@@ -1724,7 +1724,7 @@ function displayOutput(title, output, kind = "Job output") {
   });
   $("output-dialog").showModal();
   // Data jobs open on their tables; the PDF stays one click away.
-  if (dataJob) document.querySelector('[data-output="table"]').click();
+  // The PDF opens first; the Data view tab beside it opens the saved database.
 }
 async function openOutput(key) {
   if (!records[key]) {
