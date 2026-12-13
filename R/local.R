@@ -91,7 +91,7 @@ local_settings <- function(backend, body) {
       !all(keys %in% allowed) || ('mse_buffer' %in% keys && !'mse' %in% keys))
     local_error('Select the supplied demonstration settings.')
   member <- function(value, choices) is.numeric(value) && length(value) == 1L && is.finite(value) && value %in% choices
-  if (!member(settings$last_year, c(2021, 2022)) || !member(settings$min_hooks_a, c(0, 1200)) ||
+  if (!member(settings$last_year, c(2021, 2022)) || !member(settings$min_hooks_a, c(0, 1000000)) ||
       !member(settings$growth_rate_2, c(.25, .30, .35)) ||
       ('mse' %in% keys && (!is.logical(settings$mse) || length(settings$mse) != 1L || is.na(settings$mse))) ||
       ('mse_buffer' %in% keys && !member(settings$mse_buffer, c(.6, .8, 1))) ||

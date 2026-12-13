@@ -11,7 +11,7 @@ const publicExample = payload.cloud?.data_kind === "public-wcpfc-albacore" ||
 if (publicExample) {
   document.querySelector(".intro").textContent =
     "Fiji longline albacore · public WCPFC aggregated data · CPUE → assessment → MSE.";
-  $("filter-help").textContent = "Drops records under 1,200 hooks; none in this public data.";
+  $("filter-help").textContent = "Drops year-area-quarter cells with fewer than 1 million hooks: 5 of the 132 cells to 2021.";
 }
 let planVersion = 0,
   jobs = payload.jobs,
@@ -1438,7 +1438,7 @@ $("handover").onchange = () => {
   render();
 };
 $("revise-cpue").onclick = () => {
-  $("filter").value = $("filter").value === "0" ? "1200" : "0";
+  $("filter").value = $("filter").value === "0" ? "1000000" : "0";
   status(
     "",
     "CPUE A needs an update",

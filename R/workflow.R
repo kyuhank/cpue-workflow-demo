@@ -111,7 +111,7 @@ workflow_configure <- function(workflow, settings) {
   member <- function(value, choices) is.numeric(value) && length(value) == 1L && is.finite(value) && value %in% choices
   if (!setequal(names(candidate), names(workflow$config$defaults))) stop("Unknown analysis setting")
   if (!member(candidate$last_year, 2021:2024)) stop("Select a supplied data snapshot")
-  if (!member(candidate$min_hooks_a, c(0, 1200))) stop("Select a supplied CPUE filter")
+  if (!member(candidate$min_hooks_a, c(0, 1000000))) stop("Select a supplied CPUE filter")
   if (!member(candidate$growth_rate_2, c(0.25, 0.30, 0.35))) stop("Select a supplied growth setting")
   if (!is.logical(candidate$mse) || length(candidate$mse) != 1L || is.na(candidate$mse)) stop("Select whether to include MSE")
   if (!member(candidate$mse_buffer, c(0.6, 0.8, 1))) stop("Select a supplied MSE catch buffer")

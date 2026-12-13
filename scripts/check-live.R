@@ -105,7 +105,7 @@ live_case <- function(name, config, previous = NULL, connect = FALSE) {
   start <- "submission"; scope <- "workflow"; handover <- "connected"
   if (name == "growthupdate") { settings$growth_rate_2 <- if (settings$growth_rate_2 == .35) .30 else .35; start <- "assessment_report"; handover <- "manual" }
   if (name == "msebuffer") { settings$mse_buffer <- if (settings$mse_buffer == .6) .8 else .6; start <- "mse_report" }
-  if (name == "cpue-update") { settings$min_hooks_a <- if (settings$min_hooks_a == 0) 1200 else 0; start <- "cpue_a"; handover <- "manual" }
+  if (name == "cpue-update") { settings$min_hooks_a <- if (settings$min_hooks_a == 0) 1000000 else 0; start <- "cpue_a"; handover <- "manual" }
   if (name == "jobscope") { start <- "cpue_a"; scope <- "job" }
   live_assert(name %in% c("baseline", "growthupdate", "msebuffer", "cpue-update", "jobscope"), "Unknown Live case")
   changed <- if (fresh) keys else keys[!vapply(keys, function(key)

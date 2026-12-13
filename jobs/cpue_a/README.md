@@ -10,7 +10,7 @@ Estimate annual CPUE with a quasipoisson GLM adjusting for year and cell–quart
 
 **Settings:** `min_hooks_a`, recorded as `min_hooks` (default: 0).
 
-Use a log(hooks / 1000) offset. Predict each supported stratum at 1,000 hooks and average on the response scale with equal fixed weights; divide by the first-year mean. The existing 1,200-hook filter excludes no public rows and is hidden in the public-data app. Synthetic fixtures retain the vessel-effect Poisson example.
+Use a log(hooks / 1000) offset. Predict each supported stratum at 1,000 hooks and average on the response scale with equal fixed weights; divide by the first-year mean. With the effort filter on (`min_hooks_a` = 1,000,000), year-area-quarter cells with fewer than 1 million hooks are dropped before the fit: 5 of the 132 public cells to 2021. Every year and stratum keeps at least one cell. Synthetic fixtures retain the vessel-effect Poisson example.
 
 From the repository root, run this job and prepare any required inputs:
 
