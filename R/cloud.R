@@ -176,11 +176,13 @@ cloud_flush <- function(delivery, required = FALSE) cloud_queue_lock(delivery, f
 cloud_pending <- function(delivery) cloud_queue_lock(delivery, function() json_read(delivery$path)$pending)
 
 # The checkpoint is opaque to the service. One compressed stream avoids repeating
-# the same analysis records across individually compressed files.
+# the same analysis records across individually compressed files. FWCP4 uses xz:
+# its large window finds records repeated across jobs (FWCP3 bzip2 cannot), which
+# keeps the finish payload under the service limit. FWCP2/3 remain readable.
 cloud_checkpoint_limits <- function() list(compressed = 12000000L, json = 96000000L,
   files = 4096L, file = 8000000L, total = 64000000L)
-cloud_checkpoint_magic <- function(version = 3L) {
-  if (!version %in% c(2L, 3L)) stop("Unknown preserved checkpoint version")
+cloud_checkpoint_magic <- function(version = 4L) {
+  if (!version %in% c(2L, 3L, 4L)) stop("Unknown preserved checkpoint version")
   charToRaw(paste0("FWCP", version, "\n"))
 }
 cloud_checkpoint_name <- function(name) {
@@ -196,8 +198,19 @@ cloud_checkpoint_gzip <- function(bytes) {
   tryCatch(writeBin(bytes, connection), finally = close(connection))
   cloud_bytes(path)
 }
-cloud_checkpoint_json <- function(bytes, limit, version = 3L) {
-  if (version == 3L) {
+cloud_checkpoint_json <- function(bytes, limit, version = 4L) {
+  if (version == 4L) {
+    if (length(bytes) < 32L || !identical(bytes[1:6], as.raw(c(253, 55, 122, 88, 90, 0))))
+      stop("Invalid preserved checkpoint compression")
+    path <- tempfile(fileext = ".xz"); on.exit(unlink(path), add = TRUE)
+    writeBin(bytes, path); connection <- xzfile(path, "rb")
+    # liblzma reports truncated or corrupt streams and failed integrity checks as
+    # warnings or errors; either rejects the checkpoint.
+    corrupt <- function(condition) stop("Invalid preserved checkpoint compression checksum")
+    expanded <- tryCatch(readBin(connection, "raw", n = limit + 1L),
+      warning = corrupt, error = corrupt, finally = close(connection))
+    if (length(expanded) > limit) stop("Preserved checkpoint exceeds the expanded size limit")
+  } else if (version == 3L) {
     if (length(bytes) < 14L || !identical(bytes[1:4], charToRaw("BZh9")))
       stop("Invalid preserved checkpoint compression")
     path <- tempfile(fileext = ".bz2"); on.exit(unlink(path), add = TRUE)
@@ -246,9 +259,9 @@ cloud_restore <- function(encoded, directory) {
   bytes <- cloud_base64(encoded)
   if (length(bytes) > limits$compressed + length(magic)) stop("Preserved checkpoint exceeds the compressed size limit")
   files <- list()
-  version <- if (length(bytes) >= length(magic) && identical(head(bytes, length(magic)), magic)) 3L
-    else if (length(bytes) >= length(magic) && identical(head(bytes, length(magic)), cloud_checkpoint_magic(2L))) 2L
-    else NULL
+  version <- NULL
+  for (candidate in 4:2) if (length(bytes) >= length(magic) &&
+      identical(head(bytes, length(magic)), cloud_checkpoint_magic(candidate))) { version <- candidate; break }
   if (!is.null(version)) {
     compressed <- bytes[-seq_along(magic)]
     if (length(compressed) > limits$compressed) stop("Preserved checkpoint exceeds the compressed size limit")
@@ -261,7 +274,7 @@ cloud_restore <- function(encoded, directory) {
       member <- members[[name]]
       encoding <- setdiff(names(member), "sha256")
       if (!is.list(member) || length(member) != 2L || length(encoding) != 1L ||
-          !encoding %in% c("content_base64", if (version == 3L) "content_utf8") ||
+          !encoding %in% c("content_base64", if (version >= 3L) "content_utf8") ||
           !is.character(member$sha256) || length(member$sha256) != 1L || is.na(member$sha256) ||
           !grepl("^[a-f0-9]{64}$", member$sha256) || !is.character(member[[encoding]]) ||
           length(member[[encoding]]) != 1L || is.na(member[[encoding]]))
@@ -370,7 +383,7 @@ cloud_checkpoint <- function(directory) {
   }
   bytes <- charToRaw(json_encode(files))
   if (length(bytes) > limits$json) stop("Preserved checkpoint exceeds the expanded size limit")
-  compressed <- memCompress(bytes, "bzip2")
+  compressed <- memCompress(bytes, "xz")
   if (length(compressed) > limits$compressed) stop("Preserved checkpoint exceeds the compressed size limit")
   cloud_base64_encode(c(cloud_checkpoint_magic(), compressed))
 }
@@ -393,6 +406,20 @@ cloud_host_software <- function() {
   packages <- c("jsonlite", "digest", "DBI", "RSQLite")
   list(R = R.version.string, platform = R.version$platform,
        packages = setNames(lapply(packages, function(package) as.character(utils::packageVersion(package))), packages))
+}
+# The service keeps the whole finish body, so its size is checked by a fixture test.
+# Hosted bundles link their interface page to the reports and sql.js already in the
+# ZIP instead of embedding second copies; the checkpoint holds the same reports.
+cloud_finish_body <- function(runner, directory, root, result, error, pending_events) {
+  bundle <- tempfile(fileext = ".zip"); original <- tempfile(fileext = ".zip")
+  on.exit(unlink(c(bundle, original)), add = TRUE)
+  workflow_bundle(runner, original)
+  source(file.path(root, "scripts/release.R"), local = TRUE)
+  release_saved_bundle(original, bundle, json_read(file.path(root, "build-info.json"))$version, linked = TRUE)
+  list(operation_id = cloud_uuid(), checkpoint = cloud_checkpoint(directory),
+    bundle = cloud_base64_encode(cloud_bytes(bundle)), state = workflow_state(runner),
+    result = if (is.list(result)) result[setdiff(names(result), "jobs")] else result,
+    error = error, pending_events = pending_events)
 }
 cloud_run <- function(client, directory = file.path(tempdir(), "paper-results"), source_lock = "source-lock.json") {
   context <- cloud_api(client, "context"); cloud_restore(context$checkpoint, directory)
@@ -441,15 +468,7 @@ cloud_run <- function(client, directory = file.path(tempdir(), "paper-results"),
   result <- NULL; error <- NULL
   tryCatch({ result <- workflow_run(runner, context$start_job, context$scope %||% "workflow") },
     error = function(caught) error <<- conditionMessage(caught))
-  bundle <- tempfile(fileext = ".zip"); original <- tempfile(fileext = ".zip")
-  on.exit(unlink(c(bundle, original)), add = TRUE)
-  workflow_bundle(runner, original)
-  source(file.path(root, "scripts/release.R"), local = TRUE)
-  release_saved_bundle(original, bundle, json_read(file.path(root, "build-info.json"))$version)
-  body <- list(operation_id = cloud_uuid(), checkpoint = cloud_checkpoint(directory),
-    bundle = cloud_base64_encode(cloud_bytes(bundle)), state = workflow_state(runner),
-    result = if (is.list(result)) result[setdiff(names(result), "jobs")] else result,
-    error = error, pending_events = cloud_pending(delivery))
+  body <- cloud_finish_body(runner, directory, root, result, error, cloud_pending(delivery))
   # Preserve the exact payload locally if an uncertain service response exhausts retries.
   json_write(body, file.path(dirname(delivery$path), "finish.json"))
   cloud_api(client, "finish", body)

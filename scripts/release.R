@@ -64,8 +64,11 @@ release_values <- function(root, state) {
   }
   values
 }
-release_interface <- function(root, state, values = NULL, bundle = NULL, snapshot = NULL) {
+release_interface <- function(root, state, values = NULL, bundle = NULL, snapshot = NULL, linked = FALSE) {
   # Raw interface sources are preserved once. Archive pages contain no ZIP payload.
+  # A linked archive page (hosted downloads) opens reports from reference/ and loads
+  # sql.js from app/vendor/ instead of carrying second copies of those bytes.
+  if (linked && !is.null(bundle)) stop("Only archive pages can link their reports")
   files <- c("app/index.html", "app/style.css", "app/cloud.js", "app/lineage.js", "app/app.js", "app/record.js",
     "app/diagram.json", "workflow/jobs.json", "THIRD_PARTY.md", "LICENSE")
   # The data view is optional: bundles saved before 1.14.0 do not contain it.
@@ -112,28 +115,42 @@ release_interface <- function(root, state, values = NULL, bundle = NULL, snapsho
   # Archive views use the embedded PDFs. Original HTML stays in reference/.
   if (is.null(bundle)) saved$outputs <- lapply(saved$outputs, function(value) {
     value$html <- NULL
+    if (linked) {
+      value$pdf_base64 <- NULL
+      value$pdf_href <- paste0("reference/", value$record$job, "/report.pdf")
+    }
     value
   })
+  if (linked && !setequal(vapply(saved$outputs, function(value) value$record$job, character(1)), names(saved$outputs)))
+    stop("Linked interface output belongs to another job")
   example <- values$assessment_report
   payload <- list(cloud = cloud, jobs = unname(jobs), diagram = diagram, saved = saved,
-    example = if (is.null(bundle)) NULL else example$html %||% NULL, example_pdf_base64 = example$pdf_base64 %||% NULL,
+    example = if (is.null(bundle)) NULL else example$html %||% NULL, example_pdf_base64 = if (linked) NULL else example$pdf_base64 %||% NULL,
     example_pdf_sha256 = example$record$outputs[["report.pdf"]] %||% NULL,
     notices = paste(release_text(file.path(root, "THIRD_PARTY.md")), release_text(file.path(root, "LICENSE")), sep = "\n\n"),
     version = if (file.exists(file.path(root, "build-info.json"))) json_read(file.path(root, "build-info.json"))$version else NULL,
     calculationBackend = "container", offlineMode = "saved")
   template <- gsub("/*__WORKER__*/", "", release_text(file.path(root, "app/index.html")), fixed = TRUE)
+  if (linked && length(data_view)) {
+    inline <- "<script>\\s*/\\*__SQLJS__\\*/\\s*</script>"
+    if (length(gregexpr(inline, template, perl = TRUE)[[1L]]) != 1L || !grepl(inline, template, perl = TRUE)) stop("Missing raw interface placeholder: SQLJS")
+    template <- sub(inline, '<script src="app/vendor/sql-wasm-inline.js"></script>', template, perl = TRUE)
+  }
   inserts <- list(CSS = release_text(file.path(root, "app/style.css")),
-    SQLJS = if (length(data_view)) release_text(file.path(root, "app/vendor/sql-wasm-inline.js")) else "",
+    SQLJS = if (length(data_view) && !linked) release_text(file.path(root, "app/vendor/sql-wasm-inline.js")) else "",
     APP = paste(vapply(c("cloud.js", "lineage.js", "app.js", "record.js", if (length(data_view)) "dataview.js"), function(name) release_text(file.path(root, "app", name)), character(1)), collapse = "\n"),
     PAYLOAD = gsub("</", "<\\/", json_encode(payload), fixed = TRUE))
+  if (linked && length(data_view)) inserts$SQLJS <- NULL
   for (name in names(inserts)) {
     marker <- paste0("/*__", name, "__*/")
     if (!grepl(marker, template, fixed = TRUE)) stop("Missing raw interface placeholder: ", name)
     template <- gsub(marker, inserts[[name]], template, fixed = TRUE)
   }
-  list(html = template, payload = payload, receipt = list(schema_version = 1L,
+  receipt <- list(schema_version = 1L,
     source_files = hashes, saved_state_sha256 = value_sha256(state), saved_state_encoding = "sorted-json-r-v1", bundle_embedded = !is.null(bundle), html_embedded = !is.null(bundle),
-    output_sha256 = digest::digest(charToRaw(paste0(template, "\n")), algo = "sha256", serialize = FALSE)))
+    output_sha256 = digest::digest(charToRaw(paste0(template, "\n")), algo = "sha256", serialize = FALSE))
+  if (linked) receipt$outputs_linked <- TRUE
+  list(html = template, payload = payload, receipt = receipt)
 }
 release_data_page <- function(source, root, docs) {
   data <- file.path(docs, "data"); dir.create(data, recursive = TRUE, showWarnings = FALSE)
@@ -185,7 +202,7 @@ release_archive_interface <- function(stage, interface) {
   writeLines('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html"><title>Saved workflow</title><a href="index.html">Open the saved workflow</a>', file.path(stage, "offline.html"), useBytes = TRUE)
   json_write(interface$receipt, file.path(stage, "INTERFACE.json"))
 }
-release_saved_bundle <- function(archive, destination, version) {
+release_saved_bundle <- function(archive, destination, version, linked = FALSE) {
   stage <- tempfile("saved-reader-"); dir.create(stage); on.exit(unlink(stage, recursive = TRUE), add = TRUE)
   release_unpack(archive, stage)
   original <- json_read(file.path(stage, "SHA256SUMS.json"))
@@ -193,7 +210,7 @@ release_saved_bundle <- function(archive, destination, version) {
   if (!all(required %in% names(original))) stop("Saved R bundle lacks its execution closure")
   if (any(grepl("^(docs|dist)/|(^|/)(saved-bundle|fisheries-workflow[^/]*)\\.zip$", names(original)))) stop("Source bundle contains a previous built release")
   release_readers(stage, version)
-  interface <- release_interface(stage, json_read(file.path(stage, "reference/state.json")))
+  interface <- release_interface(stage, json_read(file.path(stage, "reference/state.json")), linked = linked)
   release_archive_interface(stage, interface)
   public_source <- file.path(stage, "data/public-source.json")
   if (file.exists(public_source)) release_data_page(json_read(public_source), stage, stage)

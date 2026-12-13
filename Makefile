@@ -61,6 +61,7 @@ check:
 	@Rscript --vanilla tests-r/test-cloud.R
 	@Rscript --vanilla tests-r/test-local.R
 	@Rscript --vanilla tests-r/test-release.R
+	@Rscript --vanilla tests-r/test-payload.R
 
 site:
 	@Rscript --vanilla scripts/build-site.R --output "$$OUTPUT"

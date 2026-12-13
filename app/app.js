@@ -1646,6 +1646,7 @@ function clearOutputPdf() {
   outputPdfBytes = null;
   $("open-output-pdf").hidden = true;
   $("open-output-pdf").removeAttribute("href");
+  $("save-output").hidden = false;
 }
 async function verifyOutputPdf(output) {
   const expected = output.pdf_sha256 || output.record?.outputs?.["report.pdf"];
@@ -1697,7 +1698,17 @@ function displayOutput(title, output, kind = "Job output") {
     .page-columns{display:block!important}
     main.content{min-width:0;max-width:100%;width:auto!important}
   }</style>`;
-  if (pdf) {
+  // Hosted downloads link to their reference/ PDFs instead of embedding copies.
+  const pdfHref = !pdf && typeof output.pdf_href === "string" &&
+    /^reference\/[a-z0-9_]+\/report\.pdf$/.test(output.pdf_href) ? output.pdf_href : null;
+  if (pdfHref) {
+    $("output-frame").removeAttribute("srcdoc");
+    $("output-frame").removeAttribute("sandbox");
+    $("output-frame").src = pdfHref;
+    $("open-output-pdf").href = pdfHref;
+    $("open-output-pdf").hidden = false;
+    $("save-output").hidden = true;
+  } else if (pdf) {
     outputPdfBytes = pdf;
     outputPdfUrl = URL.createObjectURL(new Blob([pdf], { type: "application/pdf" }));
     $("output-frame").removeAttribute("srcdoc");
@@ -1786,7 +1797,7 @@ function openHeaderReport(key, title) {
     return;
   }
   return displayPreservedOutput(title, {
-    html: saved.html, pdf_base64: saved.pdf_base64,
+    html: saved.html, pdf_base64: saved.pdf_base64, pdf_href: saved.pdf_href,
     pdf_sha256: saved.record.outputs["report.pdf"],
   });
 }

@@ -145,8 +145,8 @@ check('parent and forked child share one ordered queue', {
 })
 checkpoint_member <- function(bytes) list(sha256 = digest::digest(bytes, algo = 'sha256', serialize = FALSE),
   content_base64 = cloud_base64_encode(bytes))
-checkpoint_map <- function(value) cloud_base64_encode(c(cloud_checkpoint_magic(), memCompress(charToRaw(json_encode(value)), 'bzip2')))
-checkpoint_text <- function(value) cloud_base64_encode(c(cloud_checkpoint_magic(), memCompress(charToRaw(value), 'bzip2')))
+checkpoint_map <- function(value) cloud_base64_encode(c(cloud_checkpoint_magic(), memCompress(charToRaw(json_encode(value)), 'xz')))
+checkpoint_text <- function(value) cloud_base64_encode(c(cloud_checkpoint_magic(), memCompress(charToRaw(value), 'xz')))
 with_checkpoint_limits <- function(changes, action) {
   original <- cloud_checkpoint_limits
   limits <- modifyList(original(), changes)
@@ -240,6 +240,13 @@ check('checkpoint enforces compressed, expanded, file-count and file-size bounds
   with_checkpoint_limits(list(json = 20L), reject(cloud_checkpoint(directory), 'expanded size limit'))
   with_checkpoint_limits(list(compressed = 10L), reject(cloud_checkpoint(directory), 'compressed size limit'))
 })
+check('previous solid bzip2 checkpoints remain readable and validate their stream', {
+  value <- list(job = checkpoint_member(charToRaw('saved output')))
+  bytes <- c(cloud_checkpoint_magic(3L), memCompress(charToRaw(json_encode(value)), 'bzip2'))
+  restored <- tempfile('bzip2-restored-'); cloud_restore(cloud_base64_encode(bytes), restored)
+  stopifnot(identical(cloud_bytes(file.path(restored, 'job')), charToRaw('saved output')))
+  reject(cloud_restore(cloud_base64_encode(head(bytes, -2L)), tempfile()), 'compression checksum')
+})
 check('previous solid gzip checkpoints remain readable and validate their footer', {
   value <- list(job = checkpoint_member(charToRaw('saved output')))
   bytes <- c(cloud_checkpoint_magic(2L), cloud_checkpoint_gzip(charToRaw(json_encode(value))))
@@ -287,7 +294,7 @@ check('hosted callbacks adopt forked acknowledgements and retain final custody',
   fake_root <- tempfile('root-'); dir.create(fake_root)
   options(workflow.root = fake_root)
   dir.create(file.path(fake_root, 'scripts'))
-  writeLines("release_saved_bundle <- function(archive, destination, version) { if (!file.copy(archive, destination)) stop('Fixture packaging failed') }",
+  writeLines("release_saved_bundle <- function(archive, destination, version, linked = FALSE) { stopifnot(isTRUE(linked)); if (!file.copy(archive, destination)) stop('Fixture packaging failed') }",
     file.path(fake_root, 'scripts/release.R'))
   json_write(list(version = '0.0.0-test'), file.path(fake_root, 'build-info.json'))
   context <- list(id = request, checkpoint = NULL, settings = list(last_year = 2021L, mse = TRUE), handover = 'manual',

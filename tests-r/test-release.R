@@ -66,6 +66,14 @@ again<-tempfile(fileext='.zip');release_saved_bundle(wrapped,again,'0.0.0-fixtur
 twice<-tempfile('interface-twice-');dir.create(twice);release_unpack(again,twice)
 stopifnot(is.null(extract(file.path(twice,'index.html'))$saved$bundle))
 stopifnot(identical(file_sha256(file.path(twice,'index.html')),file_sha256(file.path(restored,'index.html'))))
+# Hosted downloads link their page to the reference PDFs instead of embedding copies.
+linked<-tempfile(fileext='.zip');release_saved_bundle(raw,linked,'0.0.0-fixture',linked=TRUE)
+linked_dir<-tempfile('interface-linked-');dir.create(linked_dir);release_unpack(linked,linked_dir)
+linked_payload<-extract(file.path(linked_dir,'index.html'))$saved$outputs$cpue_a
+stopifnot(is.null(linked_payload$pdf_base64),identical(linked_payload$pdf_href,'reference/cpue_a/report.pdf'),
+  identical(file_sha256(file.path(linked_dir,linked_payload$pdf_href)),record$outputs[['report.pdf']]),
+  isTRUE(json_read(file.path(linked_dir,'INTERFACE.json'))$outputs_linked),is.null(receipt$outputs_linked))
+unlink(c(linked,linked_dir),recursive=TRUE)
 cat('Shared interface fixtures passed: actual partial references, canonical PDFs, archived-profile data guide/CSV/SQL, raw-source hash receipt, clean archive UI, no previous compiled payload, repeat wrapping, and public download of only the finished clean ZIP. No models, Docker or Quarto executed.\n')
 unlink(c(fixture,restored,twice,raw,wrapped,again),recursive=TRUE)
 
