@@ -41,10 +41,10 @@ recalculated and every result is the saved file with its recorded checksum.
 The submission, QC, database and extract jobs open a read-only data view of the
 saved database snapshot in the browser (sql.js, bundled, no network).
 
-Scheduled checks keep the hosted copy honest: `health.yml` requests the paper
-API weekly and `online.yml` runs the hosted workflow monthly. A failure opens or
-updates one issue; a pass records the date in `docs/live-status.json`, which the
-page shows as "Live run last checked".
+`health.yml` requests the paper API weekly, read-only, so the free hosted
+project does not pause; a failure shows in GitHub Actions. `online.yml` runs the
+hosted workflow on request. `docs/live-status.json` records the last hosted
+check by hand, and the page shows it as "Live run last checked".
 
 The browser opens saved Quarto PDFs. Live requests use the configured GitHub
 Actions service; manual handovers pause receiving jobs while other ready jobs

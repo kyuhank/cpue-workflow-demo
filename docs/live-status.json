@@ -1,7 +1,7 @@
 {
   "live_run": {
     "checked_at": "2026-12-13T20:30:31Z",
-    "note": "Hosted baseline and CPUE A filter runs; see downloads/cpue-filter-check-2026-12-14/SUMMARY.md",
+    "note": "Hosted baseline and CPUE A filter runs with the earlier 1,200-hook filter (coordinator ddcaa29); see downloads/cpue-filter-check-2026-12-14/SUMMARY.md. The 1,000,000-hook filter was checked locally only: downloads/cpue-filter-check-2026-12-14-local/SUMMARY.md",
     "result": "passed",
     "run_id": "49160016457",
     "run_url": "https://github.com/kyuhank/fisheries-workflow-demo/actions/runs/49160016457"

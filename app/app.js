@@ -1912,7 +1912,8 @@ async function activateMode(next, { fallbackReason = "", preserveSelection = fal
   const values = mode === "saved" ? payload.saved.settings : saved?.settings;
   if (values) {
     $("snapshot").value = values.last_year;
-    $("filter").value = values.min_hooks_a;
+    // Saved states from earlier versions may hold another "on" value.
+    $("filter").value = Number(values.min_hooks_a) > 0 ? "1000000" : "0";
     $("growth-rate").value = Number(values.growth_rate_2).toFixed(2);
     $("mse-buffer").value = values.mse_buffer ?? 0.8;
   }
