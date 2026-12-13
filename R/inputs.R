@@ -43,6 +43,15 @@ input_projection <- function(source, reference, last_year, checksum) {
       !same_value(source$catch, expected_catch)) stop("Hosted source differs from preserved public-data projection")
   invisible(TRUE)
 }
+# Demonstrate the QC return: the submitted copy has zero hooks in its first record.
+# QC rejects it and replaces it with the supplied row, so later results are unchanged.
+input_teaching_error <- function(source, last_year) {
+  if (!is.list(source) || !is.list(source$sets)) return(source)
+  first <- which(vapply(source$sets, function(row) is.numeric(row$year) && row$year <= last_year, logical(1)))[1L]
+  if (is.na(first)) return(source)
+  source$sets[[first]]$hooks <- 0
+  source
+}
 input_files <- function(workflow) {
   root <- workflow$root; source <- input_source(workflow)
   if (input_public(source)) {

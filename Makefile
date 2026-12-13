@@ -55,6 +55,7 @@ compare:
 
 check:
 	@Rscript --vanilla tests-r/test-workflow.R
+	@Rscript --vanilla tests-r/test-qc-return.R
 	@Rscript --vanilla tests-r/test-inputs.R
 	@Rscript --vanilla tests-r/test-runtime.R
 	@Rscript --vanilla tests-r/test-cloud.R

@@ -174,6 +174,8 @@ workflow_context <- function(workflow, key, run_id) {
   context <- list(key = key, settings = workflow$settings, job_settings = workflow_job_settings(workflow, key),
                   run_id = run_id, parents = if (length(values)) values else json_object())
   if (key %in% c("submission", "qc")) context$source <- input_source(workflow)
+  # The provider's copy carries one teaching error; QC corrects it from the supplied rows.
+  if (key == "submission") context$source <- input_teaching_error(context$source, workflow$settings$last_year)
   if (key == "extract") context$extracted <- input_extract(workflow)
   job <- source_job(workflow$sources, key)
   context$sources <- list(job = job$job, component = job$group)
@@ -245,7 +247,7 @@ workflow_effects <- function(workflow, key, response, run_id) {
   if (!length(response$effects)) return(invisible(NULL))
   if (key != "qc" || !identical(names(response$effects), "resubmit_submission")) stop("The R job requested undeclared side effects")
   workflow_event(workflow, "qc", "failed", "Zero effort found. Return the record to the data provider.")
-  workflow_event(workflow, "submission", "returned", "The provider corrects the effort field.")
+  workflow_event(workflow, "submission", "returned", "Returned for correction: one record has zero hooks.")
   workflow_event(workflow, "submission", "running", "The provider resubmits the corrected records.", activity = "resubmit")
   runtime <- workflow_runtime(workflow, "submission"); folder <- file.path(workflow$output, "submission")
   result <- response$effects$resubmit_submission

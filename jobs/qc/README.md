@@ -10,7 +10,7 @@ Check positive effort, non-negative released catch and unique source-row IDs.
 
 **Settings:** No job-specific settings (`{}`).
 
-A correction replaces the submitted result and producing record. The public example does not insert an artificial error.
+To show the return step, the provider's copy has zero hooks in its first record. QC rejects that record, the submission goes back to the data provider, and the corrected rows are resubmitted before the database is loaded. The correction replaces the submitted result and its record; later results are the same as without the error.
 
 From the repository root, run this job and prepare any required inputs:
 
