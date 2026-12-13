@@ -155,7 +155,9 @@ workflow_state <- function(workflow) {
 }
 workflow_persist <- function(workflow) json_write(workflow_state(workflow), file.path(workflow$output, "state.json"))
 workflow_event <- function(workflow, key, state, message, ...) {
-  event <- c(list(job = key, state = state, message = message), list(...))
+  # The time lets a saved run be replayed in its recorded order and pacing.
+  event <- c(list(job = key, state = state, message = message), list(...),
+             list(at = format(Sys.time(), "%Y-%m-%dT%H:%M:%OS3Z", tz = "UTC")))
   workflow$events[[length(workflow$events) + 1L]] <- event
   workflow$notify(c(event, list(record = workflow$records[[key]])), workflow_state(workflow), workflow$output)
   invisible(event)
@@ -320,7 +322,7 @@ workflow_run <- function(workflow, start = "submission", scope = "workflow") {
           list(record = record, result = response$result)
         }, error = identity)
         if (inherits(prepared, "condition")) { fail(key, prepared); next }
-        workflow_event(workflow, key, "activity", "Compiling the saved results to PDF.", activity = "rendering", title = "Generating the result PDF")
+        workflow_event(workflow, key, "activity", "Saving the results and the run record.", activity = "rendering", title = "Saving results")
         process <- spawn(function() workflow_backend(workflow, "render", jobs[[key]], prepared$result, prepared$record, worker$folder, worker$runtime, workflow$sources))
         workers[[key]] <- c(worker[c("folder", "runtime")], list(process = process, phase = "render", record = prepared$record))
       } else {
@@ -376,7 +378,7 @@ workflow_run <- function(workflow, start = "submission", scope = "workflow") {
         folder <- file.path(workflow$output, key); dir.create(folder, recursive = TRUE, showWarnings = FALSE)
         workflow$records[[key]] <- NULL; workflow_persist(workflow)
         workflow_event(workflow, key, "running", jobs[[key]]$description, group = as.list(stages[[stage_for[[key]]]]))
-        workflow_event(workflow, key, "activity", "Running this job's Makefile and R code.", activity = "calculating", title = "Calculating")
+        workflow_event(workflow, key, "activity", "Running this job's R code in its container.", activity = "calculating", title = "Calculating")
         process <- spawn(function() workflow_backend(workflow, "calculate", jobs[[key]], context, folder, runtime))
         list(process = process, phase = "calculate", runtime = runtime, context = context, folder = folder)
       }, error = identity)

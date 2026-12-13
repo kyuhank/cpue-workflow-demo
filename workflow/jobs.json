@@ -10,7 +10,7 @@
       "key": "qc", "title": "Quality check",
       "module": "data", "owner": "Data curator",
       "parents": ["submission"], "run": "jobs/qc/run.R",
-      "description": "Check records and return invalid effort for correction."
+      "description": "Check the records and return any with invalid effort to the provider."
     },
     {
       "key": "database", "title": "Prepare and load",
@@ -64,25 +64,25 @@
       "key": "assessment_a1", "title": "Assessment A1",
       "module": "assessment", "owner": "Assessment analyst",
       "parents": ["prepare_a"], "run": "jobs/assessment_a1/run.R",
-      "description": "Fit the illustrative model to index A with growth-rate setting 1."
+      "description": "Fit the teaching model to index A with the growth rate fixed at 0.25."
     },
     {
       "key": "assessment_a2", "title": "Assessment A2",
       "module": "assessment", "owner": "Assessment analyst",
       "parents": ["prepare_a"], "run": "jobs/assessment_a2/run.R",
-      "description": "Fit the illustrative model to index A with growth-rate setting 2."
+      "description": "Fit the teaching model to index A with the selected growth rate (default 0.30)."
     },
     {
       "key": "assessment_b1", "title": "Assessment B1",
       "module": "assessment", "owner": "Assessment analyst",
       "parents": ["prepare_b"], "run": "jobs/assessment_b1/run.R",
-      "description": "Fit the illustrative model to index B with growth-rate setting 1."
+      "description": "Fit the teaching model to index B with the growth rate fixed at 0.25."
     },
     {
       "key": "assessment_b2", "title": "Assessment B2",
       "module": "assessment", "owner": "Assessment analyst",
       "parents": ["prepare_b"], "run": "jobs/assessment_b2/run.R",
-      "description": "Fit the illustrative model to index B with growth-rate setting 2."
+      "description": "Fit the teaching model to index B with the selected growth rate (default 0.30)."
     },
     {
       "key": "assessment_summary", "title": "Compare assessments",
@@ -94,7 +94,7 @@
       "key": "assessment_report", "title": "Assessment report",
       "module": "assessment", "owner": "Assessment analyst",
       "parents": ["assessment_summary"], "run": "jobs/assessment_report/run.R",
-      "description": "Write a short report and preserve its analytical record."
+      "description": "Write a short account of the assessment methods and results."
     },
     {
       "key": "mse_prepare", "title": "Prepare MSE",
