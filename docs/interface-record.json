@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "operation": "interface-refresh",
-  "interface_source_commit": "d269136f399b6c5e03e1d06f11a4fdae1de3efe6",
+  "interface_source_commit": "bfdbdb95004fb95ddc9c9d79d741c8b766cb9f66",
   "analysis_reexecuted": false,
   "saved_analysis_execution": {
     "producing_runs": [
       "Run 001"
     ],
-    "saved_state_sha256": "de72738e6717136ff87df20e35ab48f314fdcb245d196e98d7921074461335ef",
+    "saved_state_sha256": "538a0d47701b704004a034409f42395460d4fc0fc994b9b27ff3371ebc3c20a7",
     "jobs": [
       "submission",
       "qc",
@@ -33,21 +33,21 @@
       "mse_report"
     ]
   },
-  "saved_build_record_sha256": "8eb6e9353e8522264d4974557bed164582966c0a1ff187124502a21b553c33df",
-  "saved_payload_sha256": "4de1248fa2f932a12467ad6608e211aac6638bda552fd8690b983ed16d291cfc",
+  "saved_build_record_sha256": "23923702915e9c27c45a59e674d9f3114179ad34ecb7ccda16a40421a60806b5",
+  "saved_payload_sha256": "9bd82e052527e479b5249d53951963af52d267644680bd6d05ce71de1a95651c",
   "interface_input_sha256": {
-    "app/index.html": "8dd1581e8f3ed396847052f3a66262c18a713eeca77a8712b693f4ca721885e2",
+    "app/index.html": "a7e587a2ca80789df138ef960d0a1ce2b8cceb3c97c083a0d5e7ba4f357f332c",
     "app/style.css": "9dad4116dea593d9cefbe7849fdcd07b9fa2d53fd78e011481f24784cb3181a4",
     "app/vendor/sql-wasm-inline.js": "b2e4d04078fbf750e1d8d4b5b1a6e8e704aa770b88ff2a9a424838ba4ae95259",
     "app/cloud.js": "f253bc315b4624b52a9c5a57c691f7d9d445a1e0ebcc96bbdfc2e2a52fa4c414",
     "app/lineage.js": "12b5b17cc3d9ff6c17e9d29d7ba79b398613d89cb651ed192b70e33dc22cbba1",
-    "app/app.js": "336edb5d695a63cd500f71edd0eada2f07f3a3aea7c771f6ffabc05387812bb2",
+    "app/app.js": "27f095c56592308a117b690bc9304b23d18346c08c3fdd8df1bf9c3f307160dd",
     "app/record.js": "091ed62b872659c81c3395444eef904c91a51372630b777f3f2716212801ab9d",
     "app/dataview.js": "9aa286478a77d9bbe0cec5653ac739eb97d53ad15a7b4bbded2e4970427914bf",
     "scripts/refresh-interface.py": "1643ad198d4a0e88a271479dedfc117e1902c7984b0afe06023187e8e371fdba"
   },
   "output_sha256": {
-    "docs/index.html": "d3dd636317f9ab2ec8dd152fa12b5c6f88200810a3e49eefd87ad02f659908f5",
-    "docs/offline.html": "d3dd636317f9ab2ec8dd152fa12b5c6f88200810a3e49eefd87ad02f659908f5"
+    "docs/index.html": "f9c3c9939d1c79172bb20ba9c4bf50760ca6d047062e022c563e026f9a89e1ce",
+    "docs/offline.html": "f9c3c9939d1c79172bb20ba9c4bf50760ca6d047062e022c563e026f9a89e1ce"
   }
 }
