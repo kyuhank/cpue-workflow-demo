@@ -5,16 +5,16 @@ runtime_bindings: components/<analysis>/runtime.json
 repositories:
   cpue:
     repository: https://github.com/kyuhank/fisheries-workflow-cpue-demo
-    commit: 7d17fc5962466cdabc27d17e004bed87136b38bc
+    commit: a4fe358e1ca4400556ca7ca9ec14af098e9ea61d
     jobs: [submission, qc, database, extract, cpue_a, cpue_b, cpue_summary, cpue_report]
     library: R/cpue.R
   assessment:
     repository: https://github.com/kyuhank/fisheries-workflow-assessment-demo
-    commit: 50412b29afff933601eb2c04ffa56b71702538ac
+    commit: 5ac9b0b1e253d193fc16f913578da49d32cac46e
     jobs: [prepare_a, prepare_b, assessment_a1, assessment_a2, assessment_b1, assessment_b2, assessment_summary, assessment_report]
     library: R/assessment.R
   mse:
     repository: https://github.com/kyuhank/fisheries-workflow-mse-demo
-    commit: bfd7066a5b7fad6bc302bf311d63b20e32dfa9a4
+    commit: 467732d2cc35fec9dcefda2cb54144e3ac37310d
     jobs: [mse_prepare, mse_constant, mse_index, mse_buffered, mse_summary, mse_report]
     library: R/mse.R
