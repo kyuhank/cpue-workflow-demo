@@ -22,6 +22,8 @@ The execution image is pinned by digest in `Dockerfile` and the live workflow.
 Job records retain that image and observed package versions. Code and data are
 preserved separately. The runtime archive is an unchanged copy of that image;
 its installed licence notices remain in place. This repository's MIT licence
-does not replace those third-party licences. The website and downloadable HTML display saved outputs
-without a browser calculation runtime. Earlier releases retain their earlier
+does not replace those third-party licences. The website and downloadable HTML display saved outputs.
+They include [sql.js](https://github.com/sql-js/sql.js) 1.17.0 (MIT licence; SQLite is in the
+public domain) to read the saved database snapshot in the page; no analysis is calculated in
+the browser. See `app/vendor/README.md`. Earlier releases retain their earlier
 runtime files and notices.

@@ -1,0 +1,98 @@
+{
+  "changed": [
+    "cpue_a"
+  ],
+  "last_plan": {
+    "changed": [
+      "cpue_a"
+    ],
+    "retained": [
+      "submission",
+      "qc",
+      "database",
+      "extract",
+      "cpue_b",
+      "prepare_b",
+      "assessment_b1",
+      "assessment_b2"
+    ],
+    "run": [
+      "cpue_a",
+      "cpue_summary",
+      "cpue_report",
+      "prepare_a",
+      "assessment_a1",
+      "assessment_a2",
+      "assessment_summary",
+      "assessment_report",
+      "mse_prepare",
+      "mse_constant",
+      "mse_index",
+      "mse_buffered",
+      "mse_summary",
+      "mse_report"
+    ],
+    "scope": "workflow",
+    "start": "cpue_a"
+  },
+  "records_sha256": {
+    "assessment_a1": "b5d99a443ca48fabc51c47329b031a4dbedcd4f28910e65b5b588271bbe2dcc0",
+    "assessment_a2": "517c9048be87a082525e3551b2c18ce2a5513259c5d26c9650ddcbee68d6f9f9",
+    "assessment_b1": "87799d7f6f4034b493a44edb68f1621cf909caa4e6833ece6f81683d42345c76",
+    "assessment_b2": "777112b4c554da9a6c4af1d538ac8e321690b2f92d67f116242a200efcd953f3",
+    "assessment_report": "71aea494a2a21bc482ab5a6f0d503baa73f5ebc1bc6ee889d560115edb5789f1",
+    "assessment_summary": "71aea494a2a21bc482ab5a6f0d503baa73f5ebc1bc6ee889d560115edb5789f1",
+    "cpue_a": "6fbfad20eca124d06048f472cbca3e42837dee0f225325deec0a8c7fa60e4c6c",
+    "cpue_b": "b692e4f9965f5d8408a4722ac36bc7c55342e47e557be58edfa07893431ad3da",
+    "cpue_report": "a7036244efe2f26f48d96781bff9d6d71f637c49387f46c50a9cbeeda228147d",
+    "cpue_summary": "a7036244efe2f26f48d96781bff9d6d71f637c49387f46c50a9cbeeda228147d",
+    "database": "4f1cd0076d591652c2a7e9ed2371c32fcd4f90b4f5072ce9935334c61ff1116e",
+    "extract": "91d950a377003c6fcf1b33c935b7ea822eb4bcd77397fa0e2edc87dd622ec9fa",
+    "mse_buffered": "66f0d9080d67b6b1fb32e55fc9e0cb9e6f651be0e87f1bc0723daf2f3edc3ad3",
+    "mse_constant": "ee3979b67ad58e1087514e0f7fd5f3ee615bc03991321c1cc38f2a2fdc960ac2",
+    "mse_index": "5482e9195f77bc047585930d8bbc8c9a6da5aebe467509f47f750448c8f72039",
+    "mse_prepare": "7f9c3cb64a0615a24c647f53b3626a6c611504d7c6905e5e6ae4c7ff835929f3",
+    "mse_report": "497815e44474475aa238b022d0515f89d7d5efd961673a71cb9088d3bff11f32",
+    "mse_summary": "497815e44474475aa238b022d0515f89d7d5efd961673a71cb9088d3bff11f32",
+    "prepare_a": "75a7f93fc62d1cf91281309510ab9edb3532b9804875ec6698f953dd6ffccb9f",
+    "prepare_b": "436b94b994483cafd6b8e6afcc82bf635a119b9df060a6032dd03b833accfe81",
+    "qc": "19560a26f7c8c006be15e6fb6ed4d80684de6328e76920e718c16fc44b010f60",
+    "submission": "c3c2435fa25ec18dbd13e4d89cc7370e0340f5ee9c7314d0dd86d0c2d95a3bf2"
+  },
+  "retained": [
+    "submission",
+    "qc",
+    "database",
+    "extract",
+    "cpue_b",
+    "prepare_b",
+    "assessment_b1",
+    "assessment_b2"
+  ],
+  "run": [
+    "cpue_a",
+    "cpue_summary",
+    "cpue_report",
+    "prepare_a",
+    "assessment_a1",
+    "assessment_a2",
+    "assessment_summary",
+    "assessment_report",
+    "mse_prepare",
+    "mse_constant",
+    "mse_index",
+    "mse_buffered",
+    "mse_summary",
+    "mse_report"
+  ],
+  "run_id": "Run 002",
+  "scope": "workflow",
+  "settings": {
+    "growth_rate_2": 0.3,
+    "last_year": 2021,
+    "min_hooks_a": 1200,
+    "mse": true,
+    "mse_buffer": 0.8
+  },
+  "start": "cpue_a"
+}

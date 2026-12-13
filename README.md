@@ -1,6 +1,6 @@
 # Fisheries workflow demonstration
 
-[Open the demo](https://kyuhank.github.io/fisheries-workflow-demo/) · [Offline download](https://kyuhank.github.io/fisheries-workflow-demo/downloads/fisheries-workflow-offline-1.13.0.zip)
+[Open the demo](https://kyuhank.github.io/fisheries-workflow-demo/) · [Offline download](https://kyuhank.github.io/fisheries-workflow-demo/downloads/fisheries-workflow-offline-1.14.0.zip) · [1.13.0, cited in the paper](https://kyuhank.github.io/fisheries-workflow-demo/downloads/fisheries-workflow-offline-1.13.0.zip)
 
 Follow public catch and effort data through CPUE standardisation, assessment and
 management strategy evaluation. R coordinates the jobs; each analysis repository
@@ -29,6 +29,22 @@ make reproduce              # repeat its saved scope and compare numerical outpu
 | Saved results and producing records | [result browser](https://kyuhank.github.io/fisheries-workflow-demo/example/); locally `runs/<job>/output.json`, `record.json` |
 | Reports | [CPUE](https://kyuhank.github.io/fisheries-workflow-demo/example/cpue_report/report.pdf), [assessment](https://kyuhank.github.io/fisheries-workflow-demo/example/assessment_report/report.pdf), [MSE](https://kyuhank.github.io/fisheries-workflow-demo/example/mse_report/report.pdf) |
 | Adapt or preserve a run | [ADAPT.md](ADAPT.md), [OFFLINE.md](OFFLINE.md) |
+
+A full run shows the data check at work: the submitted copy has one record with
+zero hooks, QC returns it to Data submission, the provider resubmits the
+supplied row, QC passes and the database loads. Results do not change.
+
+If the live service does not answer within 5 seconds, the page opens the saved
+example with a plain notice and the offline archive link. Replay run steps
+through the recorded event log of that saved run in about a minute; nothing is
+recalculated and every result is the saved file with its recorded checksum.
+The submission, QC, database and extract jobs open a read-only data view of the
+saved database snapshot in the browser (sql.js, bundled, no network).
+
+Scheduled checks keep the hosted copy honest: `health.yml` requests the paper
+API weekly and `online.yml` runs the hosted workflow monthly. A failure opens or
+updates one issue; a pass records the date in `docs/live-status.json`, which the
+page shows as "Live run last checked".
 
 The browser opens saved Quarto PDFs. Live requests use the configured GitHub
 Actions service; manual handovers pause receiving jobs while other ready jobs

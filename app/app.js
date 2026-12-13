@@ -8,10 +8,10 @@ $("mode").querySelector('[value="local"]').hidden = localBackend;
 $("mode").querySelector('[value="local"]').disabled = localBackend;
 const publicExample = payload.cloud?.data_kind === "public-wcpfc-albacore" ||
   !!payload.saved?.outputs?.extract?.output?.sets?.[0]?.stratum;
-$("filter").closest("label").hidden = publicExample;
 if (publicExample) {
   document.querySelector(".intro").textContent =
-    "Fiji longline albacore · public WCPFC data · CPUE → assessment → MSE.";
+    "Fiji longline albacore · public WCPFC aggregated data · CPUE → assessment → MSE.";
+  $("filter-help").textContent = "Drops records under 1,200 hooks; none in this public data.";
 }
 let planVersion = 0,
   jobs = payload.jobs,
@@ -37,10 +37,12 @@ let publishedBundle = null;
 let correctionPending = false;
 let activities = {}, dispatchPending = false;
 let runStartedAt = null, runFinishedAt = null, runClock = null, runPhase = "";
+let replaying = false, replayVersion = 0, replayFinished = false;
 const activityLabels = Object.freeze({
-  preparing: "Preparing", calculating: "Calculating", rendering: "Rendering PDF", resubmit: "Resubmit",
+  preparing: "Preparing", calculating: "Calculating", rendering: "Saving results", resubmit: "Resubmitting",
 });
 let workspaceView = "tasks", jobStatusFilter = "";
+let nextStepAfterRun = null;
 // Dependency browsing is independent of the starting job and its execution plan.
 let dependencySelection = "prepare_a";
 let waitingTransfer = null;
@@ -167,6 +169,7 @@ function canDownloadBundle() {
 }
 
 function status(kind, title, message) {
+  if (replaying && kind !== "complete") title = "Replay · " + title;
   $("saved-fallback").hidden = true;
   $("retry-connection").hidden = true;
   $("status").className = "status " + kind;
@@ -231,7 +234,7 @@ const labels = {
   waiting: "Waiting",
   running: "Running",
   complete: "Complete",
-  retained: "Retained",
+  retained: "Kept",
   failed: "Failed",
   unconfirmed: "Status unavailable",
   returned: "Correction",
@@ -422,6 +425,9 @@ function jobNode(node, colour, path) {
     icon.setAttribute("width", "14");
     icon.setAttribute("height", "14");
     status.append(icon);
+  }
+  if (state === "retained") {
+    status.append(svgElement("rect", { x: -5, y: -3, width: 58, height: 20, rx: 10, class: "kept-pill" }));
   }
   const statusText = svgElement("text", { x: 18, y: 12 });
   for (const [index, line] of statusLines.entries()) {
@@ -617,9 +623,9 @@ function renderDiagram() {
       ")",
   });
   svg.append(loop);
-  if (correctionPending) {
-    const text = svgElement("text", { x: 218, y: 287, class: "return-label" });
-    for (const [i, line] of ["Correct +", "Resubmit"].entries()) {
+  {
+    const text = svgElement("text", { x: 218, y: 287, class: "return-label" + (correctionPending ? " active" : "") });
+    for (const [i, line] of ["Fix and", "resubmit"].entries()) {
       const part = svgElement("tspan", { x: 218, dy: i ? 18 : 0 });
       part.textContent = line;
       text.append(part);
@@ -632,7 +638,7 @@ function renderDiagram() {
       y: label.y,
       class: "edge-label",
     });
-    text.textContent = publicExample && ["Other data", "Catch"].includes(label.text) ? "Other inputs" : label.text;
+    text.textContent = ["Other data", "Catch", "Other inputs"].includes(label.text) ? "Annual catch" : label.text;
     svg.append(text);
   }
   for (const note of layout.notes || []) {
@@ -777,7 +783,7 @@ function renderTasks() {
     icon.append(lineIcon(task.icon));
     const name = uiElement("strong", "task-name", task.title);
     const status = uiElement("span", "task-status " + state);
-    status.append(statusSymbol(state), document.createTextNode(state === "retained" ? "Reused" : labels[state]));
+    status.append(statusSymbol(state), document.createTextNode(labels[state]));
     heading.append(icon, name, status);
     const description = uiElement("span", "task-description", task.description);
     const responsibility = uiElement("span", "task-responsibility");
@@ -793,7 +799,7 @@ function renderTasks() {
     const footer = uiElement("span", "task-footer");
     footer.append(
       uiElement("span", "", completed || reused
-        ? [completed && `${completed} complete`, reused && `${reused} reused`].filter(Boolean).join(" · ")
+        ? [completed && `${completed} complete`, reused && `${reused} kept`].filter(Boolean).join(" · ")
         : `${available}/${members.length} outputs available`),
       uiElement("span", "task-open", `${members.length} jobs`),
     );
@@ -1102,6 +1108,12 @@ function render() {
   renderJobTable();
   renderDependencies();
   $("run-controls").hidden = mode === "saved";
+  $("replay-bar").hidden = mode !== "saved";
+  $("replay-run").disabled = replaying || !savedEvents().length;
+  $("replay-run").textContent = replayFinished ? "Replay again" : "Replay run";
+  $("replay-stop").hidden = !replaying;
+  $("explain-run").textContent = mode === "saved" ? "Replay the saved run" : "Run full workflow";
+  renderNextStep();
   $("selection-title").textContent = byKey[start].title;
   $("selection-description").textContent = byKey[start].description;
   $("run").disabled = !ready || busy || !plan || mode === "saved";
@@ -1137,7 +1149,6 @@ function render() {
     ? "Confirming transfer…"
     : "Confirm file transfer";
   const manual = $("handover").value === "manual" && mode !== "saved";
-  document.querySelector('[data-tab="jobs"]').textContent = "Orchestration tool";
   document.querySelector('.workspace-brand .eyebrow').textContent = manual ? "Manual handover" : "Orchestration";
   document.querySelector('.workspace-brand strong').textContent = manual ? "Job outputs" : "Analysis workspace";
   document.querySelector('.workspace-nav').setAttribute('aria-label', manual
@@ -1158,16 +1169,16 @@ function render() {
     $("reuse-message").textContent = "";
   } else if (plan) {
     $("completion").textContent = completedRun
-      ? `${completedRun.run.length} completed · ${completedRun.retained.length} retained`
-      : busy ? `${plan.run.filter((key) => states[key] === "complete").length} / ${plan.run.length} complete · ${plan.retained.length} retained`
-      : `${plan.run.length} jobs to run · ${plan.retained.length} retained`;
+      ? `${completedRun.run.length} rerun · ${completedRun.retained.length} kept`
+      : busy ? `${plan.run.filter((key) => states[key] === "complete").length} / ${plan.run.length} complete · ${plan.retained.length} kept`
+      : `${plan.run.length} jobs to run · ${plan.retained.length} kept`;
     const parentNames = byKey[start].parents.filter((key) =>
       plan.retained.includes(key)
     ).map((key) => `${byKey[key].title} (${records[key]?.run_id})`);
     $("reuse-message").textContent = parentNames.length
-      ? "Uses saved inputs: " + parentNames.join(" · ")
+      ? "Uses kept inputs: " + parentNames.join(" · ")
       : plan.retained.length
-      ? "Other results retained."
+      ? "Other results are kept."
       : "";
     if (plan.changed.length && start !== "submission") {
       $("reuse-message").textContent +=
@@ -1397,8 +1408,9 @@ $("run").onclick = async () => {
       "Results are ready",
       `${result.run.length} ${
         result.run.length === 1 ? "job" : "jobs"
-      } completed · ${result.retained.length} retained unchanged. Open a job to inspect its output.`,
+      } rerun · ${result.retained.length} kept unchanged. Open a job to see its output.`,
     );
+    nextStepAfterRun = result;
     await refreshPlan();
     return result;
   } catch (error) {
@@ -1475,6 +1487,7 @@ $("reset").onclick = async () => {
     const result = await call("reset");
     reproductionChecks.clear();
     completedRun = null;
+    nextStepAfterRun = null;
     records = result.records;
     states = {};
     latestRun = "";
@@ -1692,21 +1705,26 @@ function displayOutput(title, output, kind = "Job output") {
     $("output-frame").src = outputPdfUrl;
     $("open-output-pdf").href = outputPdfUrl;
     $("open-output-pdf").hidden = false;
-    $("save-output").textContent = "Save PDF";
+    $("save-output").textContent = "Download PDF";
   } else {
     $("output-frame").removeAttribute("src");
     $("output-frame").setAttribute("sandbox", "allow-same-origin");
     $("output-frame").srcdoc = output.html.replace(/<body\b/i, reportStyle + "<body");
-    $("save-output").textContent = "Save HTML";
+    $("save-output").textContent = "Download HTML";
   }
   $("output-frame").hidden = false;
   $("output-json").hidden = true;
   $("output-record").hidden = true;
+  $("output-table").hidden = true;
+  const dataJob = typeof DATA_VIEW_JOBS !== "undefined" && DATA_VIEW_JOBS.includes(output.record?.job) && Boolean(payload.saved?.snapshot_base64);
+  document.querySelector('[data-output="table"]').hidden = !dataJob;
   document.querySelectorAll("[data-output]").forEach((button) => {
     button.classList.toggle("active", button.dataset.output === "report");
     button.disabled = button.dataset.output !== "report" && !output.record;
   });
   $("output-dialog").showModal();
+  // Data jobs open on their tables; the PDF stays one click away.
+  if (dataJob) document.querySelector('[data-output="table"]').click();
 }
 async function openOutput(key) {
   if (!records[key]) {
@@ -1806,10 +1824,13 @@ for (const button of document.querySelectorAll("[data-output]")) {
     );
     const report = button.dataset.output === "report";
     const record = button.dataset.output === "record";
+    const table = button.dataset.output === "table";
     $("output-frame").hidden = !report;
     $("output-record").hidden = !record;
-    $("output-json").hidden = report || record;
+    $("output-table").hidden = !table;
+    $("output-json").hidden = report || record || table;
     if (record) renderRecord();
+    else if (table) renderDataView(currentOutput);
     else if (!report) {
       $("output-json").textContent = button.dataset.output === "log"
         ? currentOutput.record.log.join("\n")
@@ -1847,6 +1868,7 @@ async function activateMode(next, { fallbackReason = "", preserveSelection = fal
   if (!["cloud", "saved"].includes(next)) throw Error("Choose Live run or View example.");
   $("local-run-help").hidden = true;
   if (location.protocol === "file:" && next === "cloud") next = "saved";
+  if (replaying) stopReplay(false);
   const version = ++modeVersion;
   ++planVersion;
   const selection = { selected, executionScope };
@@ -1899,10 +1921,12 @@ async function activateMode(next, { fallbackReason = "", preserveSelection = fal
     states = Object.fromEntries(jobs.map((job) => [job.key, "complete"]));
     latestRun = "Saved example";
     messages.length = 0;
-    payload.saved.events.forEach(log);
-    status("", "Saved results", location.protocol === "file:"
-      ? `${Object.keys(records).length} completed jobs. Available offline.`
-      : `${Object.keys(records).length} completed jobs. ${runModeLabel} repeats or updates them.`);
+    savedEvents().forEach(log);
+    replayFinished = false;
+    $("replay-label").textContent = savedRunLabel();
+    status("", "Saved results", `${Object.keys(records).length} completed jobs from a recorded run. ` +
+      "Press Replay run to watch it step by step." +
+      (location.protocol === "file:" ? " Works offline." : ""));
   } else if (unresolvedLive) {
     showError(Object.assign(Error("The previous " + runModeLabel.toLowerCase() + " has an unresolved outcome."), {
       executionUnknown: true,
@@ -1939,7 +1963,7 @@ async function activateMode(next, { fallbackReason = "", preserveSelection = fal
     } catch (error) {
       if (version !== modeVersion) return;
       const service = localBackend ? "The local service" : "The live service";
-      const reason = /8 seconds/.test(error.message)
+      const reason = /5 seconds/.test(error.message)
         ? service + " did not respond." : service + " is unavailable.";
       await activateMode("saved", { fallbackReason: reason, preserveSelection: true });
       return;
@@ -1954,6 +1978,194 @@ async function activateMode(next, { fallbackReason = "", preserveSelection = fal
     : "Saved results and run records are available here. Local run explains how to calculate new results on this computer.";
   render();
 }
+
+function savedEvents() {
+  return (payload.saved?.events || []).filter((event) => byKey[event.job]);
+}
+function savedRunIdentity() {
+  const values = Object.values(payload.saved?.records || {});
+  const runs = [...new Set(values.map((record) => record.run_id).filter(Boolean))];
+  const times = savedEvents().map((event) => event.at).filter(Boolean).sort();
+  const started = times[0] ||
+    values.map((record) => record.execution?.calculation?.started_at).filter(Boolean).sort()[0] || "";
+  const github = values.map((record) => record.execution?.github_run).find(Boolean);
+  const actions = typeof github === "object" ? github?.id || github?.run_id : github;
+  const commit = values.map((record) => record.source?.commit).find(Boolean) || "";
+  return { run: runs.join(", ") || "Saved run", date: started.slice(0, 10), actions, commit };
+}
+function savedRunLabel() {
+  const id = savedRunIdentity();
+  return [/\brun\b/i.test(id.run) ? id.run : `Run ${id.run}`, id.date && `recorded ${id.date}`,
+    id.actions && `GitHub Actions run ${id.actions}`, id.commit && `code ${id.commit.slice(0, 7)}`]
+    .filter(Boolean).join(" · ") +
+    ". Recorded events, about one minute; nothing is recalculated. Results are the saved files, checked against their checksums.";
+}
+// Compress the recorded event times to about one minute, keeping their order.
+function replaySchedule(events, total = 60000, gap = 150) {
+  const times = events.map((event) => Date.parse(event.at));
+  const timed = times.length > 1 && times.every(Number.isFinite) && times.at(-1) > times[0];
+  const schedule = [];
+  for (const [index] of events.entries()) {
+    const scaled = timed
+      ? (times[index] - times[0]) / (times.at(-1) - times[0]) * total
+      : index * total / Math.max(1, events.length - 1);
+    schedule.push(index ? Math.max(scaled, schedule[index - 1] + gap) : 0);
+  }
+  return schedule;
+}
+function savedPlanEvent() {
+  const last = payload.saved?.last_plan || {};
+  return {
+    state: "plan", run_id: savedRunIdentity().run,
+    run: last.run || jobs.map((job) => job.key), retained: last.retained || [],
+    changed: last.changed || [], start: last.start || "submission", scope: last.scope || "workflow",
+  };
+}
+async function startReplay() {
+  const events = savedEvents();
+  if (mode !== "saved" || replaying || !events.length) return;
+  const version = ++replayVersion;
+  replaying = true;
+  replayFinished = false;
+  busy = true;
+  records = {};
+  completedRun = null;
+  messages.length = 0;
+  $("execution-log").textContent = "";
+  if ($("output-dialog").open) $("output-dialog").close();
+  handleEvent(savedPlanEvent());
+  const schedule = replaySchedule(events), start = performance.now();
+  for (const [index, recorded] of events.entries()) {
+    const delay = start + schedule[index] - performance.now();
+    if (delay > 0) await new Promise((resolve) => setTimeout(resolve, delay));
+    if (version !== replayVersion) return;
+    const event = recorded.state === "complete"
+      ? { ...recorded, record: payload.saved.records[recorded.job] }
+      : { ...recorded };
+    handleEvent(event);
+  }
+  if (version !== replayVersion) return;
+  stopReplay(true);
+}
+function stopReplay(finished) {
+  ++replayVersion;
+  replaying = false;
+  busy = false;
+  replayFinished = finished;
+  records = payload.saved.records;
+  states = Object.fromEntries(jobs.map((job) => [job.key, "complete"]));
+  activities = {};
+  correctionPending = false;
+  waitingTransfer = null;
+  const plan = savedPlanEvent();
+  completedRun = { run: plan.run, retained: plan.retained };
+  latestRun = "Saved example";
+  if (finished) {
+    status("complete", "Replay finished",
+      `${plan.run.length} jobs, shown in their recorded order. ` +
+      "Open any job to see its saved output and run record.");
+  } else {
+    status("", "Replay stopped", "All saved results are shown.");
+  }
+  render();
+}
+$("replay-run").onclick = () => startReplay();
+$("replay-stop").onclick = () => stopReplay(false);
+
+function downstreamOf(roots) {
+  const selected = new Set(roots);
+  for (const job of jobs) if (job.parents.some((parent) => selected.has(parent))) selected.add(job.key);
+  return selected;
+}
+function renderNextStep() {
+  let text = "";
+  if (mode === "saved") {
+    text = replayFinished
+      ? "Next: open Orchestration tool to see each job's status, inputs and run record." +
+        (location.protocol === "file:" ? "" : " Choose Live run to change a setting yourself.")
+      : "";
+  } else if (!busy && nextStepAfterRun) {
+    const ran = nextStepAfterRun.run.length, kept = nextStepAfterRun.retained.length;
+    const growth = downstreamOf(["assessment_a2", "assessment_b2"]).size;
+    text = ran === jobs.length
+      ? `Next: change Growth rate to ${$("growth-rate").value === "0.35" ? "0.30" : "0.35"} and press Update workflow. ` +
+        `${growth} jobs rerun and ${jobs.length - growth} are kept. ` +
+        "Open Orchestration tool to see each job's inputs and run record."
+      : kept === 0 ? "" : `${ran} ${ran === 1 ? "job" : "jobs"} reran; ${kept} kept their earlier results (grey Kept label, earlier run number). ` +
+        "Show record lists the inputs each result used.";
+  }
+  $("next-step").textContent = text;
+  $("next-step").hidden = !text;
+}
+$("explain-run").onclick = () => {
+  if (mode === "saved") return startReplay();
+  if (!canRequestRun()) {
+    status("", ready ? "A run is in progress" : "The live service is not connected",
+      ready ? "Wait for the current run to finish." : "Choose View example and press Replay run to watch a saved run.");
+    return;
+  }
+  return runFromJob("submission", "workflow");
+};
+$("explain-record").onclick = () => {
+  showRecord(true);
+  $("record-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+};
+$("explain-update").onclick = () => {
+  if (mode === "saved") {
+    status("", "Settings change in Live run",
+      location.protocol === "file:" ? "Open the online demo or the offline archive to run analyses."
+        : "Choose Live run, run the full workflow once, then change Growth rate.");
+    $("mode").focus();
+    return;
+  }
+  if (!Object.keys(records).length) {
+    status("", "Run the full workflow first", "Then change Growth rate to see which jobs rerun and which are kept.");
+    return;
+  }
+  if (busy) return;
+  $("growth-rate").value = $("growth-rate").value === "0.35" ? "0.30" : "0.35";
+  $("growth-rate").onchange();
+  $("growth-rate").focus();
+};
+async function showLiveCheck() {
+  if (location.protocol === "file:" || localBackend) return;
+  try {
+    const response = await fetch("live-status.json", { cache: "no-store", signal: AbortSignal.timeout(4000) });
+    if (!response.ok) return;
+    const value = await response.json();
+    // live_run: monthly hosted run of all jobs; service: weekly request to the paper API.
+    const dated = (check) => check?.result === "passed" && /^\d{4}-\d{2}-\d{2}/.test(check.checked_at || "");
+    const run = dated(value.live_run) ? value.live_run : null;
+    const service = dated(value.service) ? value.service : null;
+    if (!run && !service) return;
+    const element = $("live-checked");
+    const link = (check, text) => {
+      const anchor = document.createElement("a");
+      anchor.href = /^\d+$/.test(String(check.run_id || "")) ?
+        `https://github.com/${payload.cloud?.repository || "kyuhank/fisheries-workflow-demo"}/actions/runs/${check.run_id}` : "#";
+      anchor.target = "_blank";
+      anchor.rel = "noopener";
+      anchor.textContent = text;
+      return anchor;
+    };
+    const parts = [];
+    if (run) parts.push(`Live run last checked: ${run.checked_at.slice(0, 10)} `, link(run, "record ↗"));
+    if (service) parts.push(`${run ? " · " : ""}Service answered: ${service.checked_at.slice(0, 10)} `, link(service, "check ↗"));
+    element.replaceChildren(...parts);
+    element.hidden = false;
+  } catch {
+    // The date is optional; the demo works without it.
+  }
+}
+function offlineArchiveLink() {
+  const version = payload.version;
+  const base = location.protocol === "file:" ? "https://kyuhank.github.io/fisheries-workflow-demo/" : "";
+  $("mode-notice-offline").href = version
+    ? `${base}downloads/fisheries-workflow-offline-${version}.zip`
+    : "https://github.com/kyuhank/fisheries-workflow-demo/blob/main/OFFLINE.md";
+}
+offlineArchiveLink();
+showLiveCheck();
 $("mode").onchange = () => activateMode($("mode").value);
 $("dismiss-mode-notice").onclick = () => { $("mode-notice").hidden = true; };
 $("saved-fallback").onclick = () => activateMode("saved", { preserveSelection: true });

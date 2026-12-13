@@ -31,7 +31,7 @@ jobs:
           .browser-check/bin/python scripts/check-diagram.py --engine chromium
           .browser-check/bin/python scripts/check-diagram.py --engine webkit
           check_status=0
-          for check_file in records connection browser settings reports orchestration mse handover; do
+          for check_file in records connection browser settings reports orchestration mse handover replay; do
             .browser-check/bin/python "scripts/check-${check_file}.py" || check_status=1
           done
           exit "$check_status"

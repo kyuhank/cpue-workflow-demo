@@ -63,7 +63,7 @@
       "width": 174,
       "height": 104,
       "title": "Database",
-      "subtitle": "Prepare + load"
+      "subtitle": "Load and snapshot"
     },
     {
       "key": "extract",
@@ -930,18 +930,18 @@
         127
       ]
     ],
-    "label": "Correct + resubmit"
+    "label": "Fix and resubmit"
   },
   "labels": [
     {
       "x": 510,
       "y": 60,
-      "text": "Other inputs"
+      "text": "Annual catch"
     },
     {
       "x": 510,
       "y": 631,
-      "text": "Other inputs"
+      "text": "Annual catch"
     },
     {
       "x": 1300,

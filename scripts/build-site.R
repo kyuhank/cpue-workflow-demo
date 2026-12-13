@@ -61,7 +61,8 @@ build_site <- function(root, output, docs) {
     '</a> · <a href="', job$key, '/record.json">Record</a> · <a href="', job$key, '/output.json">Values</a></li>'), character(1))
   writeLines(release_page("Saved workflow example", paste0('<h1>Saved workflow example</h1><p>PDFs and records from the completed run. Opening a report performs no calculation.</p><ol>',
     paste(links, collapse = "\n"), '</ol><a href="../index.html">Interactive workflow</a>')), file.path(example_dir, "index.html"), useBytes = TRUE)
-  interface <- release_interface(root, state, values = values, bundle = download_bundle)
+  interface <- release_interface(root, state, values = values, bundle = download_bundle,
+    snapshot = file.path(output, "database", "snapshot.sqlite"))
   payload <- interface$payload
   for (name in c("index.html", "offline.html")) writeLines(interface$html, file.path(docs, name), useBytes = TRUE)
   json_write(interface$receipt, file.path(docs, "INTERFACE.json"))

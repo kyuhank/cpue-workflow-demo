@@ -35,6 +35,18 @@ The API accepts supplied settings, not arbitrary commands, repositories or queri
   receipt before retrying an uncertain completion. Other RPCs keep their existing
   limits. Run downloads require completed publication and a recorded archive.
 
+## Keeping it available
+
+Supabase Free pauses a project after a period without requests. `health.yml`
+requests `/info` every Monday (`scripts/check-service.py`) and fails with a
+plain message when the project is paused or misconfigured; restore it from the
+Supabase dashboard. `online.yml` runs the hosted workflow on the 3rd of each
+month. Both use only the built-in `GITHUB_TOKEN`: a failure opens or updates the
+issue "Live demonstration check failed", a pass commits `docs/live-status.json`
+with `[skip ci]` (`scripts/ci-status.sh`). The first request after a quiet period
+can take about 6 seconds; the page then shows the saved example and offers
+Retry connection.
+
 ## Hosting another copy
 
 The service is configured for this demonstration repository. To host another copy:

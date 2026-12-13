@@ -1,0 +1,33 @@
+name: Check live service
+# Weekly request to the hosted paper API. A paused Supabase project fails here
+# first; the failure opens or updates one issue, a pass updates docs/live-status.json.
+on:
+  schedule:
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: fisheries-workflow-health
+  cancel-in-progress: false
+jobs:
+  service:
+    if: github.repository == 'kyuhank/fisheries-workflow-demo' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Request the paper API
+        run: python3 scripts/check-service.py
+      - name: Record the passing check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: sh scripts/ci-status.sh pass service
+      - name: Open or update the failure issue
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: sh scripts/ci-status.sh fail service

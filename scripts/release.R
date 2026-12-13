@@ -64,10 +64,14 @@ release_values <- function(root, state) {
   }
   values
 }
-release_interface <- function(root, state, values = NULL, bundle = NULL) {
+release_interface <- function(root, state, values = NULL, bundle = NULL, snapshot = NULL) {
   # Raw interface sources are preserved once. Archive pages contain no ZIP payload.
   files <- c("app/index.html", "app/style.css", "app/cloud.js", "app/lineage.js", "app/app.js", "app/record.js",
     "app/diagram.json", "workflow/jobs.json", "THIRD_PARTY.md", "LICENSE")
+  # The data view is optional: bundles saved before 1.14.0 do not contain it.
+  data_view <- c("app/dataview.js", "app/vendor/sql-wasm-inline.js")
+  data_view <- if (all(file.exists(file.path(root, data_view)))) data_view else character()
+  files <- c(files, data_view)
   hashes <- lapply(setNames(files, files), function(name) file_sha256(source_path(root, name)))
   jobs <- json_read(file.path(root, "workflow/jobs.json"))$jobs
   keys <- vapply(jobs, function(job) job$key, character(1)); diagram <- json_read(file.path(root, "app/diagram.json"))
@@ -98,6 +102,13 @@ release_interface <- function(root, state, values = NULL, bundle = NULL) {
     hashes[["data/public-data.json"]] <- file_sha256(receipt)
   }
   saved <- state; saved$outputs <- values; saved["bundle"] <- list(bundle)
+  # The read-only data view opens the recorded database snapshot in the page.
+  if (is.null(snapshot)) snapshot <- file.path(root, "reference/database/snapshot.sqlite")
+  expected <- state$records$database$outputs[["snapshot.sqlite"]]
+  if (length(data_view) && !is.null(expected) && file.exists(snapshot)) {
+    if (!identical(file_sha256(snapshot), expected)) stop("Interface snapshot checksum differs from its record")
+    saved$snapshot_base64 <- release_base64(readBin(snapshot, "raw", n = file.info(snapshot)$size))
+  }
   # Archive views use the embedded PDFs. Original HTML stays in reference/.
   if (is.null(bundle)) saved$outputs <- lapply(saved$outputs, function(value) {
     value$html <- NULL
@@ -108,10 +119,12 @@ release_interface <- function(root, state, values = NULL, bundle = NULL) {
     example = if (is.null(bundle)) NULL else example$html %||% NULL, example_pdf_base64 = example$pdf_base64 %||% NULL,
     example_pdf_sha256 = example$record$outputs[["report.pdf"]] %||% NULL,
     notices = paste(release_text(file.path(root, "THIRD_PARTY.md")), release_text(file.path(root, "LICENSE")), sep = "\n\n"),
+    version = if (file.exists(file.path(root, "build-info.json"))) json_read(file.path(root, "build-info.json"))$version else NULL,
     calculationBackend = "container", offlineMode = "saved")
   template <- gsub("/*__WORKER__*/", "", release_text(file.path(root, "app/index.html")), fixed = TRUE)
   inserts <- list(CSS = release_text(file.path(root, "app/style.css")),
-    APP = paste(vapply(c("cloud.js", "lineage.js", "app.js", "record.js"), function(name) release_text(file.path(root, "app", name)), character(1)), collapse = "\n"),
+    SQLJS = if (length(data_view)) release_text(file.path(root, "app/vendor/sql-wasm-inline.js")) else "",
+    APP = paste(vapply(c("cloud.js", "lineage.js", "app.js", "record.js", if (length(data_view)) "dataview.js"), function(name) release_text(file.path(root, "app", name)), character(1)), collapse = "\n"),
     PAYLOAD = gsub("</", "<\\/", json_encode(payload), fixed = TRUE))
   for (name in names(inserts)) {
     marker <- paste0("/*__", name, "__*/")

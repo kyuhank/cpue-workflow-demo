@@ -1,9 +1,12 @@
 name: Check hosted demonstration
 on:
+  schedule:
+    - cron: '41 6 3 * *'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   actions: read
+  issues: write
 concurrency:
   group: fisheries-workflow-online-check
   cancel-in-progress: false
@@ -34,3 +37,12 @@ jobs:
           for live_case in baseline growthupdate msebuffer; do
             Rscript --vanilla scripts/check-live.R --mode execute --case "$live_case" --evidence ".test-output/live/$live_case" --expected-commit "$GITHUB_SHA" --session-file "$session_file"
           done
+      - name: Record the passing check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: sh scripts/ci-status.sh pass live_run
+      - name: Open or update the failure issue
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: sh scripts/ci-status.sh fail live_run

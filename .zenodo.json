@@ -1,0 +1,27 @@
+{
+  "title": "Fisheries workflow: a portable example from data to management trials",
+  "description": "A teaching workflow that follows public aggregated WCPFC catch and effort data through data checks, CPUE standardisation, stock assessment and management strategy evaluation. An R coordinator runs 22 jobs from pinned analysis repositories in fixed Docker images and keeps a run record for every result. The archive holds the saved example, which opens offline, and the runnable sources. Teaching models only; not stock advice.",
+  "upload_type": "software",
+  "license": "MIT",
+  "keywords": [
+    "fisheries stock assessment",
+    "reproducible workflow",
+    "CPUE standardisation",
+    "management strategy evaluation",
+    "R",
+    "Docker",
+    "provenance"
+  ],
+  "creators": [
+    {
+      "name": "Kim, Kyuhan"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/kyuhank/fisheries-workflow-demo",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

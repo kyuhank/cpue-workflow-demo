@@ -13,8 +13,8 @@ def sha(data):
 
 
 def refresh():
-    names = ['app/index.html', 'app/style.css'] + [
-        'app/' + name for name in ['cloud.js', 'lineage.js', 'app.js', 'record.js']]
+    names = ['app/index.html', 'app/style.css', 'app/vendor/sql-wasm-inline.js'] + [
+        'app/' + name for name in ['cloud.js', 'lineage.js', 'app.js', 'record.js', 'dataview.js']]
     names.append('scripts/refresh-interface.py')
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT,
                                      text=True).strip()
@@ -33,8 +33,9 @@ def refresh():
     payload = json.loads(raw)
     page = sources['app/index.html'].decode()
     inserts = {'CSS': sources['app/style.css'].decode(), 'WORKER': '',
+               'SQLJS': sources['app/vendor/sql-wasm-inline.js'].decode(),
                'APP': '\n'.join(sources['app/' + name].decode() for name in
-                                ['cloud.js', 'lineage.js', 'app.js', 'record.js']),
+                                ['cloud.js', 'lineage.js', 'app.js', 'record.js', 'dataview.js']),
                'PAYLOAD': raw}
     for key, value in inserts.items():
         page = page.replace('/*__' + key + '__*/', value)

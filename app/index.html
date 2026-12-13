@@ -14,26 +14,36 @@
         <div>
           <h1>Fisheries workflow</h1>
           <p
-            class="intro">Catch and effort → CPUE → stock assessment → management strategy evaluation (MSE).</p>
+            class="intro">Catch and effort data → CPUE → stock assessment → management strategy evaluation (MSE).</p>
         </div>
         <div
           class="header-links"><button id="cpue-results" class="quiet">CPUE results</button><button id="example" class="quiet">Assessment report</button><a href="data.html">Data &amp; SQL</a><a id="offline-download" href="offline.html" download="fisheries-workflow-example.html">Saved example</a><a id="source-code" href="https://github.com/kyuhank/fisheries-workflow-demo" target="_blank" rel="noopener">Source code</a></div>
       </header>
+      <section class="explain" aria-labelledby="explain-title">
+        <h2 id="explain-title">What this shows</h2>
+        <ol>
+          <li><span><strong>One chain.</strong> <span class="explain-detail">Data → CPUE → assessment → MSE run as one workflow.</span></span><button id="explain-run" class="link-button">Run full workflow</button></li>
+          <li><span><strong>A record for every result.</strong> <span class="explain-detail">Each result keeps the data, code and software behind it.</span></span><button id="explain-record" class="link-button">Show record</button></li>
+          <li><span><strong>Only affected steps rerun.</strong> <span class="explain-detail">Change one setting and only the jobs that depend on it run again.</span></span><button id="explain-update" class="link-button">Change growth rate and update</button></li>
+        </ol>
+      </section>
       <section class="controls"
         aria-label="Analysis settings">
         <label>Run mode<select id="mode" aria-describedby="mode-help"><option value="cloud" selected>Live run</option><option value="saved">View example</option><option value="local">Local run</option></select><small id="mode-help">Run analyses on GitHub Actions.</small></label>
         <label>Input transfer<select id="handover" aria-describedby="handover-help"><option value="connected">Automatic transfer</option><option value="manual">Manual handover</option></select><small id="handover-help">Automatic input transfer.</small></label>
         <label>Last data year<select id="snapshot" aria-describedby="snapshot-help"><option selected>2021</option><option>2022</option></select><small id="snapshot-help">Includes this year.</small></label>
-        <label hidden>CPUE A records<select id="filter" aria-describedby="filter-help"><option value="0">All valid effort</option><option value="1200">At least 1,200 hooks</option></select><small id="filter-help">Effort filter for the synthetic example.</small></label>
-        <label>Growth rate: A2 and B2<select id="growth-rate" aria-describedby="growth-rate-help"><option value="0.25">0.25 per year</option><option value="0.30" selected>0.30 per year</option><option value="0.35">0.35 per year</option></select><small id="growth-rate-help">Annual intrinsic growth rate fixed in these two assessment cases.</small></label>
-        <label>MSE catch buffer<select id="mse-buffer" aria-describedby="mse-buffer-help"><option value="0.6">60% of target</option><option value="0.8" selected>80% of target</option><option value="1">100% of target</option></select><small id="mse-buffer-help">Scales the Buffered rule's catch target. Annual changes in requested catch are limited to 15%.</small></label>
+        <label>CPUE A effort filter<select id="filter" aria-describedby="filter-help"><option value="0">Off</option><option value="1200">On</option></select><small id="filter-help">Drops records under 1,200 hooks before CPUE A is fitted.</small></label>
+        <label>Growth rate: A2 and B2<select id="growth-rate" aria-describedby="growth-rate-help"><option value="0.25">0.25 per year</option><option value="0.30" selected>0.30 per year</option><option value="0.35">0.35 per year</option></select><small id="growth-rate-help">Fixed in assessments A2 and B2.</small></label>
+        <label>MSE catch buffer<select id="mse-buffer" aria-describedby="mse-buffer-help"><option value="0.6">60% of target</option><option value="0.8" selected>80% of target</option><option value="1">100% of target</option></select><small id="mse-buffer-help">Scales the Buffered rule's catch target.</small></label>
         <button id="reset" class="quiet" disabled>Start afresh</button></section>
-      <aside id="mode-notice" class="mode-notice" role="status" hidden><div><strong>Showing the saved example</strong><p id="mode-notice-message"></p></div><button id="dismiss-mode-notice" class="quiet" aria-label="Dismiss mode notice">Dismiss ×</button></aside>
+      <aside id="mode-notice" class="mode-notice" role="status" hidden><div><strong>Showing the saved example</strong><p id="mode-notice-message"></p><p><a id="mode-notice-offline" href="https://kyuhank.github.io/fisheries-workflow-demo/downloads/">Offline archive</a> · runs on your own computer with Docker.</p></div><button id="dismiss-mode-notice" class="quiet" aria-label="Dismiss mode notice">Dismiss ×</button></aside>
       <aside id="local-run-help" class="local-run-help" hidden><div><strong>Run on this computer</strong><p>Download and extract the runnable example, restore its Docker images, then start the local service:</p><code>sh scripts/local.sh --port 8765</code><p>Open <a href="http://127.0.0.1:8765/" target="_blank" rel="noopener">127.0.0.1:8765</a> to execute its R/Make containers offline. An HTML file alone displays saved results.</p></div><div class="local-run-actions"><button id="local-run-download" class="quiet">Download runnable example</button><a id="local-run-instructions" href="https://github.com/kyuhank/fisheries-workflow-demo/blob/main/OFFLINE.md#local-run" target="_blank" rel="noopener">Setup &amp; offline images ↗</a></div></aside>
       <section class="status" id="status"
         aria-live="polite"><span class="status-icon spinner" id="status-icon"></span><div><strong id="status-title">Loading the demonstration</strong><p id="status-message">The live connection starts when the page is ready.</p><p id="run-progress" class="run-progress" hidden><span id="run-phase"></span><span id="run-completed"></span><span id="run-elapsed"></span></p></div><span id="run-id"></span><button id="retry-connection" class="quiet" hidden>Retry connection</button><button id="saved-fallback" class="quiet" hidden>View saved example</button><a id="github-run" hidden target="_blank" rel="noopener">Execution ↗</a></section>
-      <nav class="tabs"
-        aria-label="View"><button class="active" data-tab="workflow" aria-selected="true">Workflow diagram</button><button data-tab="jobs" aria-selected="false">Orchestration tool</button><span id="completion"></span></nav>
+      <section id="replay-bar" class="replay-bar" hidden aria-live="polite"><div><strong id="replay-title">Replay of a saved run</strong><p id="replay-label"></p></div><div class="run-actions"><button id="replay-run" class="primary">Replay run</button><button id="replay-stop" class="quiet" hidden>Stop replay</button></div></section>
+      <p id="next-step" class="next-step" role="status" hidden></p>
+      <nav class="tabs view-switch"
+        aria-label="View"><button class="active" data-tab="workflow" aria-selected="true"><strong>Workflow diagram</strong><small>The chain of analyses</small></button><button data-tab="jobs" aria-selected="false"><strong>Orchestration tool</strong><small>Each job's status, inputs and run record</small></button><span id="completion"></span></nav>
       <section class="view-guide" aria-labelledby="view-guide-title">
         <div><h2 id="view-guide-title">Workflow</h2><p id="view-guide-description">Arrows link each analysis to its inputs.</p></div>
         <a id="view-guide-link" href="#orchestration">Open Orchestration tool <span aria-hidden="true">→</span></a>
@@ -73,7 +83,7 @@
             </section>
             <section id="task-jobs" hidden>
               <div
-                class="task-heading"><h3 id="task-title">Data management</h3><span id="task-subtitle"></span><label>Task<select id="task-filter" aria-label="Filter jobs by task"><option value="">All tasks</option><option value="data">Data management</option><option value="cpue">CPUE analysis</option><option value="assessment">Stock assessment</option><option value="mse">Management strategy evaluation</option></select></label><label>Status<select id="job-status-filter" aria-label="Filter jobs by status"><option value="">All states</option><option value="running">Running</option><option value="waiting">Waiting</option><option value="handover">Awaiting file</option><option value="complete">Complete</option><option value="retained">Reused</option><option value="outdated">Inputs changed</option><option value="failed">Failed</option></select></label></div>
+                class="task-heading"><h3 id="task-title">Data management</h3><span id="task-subtitle"></span><label>Task<select id="task-filter" aria-label="Filter jobs by task"><option value="">All tasks</option><option value="data">Data management</option><option value="cpue">CPUE analysis</option><option value="assessment">Stock assessment</option><option value="mse">Management strategy evaluation</option></select></label><label>Status<select id="job-status-filter" aria-label="Filter jobs by status"><option value="">All states</option><option value="running">Running</option><option value="waiting">Waiting</option><option value="handover">Awaiting file</option><option value="complete">Complete</option><option value="retained">Kept</option><option value="outdated">Inputs changed</option><option value="failed">Failed</option></select></label></div>
               <div class="job-table-wrap">
                 <table class="job-table">
                   <thead>
@@ -98,18 +108,22 @@
         <div><strong>Execution record</strong><button id="record-close" class="quiet">Hide record</button></div>
         <pre id="execution-log">No execution yet.</pre>
       </section>
-      <footer><p>Recorded catch and effort · teaching models</p><p id="execution-note">Online results expire after 10 minutes. Saved reports can be viewed without an internet connection.</p><button id="licences" class="quiet">Sources &amp; licences</button><a href="https://github.com/kyuhank/fisheries-workflow-demo/releases" target="_blank" rel="noopener">Preserved versions ↗</a></footer>
+      <footer><p>Public aggregated catch and effort · teaching models · not stock advice</p><p id="live-checked" hidden></p><p id="execution-note">Online results expire after 10 minutes. Saved reports can be viewed without an internet connection.</p><button id="licences" class="quiet">Sources &amp; licences</button><a href="https://github.com/kyuhank/fisheries-workflow-demo/releases" target="_blank" rel="noopener">Preserved versions ↗</a></footer>
     </main>
     <dialog id="output-dialog">
       <header><div><span class="eyebrow" id="output-kind">Job output</span><h2 id="output-title"></h2></div><div class="output-actions"><button id="output-run" class="primary" hidden>Run this job</button><button id="output-close" class="quiet" aria-label="Close output">Close ×</button></div></header>
-      <nav><button class="active" data-output="report">Results</button><button data-output="data">Data</button><button data-output="log">Log</button><button data-output="record">Inputs &amp; versions</button><a id="open-output-pdf" class="quiet" target="_blank" rel="noopener" hidden>Open PDF ↗</a><button id="save-output" class="quiet">Save PDF</button></nav>
+      <nav><button class="active" data-output="report">Results</button><button data-output="table" hidden>Data view</button><button data-output="data">Values</button><button data-output="log">Log</button><button data-output="record">Inputs &amp; versions</button><a id="open-output-pdf" class="quiet" target="_blank" rel="noopener" hidden>Open PDF ↗</a><button id="save-output" class="quiet">Download PDF</button></nav>
       <section id="output-record" hidden aria-label="Recorded inputs and versions"></section>
+      <section id="output-table" class="data-view" hidden aria-label="Database snapshot"></section>
       <iframe id="output-frame" sandbox="allow-same-origin"
         title="Analysis results"></iframe>
       <pre id="output-json" hidden></pre>
     </dialog>
     <script id="demo-payload" type="application/json">
     /*__PAYLOAD__*/
+    </script>
+    <script>
+    /*__SQLJS__*/
     </script>
     <script>
     /*__APP__*/

@@ -64,7 +64,7 @@ class CloudRun {
 
   async connect() {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 8000);
+    const timeout = setTimeout(() => controller.abort(), 5000);
     try {
       const info = await this.request(
         "/info",
@@ -93,7 +93,7 @@ class CloudRun {
       return { records: {} };
     } catch (error) {
       if (controller.signal.aborted) {
-        throw Error("The live service did not respond within 8 seconds.");
+        throw Error("The live service did not respond within 5 seconds.");
       }
       throw error;
     } finally {
