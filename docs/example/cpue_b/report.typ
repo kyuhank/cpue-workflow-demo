@@ -400,13 +400,16 @@
   inset: 6pt,
   stroke: none
 )
+#set page(background: image("report-watermark.svg", width: 100%, height: 100%))
+#set text(fill: rgb("#243649"))
+#show link: set text(fill: rgb("#17688a"))
 #let brand-color = (:)
 #let brand-color-background = (:)
 #let brand-logo = (:)
 
 #set page(
   paper: "a4",
-  margin: (x: 15mm,y: 15mm,),
+  margin: (x: 15mm,y: 13mm,),
   numbering: "1",
   columns: 1,
 )
@@ -414,43 +417,40 @@
 #show: doc => article(
   lang: "en",
   region: "NZ",
-  fontsize: 10pt,
+  font: ("DejaVu Sans",),
+  fontsize: 9.5pt,
   toc_title: [Table of contents],
   toc_depth: 3,
   doc,
 )
 
-= CPUE analysis B
-<cpue-analysis-b>
-#strong[CPUE analyst] · Run 001 · Years 2000--2021
-
-Calculation finished (container exit 0).
+#block(width: 100%, fill: rgb("#eef3f6"), inset: (x: 9pt, y: 7pt), radius: 3pt, below: 9pt)[#text(size: 14pt, weight: "bold", "CPUE analysis B") \ #text(size: 8.5pt, fill: rgb("#637485"), "Job cpue_b · CPUE analyst · Run 001 · Data 2000–2021")]
+Estimates an annual CPUE index from the selected catch and effort records.
 
 #box(image("report_files/figure-typst/unnamed-chunk-1-1.svg"))
 
 #table(
-  columns: (12.68%, 7.04%, 12.68%, 14.08%, 15.49%, 21.13%, 16.9%),
-  align: (left,left,left,left,left,left,left,),
-  table.header([Analysis], [Rows], [Excluded], [Converged], [Dispersion], [Score residual], [Final index],),
+  columns: (16.67%, 20.51%, 12.82%, 35.9%, 14.1%),
+  align: (left,left,left,left,left,),
+  table.header([Records used], [Records dropped], [Years], [Index 2021 (first year = 1)], [Dispersion],),
   table.hline(),
-  [B], [132], [0], [Yes], [3011], [1.332e-15], [0.6146],
+  [132], [0], [2000--2021], [0.6146], [3,011],
 )
+#strong[Checks:] Run completed without errors; model converged; largest score residual 1.332e-15.
+
 Quasipoisson GLM: year + quarter. Nominal = 1,000 × annual fish / annual hooks; both curves use the same selected records. Arithmetic mean of response-scale predictions with equal fixed stratum weights. The relative index passed to assessment equals one in its first year.
 
 #strong[Scope:] Fiji fleet; six observed cell--quarter strata, 2000--2021; aggregate records without vessel effects or confidence intervals.
 
-#strong[Inputs used]
+#strong[Inputs used:] Extract data (Data analyst, Run 001).
 
-#table(
-  columns: 3,
-  align: (left,left,left,),
-  table.header([Input], [Analyst], [Produced in],),
-  table.hline(),
-  [Extract data], [Data analyst], [Run 001],
-)
-
-#horizontalrule
-
-Saved files: #NormalTok("report-data.json"); · #NormalTok("record.json"); · #link("https://github.com/kyuhank/fisheries-workflow-cpue-demo/commit/7d17fc5962466cdabc27d17e004bed87136b38bc")[Code 7d17fc59] · #link("https://github.com/kyuhank/fisheries-workflow-demo/commit/0a9e48765626e08f5e8f7cc145f73ac59a3364f9")[Workflow 0a9e4876] · Image 9dea950a713b.
+#block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
+#set text(size: 7.5pt, fill: rgb("#7a8794"))
+Saved files: #NormalTok("report-data.json"); · #NormalTok("record.json"); · #link("https://github.com/kyuhank/fisheries-workflow-cpue-demo/commit/a4fe358e1ca4400556ca7ca9ec14af098e9ea61d")[Code a4fe358e] · #link("https://github.com/kyuhank/fisheries-workflow-demo/commit/2afe2f496bf75dbc9b54410f250405c6f07ad910")[Workflow 2afe2f49] · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[Source 1] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[Source 2].
+
+]
+
+
+

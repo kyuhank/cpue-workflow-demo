@@ -400,13 +400,16 @@
   inset: 6pt,
   stroke: none
 )
+#set page(background: image("report-watermark.svg", width: 100%, height: 100%))
+#set text(fill: rgb("#243649"))
+#show link: set text(fill: rgb("#17688a"))
 #let brand-color = (:)
 #let brand-color-background = (:)
 #let brand-logo = (:)
 
 #set page(
   paper: "a4",
-  margin: (x: 15mm,y: 15mm,),
+  margin: (x: 15mm,y: 13mm,),
   numbering: "1",
   columns: 1,
 )
@@ -414,54 +417,48 @@
 #show: doc => article(
   lang: "en",
   region: "NZ",
-  fontsize: 10pt,
+  font: ("DejaVu Sans",),
+  fontsize: 9.5pt,
   toc_title: [Table of contents],
   toc_depth: 3,
   doc,
 )
 
-= Prepare MSE
-<prepare-mse>
-#strong[MSE analyst] · Run 001 · Data through 2021
-
-Calculation finished (container exit 0).
+#block(width: 100%, fill: rgb("#eef3f6"), inset: (x: 9pt, y: 7pt), radius: 3pt, below: 9pt)[#text(size: 14pt, weight: "bold", "Prepare MSE") \ #text(size: 8.5pt, fill: rgb("#637485"), "Job mse_prepare · MSE analyst · Run 001 · Data to 2021")]
+Sets up the management trials from the fitted assessment cases.
 
 #table(
   columns: 4,
   align: (left,left,left,left,),
   table.header([Case], [First future year], [Starting B/K], [Reference catch (t/y)],),
   table.hline(),
-  [Assessment A1], [2022], [0.4952], [73590],
-  [Assessment A2], [2022], [0.4909], [73590],
-  [Assessment B1], [2022], [0.4774], [73590],
-  [Assessment B2], [2022], [0.474], [73590],
+  [Assessment A1], [2022], [0.4952], [73,590],
+  [Assessment A2], [2022], [0.4909], [73,590],
+  [Assessment B1], [2022], [0.4774], [73,590],
+  [Assessment B2], [2022], [0.474], [73,590],
 )
 #table(
   columns: 4,
   align: (left,left,left,left,),
-  table.header([Future years], [Trials/case/scenario], [Growth CV], [Observation CV],),
+  table.header([Future years], [Trials per case and scenario], [Growth CV], [Observation CV],),
   table.hline(),
   [15], [20], [0.2], [0.15],
 )
-160 saved error streams for 4 cases × 2 scenarios × 20 trials; count matches the trial design. Seed: 20260915. Each rule receives the same cases and errors, starting after the final historical catch.
+#strong[Checks:] Run completed without errors; 160 saved error streams match the trial design.
+
+4 cases × 2 scenarios × 20 trials. Seed: 20260915. Each rule receives the same cases and errors, starting after the final historical catch.
 
 #strong[Scope:] these illustrative trials use simplified fitted cases and errors; trial fractions are not calibrated management risks.
 
-#strong[Inputs used]
+#strong[Inputs used:] Assessment A1 (Assessment analyst, Run 001); Assessment A2 (Assessment analyst, Run 001); Assessment B1 (Assessment analyst, Run 001); Assessment B2 (Assessment analyst, Run 001).
 
-#table(
-  columns: 3,
-  align: (left,left,left,),
-  table.header([Input], [Analyst], [Produced in],),
-  table.hline(),
-  [Assessment A1], [Assessment analyst], [Run 001],
-  [Assessment A2], [Assessment analyst], [Run 001],
-  [Assessment B1], [Assessment analyst], [Run 001],
-  [Assessment B2], [Assessment analyst], [Run 001],
-)
-
-#horizontalrule
-
-Saved files: #NormalTok("report-data.json"); · #NormalTok("record.json"); · #link("https://github.com/kyuhank/fisheries-workflow-mse-demo/commit/bfd7066a5b7fad6bc302bf311d63b20e32dfa9a4")[Code bfd7066a] · #link("https://github.com/kyuhank/fisheries-workflow-demo/commit/0a9e48765626e08f5e8f7cc145f73ac59a3364f9")[Workflow 0a9e4876] · Image 9dea950a713b.
+#block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
+#set text(size: 7.5pt, fill: rgb("#7a8794"))
+Saved files: #NormalTok("report-data.json"); · #NormalTok("record.json"); · #link("https://github.com/kyuhank/fisheries-workflow-mse-demo/commit/467732d2cc35fec9dcefda2cb54144e3ac37310d")[Code 467732d2] · #link("https://github.com/kyuhank/fisheries-workflow-demo/commit/2afe2f496bf75dbc9b54410f250405c6f07ad910")[Workflow 2afe2f49] · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[Source 1] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[Source 2].
+
+]
+
+
+

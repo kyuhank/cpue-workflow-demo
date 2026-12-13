@@ -400,13 +400,16 @@
   inset: 6pt,
   stroke: none
 )
+#set page(background: image("report-watermark.svg", width: 100%, height: 100%))
+#set text(fill: rgb("#243649"))
+#show link: set text(fill: rgb("#17688a"))
 #let brand-color = (:)
 #let brand-color-background = (:)
 #let brand-logo = (:)
 
 #set page(
   paper: "a4",
-  margin: (x: 15mm,y: 15mm,),
+  margin: (x: 15mm,y: 13mm,),
   numbering: "1",
   columns: 1,
 )
@@ -414,49 +417,43 @@
 #show: doc => article(
   lang: "en",
   region: "NZ",
-  fontsize: 10pt,
+  font: ("DejaVu Sans",),
+  fontsize: 9.5pt,
   toc_title: [Table of contents],
   toc_depth: 3,
   doc,
 )
 
-= Compare assessments
-<compare-assessments>
-#strong[Assessment analyst] · Run 001 · Years 2000--2021
-
-Calculation finished (container exit 0).
+#block(width: 100%, fill: rgb("#eef3f6"), inset: (x: 9pt, y: 7pt), radius: 3pt, below: 9pt)[#text(size: 14pt, weight: "bold", "Compare assessments") \ #text(size: 8.5pt, fill: rgb("#637485"), "Job assessment_summary · Assessment analyst · Run 001 · Data 2000–2021")]
+Compares the four fitted assessment cases.
 
 #box(image("report_files/figure-typst/unnamed-chunk-1-1.svg"))
 
 #table(
-  columns: (20.29%, 18.84%, 21.74%, 14.49%, 24.64%),
-  align: (left,left,left,left,left,),
-  table.header([Case], [Fixed r (/y)], [Capacity K (t)], [Final B/K], [Numerical checks],),
+  columns: 4,
+  align: (left,left,left,left,),
+  table.header([Case], [Fixed r (/y)], [Capacity K (t)], [Final B/K],),
   table.hline(),
-  [Assessment A1], [0.25], [1029000], [0.5011], [Pass],
-  [Assessment A2], [0.3], [890200], [0.4949], [Pass],
-  [Assessment B1], [0.25], [1012000], [0.4845], [Pass],
-  [Assessment B2], [0.3], [877700], [0.4792], [Pass],
+  [Assessment A1], [0.25], [1,029,000], [0.5011],
+  [Assessment A2], [0.3], [890,200], [0.4949],
+  [Assessment B1], [0.25], [1,012,000], [0.4845],
+  [Assessment B2], [0.3], [877,700], [0.4792],
 )
+#strong[Checks:] Run completed without errors; all fits converged and passed numerical checks.
+
 B/K uses each case's carrying capacity. Fitted parameters and next-year biomass pass to management trial preparation.
 
 #strong[Scope:] selected-fleet CPUE and stock-wide catches are combined only to illustrate the workflow.
 
-#strong[Inputs used]
+#strong[Inputs used:] Assessment A1 (Assessment analyst, Run 001); Assessment A2 (Assessment analyst, Run 001); Assessment B1 (Assessment analyst, Run 001); Assessment B2 (Assessment analyst, Run 001).
 
-#table(
-  columns: 3,
-  align: (left,left,left,),
-  table.header([Input], [Analyst], [Produced in],),
-  table.hline(),
-  [Assessment A1], [Assessment analyst], [Run 001],
-  [Assessment A2], [Assessment analyst], [Run 001],
-  [Assessment B1], [Assessment analyst], [Run 001],
-  [Assessment B2], [Assessment analyst], [Run 001],
-)
-
-#horizontalrule
-
-Saved files: #NormalTok("report-data.json"); · #NormalTok("record.json"); · #link("https://github.com/kyuhank/fisheries-workflow-assessment-demo/commit/50412b29afff933601eb2c04ffa56b71702538ac")[Code 50412b29] · #link("https://github.com/kyuhank/fisheries-workflow-demo/commit/0a9e48765626e08f5e8f7cc145f73ac59a3364f9")[Workflow 0a9e4876] · Image 9dea950a713b.
+#block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
+#set text(size: 7.5pt, fill: rgb("#7a8794"))
+Saved files: #NormalTok("report-data.json"); · #NormalTok("record.json"); · #link("https://github.com/kyuhank/fisheries-workflow-assessment-demo/commit/5ac9b0b1e253d193fc16f913578da49d32cac46e")[Code 5ac9b0b1] · #link("https://github.com/kyuhank/fisheries-workflow-demo/commit/2afe2f496bf75dbc9b54410f250405c6f07ad910")[Workflow 2afe2f49] · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[Source 1] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[Source 2].
+
+]
+
+
+

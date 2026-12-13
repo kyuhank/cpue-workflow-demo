@@ -400,13 +400,16 @@
   inset: 6pt,
   stroke: none
 )
+#set page(background: image("report-watermark.svg", width: 100%, height: 100%))
+#set text(fill: rgb("#243649"))
+#show link: set text(fill: rgb("#17688a"))
 #let brand-color = (:)
 #let brand-color-background = (:)
 #let brand-logo = (:)
 
 #set page(
   paper: "a4",
-  margin: (x: 15mm,y: 15mm,),
+  margin: (x: 15mm,y: 13mm,),
   numbering: "1",
   columns: 1,
 )
@@ -414,45 +417,40 @@
 #show: doc => article(
   lang: "en",
   region: "NZ",
-  fontsize: 10pt,
+  font: ("DejaVu Sans",),
+  fontsize: 9.5pt,
   toc_title: [Table of contents],
   toc_depth: 3,
   doc,
 )
 
-= Assessment A2
-<assessment-a2>
-#strong[Assessment analyst] · Run 001 · Years 2000--2021
-
-Calculation finished (container exit 0).
+#block(width: 100%, fill: rgb("#eef3f6"), inset: (x: 9pt, y: 7pt), radius: 3pt, below: 9pt)[#text(size: 14pt, weight: "bold", "Assessment A2") \ #text(size: 8.5pt, fill: rgb("#637485"), "Job assessment_a2 · Assessment analyst · Run 001 · Data 2000–2021")]
+Fits a surplus-production model to the CPUE index and catches, with the growth rate fixed.
 
 #box(image("report_files/figure-typst/unnamed-chunk-1-1.svg"))
 
 #table(
   columns: 4,
   align: (left,left,left,left,),
-  table.header([Fixed r (/y)], [Capacity K (t)], [Catchability q], [Final B/K],),
+  table.header([Fixed r (/y)], [Capacity K (t)], [Catchability q], [Final B/K (2021)],),
   table.hline(),
-  [0.3], [890200], [1.039e-06], [0.4949],
+  [0.3], [890,200], [1.039e-06], [0.4949],
 )
-#strong[Numerical checks:] Pass. Maximum balance residual 5.821e-11 t (tolerance 9.45e-04 t); projected gradient 2.838e-09 (tolerance 1e-04); active bound: none.
+#strong[Checks:] Run completed without errors; fit converged and numerical checks passed; balance residual 5.821e-11 t (tolerance 9.45e-04 t); projected gradient 2.838e-09 (tolerance 1e-04).
 
 B/K uses each case's carrying capacity. Fitted parameters and next-year biomass pass to management trial preparation.
 
 #strong[Scope:] selected-fleet CPUE and stock-wide catches are combined only to illustrate the workflow.
 
-#strong[Inputs used]
+#strong[Inputs used:] Prepare inputs A (Assessment analyst, Run 001).
 
-#table(
-  columns: 3,
-  align: (left,left,left,),
-  table.header([Input], [Analyst], [Produced in],),
-  table.hline(),
-  [Prepare inputs A], [Assessment analyst], [Run 001],
-)
-
-#horizontalrule
-
-Saved files: #NormalTok("report-data.json"); · #NormalTok("record.json"); · #link("https://github.com/kyuhank/fisheries-workflow-assessment-demo/commit/50412b29afff933601eb2c04ffa56b71702538ac")[Code 50412b29] · #link("https://github.com/kyuhank/fisheries-workflow-demo/commit/0a9e48765626e08f5e8f7cc145f73ac59a3364f9")[Workflow 0a9e4876] · Image 9dea950a713b.
+#block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
+#set text(size: 7.5pt, fill: rgb("#7a8794"))
+Saved files: #NormalTok("report-data.json"); · #NormalTok("record.json"); · #link("https://github.com/kyuhank/fisheries-workflow-assessment-demo/commit/5ac9b0b1e253d193fc16f913578da49d32cac46e")[Code 5ac9b0b1] · #link("https://github.com/kyuhank/fisheries-workflow-demo/commit/2afe2f496bf75dbc9b54410f250405c6f07ad910")[Workflow 2afe2f49] · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[Source 1] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[Source 2].
+
+]
+
+
+
