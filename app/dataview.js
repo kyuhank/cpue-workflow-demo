@@ -1,11 +1,18 @@
 /** Read-only view of the saved SQLite snapshot for the data jobs.
  * Uses the vendored sql.js build inside this page; no service is contacted. */
 var DATA_VIEW_JOBS = ["submission", "qc", "database", "extract"];
-var DATA_VIEW_UNITS = {
-  set_id: "record ID", source_row: "source row", year: "year", fleet: "fleet",
-  quarter: "quarter", cell: "5° cell", stratum: "cell–quarter", hooks: "hooks",
-  catch_n: "catch (fish)", catch_t: "catch (t)", records: "records",
-};
+// Column headings with units, and the order columns appear in: keys first,
+// then catch, effort and rate, then identifiers.
+var DATA_VIEW_COLUMNS = [
+  ["table", "Table"], ["year", "Year"], ["quarter", "Quarter"], ["cell", "5° cell"],
+  ["stratum", "Cell–quarter"], ["fleet", "Fleet"], ["check", "Check"], ["result", "Result"],
+  ["catch_n", "Catch (fish)"], ["catch_t", "Catch (t)"], ["hooks", "Effort (hooks)"],
+  ["cpue", "CPUE (fish per 1,000 hooks)"], ["records", "Records"], ["rows", "Rows"],
+  ["reason", "Reason"], ["set_id", "Record ID"], ["source_row", "Source row"],
+];
+var DATA_VIEW_UNITS = Object.fromEntries(DATA_VIEW_COLUMNS);
+var DATA_VIEW_KEYS = ["year", "quarter", "source_row"];
+var DATA_VIEW_DECIMALS = { cpue: 2 };
 var dataViewEngine = null;
 var dataViewSnapshot = null;
 
@@ -40,15 +47,31 @@ function dataViewRows(db, sql, params = []) {
   return rows;
 }
 
-function dataViewValue(value, column) {
+function dataViewDecimals(rows, column) {
+  if (column in DATA_VIEW_DECIMALS) return DATA_VIEW_DECIMALS[column];
+  const values = rows.map((row) => row[column]).filter((value) => typeof value === "number");
+  return values.every(Number.isInteger) ? 0 : values.some((value) => Math.abs(value) < 10) ? 2 : 1;
+}
+
+function dataViewValue(value, column, decimals = 0) {
   if (typeof value !== "number") return value ?? "";
-  if (["year", "quarter", "source_row"].includes(column)) return String(value);
-  return Number.isInteger(value)
-    ? value.toLocaleString("en-NZ")
-    : value.toLocaleString("en-NZ", { maximumFractionDigits: 1 });
+  if (DATA_VIEW_KEYS.includes(column)) return String(value);
+  return value.toLocaleString("en-NZ", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+}
+
+function dataViewOrder(columns) {
+  const rank = (column) => {
+    const index = DATA_VIEW_COLUMNS.findIndex(([name]) => name === column);
+    return index < 0 ? DATA_VIEW_COLUMNS.length : index;
+  };
+  return [...columns].sort((left, right) => rank(left) - rank(right));
 }
 
 function dataViewTable(columns, rows, limit = 50) {
+  columns = dataViewOrder(columns);
+  const numeric = Object.fromEntries(columns.map((column) => [column,
+    !DATA_VIEW_KEYS.includes(column) && rows.some((row) => typeof row[column] === "number")]));
+  const decimals = Object.fromEntries(columns.map((column) => [column, dataViewDecimals(rows, column)]));
   const wrap = uiElement("div", "data-table-wrap");
   const table = uiElement("table", "data-table");
   const head = document.createElement("thead"), headRow = document.createElement("tr");
@@ -63,7 +86,8 @@ function dataViewTable(columns, rows, limit = 50) {
     body.replaceChildren(...sorted.slice(0, limit).map((row) => {
       const line = document.createElement("tr");
       for (const column of columns) {
-        const cell = uiElement("td", typeof row[column] === "number" ? "number" : "", dataViewValue(row[column], column));
+        const cell = uiElement("td", numeric[column] ? "number" : DATA_VIEW_KEYS.includes(column) ? "key" : "text",
+          dataViewValue(row[column], column, decimals[column]));
         line.append(cell);
       }
       return line;
@@ -72,6 +96,7 @@ function dataViewTable(columns, rows, limit = 50) {
   for (const column of columns) {
     const cell = document.createElement("th");
     cell.scope = "col";
+    if (numeric[column]) cell.className = "number";
     const button = uiElement("button", "sort", DATA_VIEW_UNITS[column] || column);
     button.title = "Sort by " + (DATA_VIEW_UNITS[column] || column);
     button.onclick = () => {
@@ -88,8 +113,8 @@ function dataViewTable(columns, rows, limit = 50) {
   fill();
   wrap.append(table);
   const note = uiElement("p", "data-note", rows.length > limit
-    ? `First ${limit} of ${rows.length.toLocaleString("en-NZ")} rows. Select a column heading to sort.`
-    : `${rows.length.toLocaleString("en-NZ")} rows. Select a column heading to sort.`);
+    ? `First ${limit} of ${rows.length.toLocaleString("en-NZ")} rows · select a heading to sort`
+    : `${rows.length.toLocaleString("en-NZ")} rows · select a heading to sort`);
   const section = uiElement("div", "data-block");
   section.append(wrap, note);
   return section;
@@ -100,8 +125,9 @@ function dataViewColumns(rows, fallback = []) {
 }
 
 function dataViewYearly(db) {
-  const rows = dataViewRows(db, "SELECT year, COUNT(*) AS records, SUM(hooks) AS hooks, SUM(catch_n) AS catch_n FROM sets GROUP BY year ORDER BY year");
-  return dataViewTable(["year", "records", "hooks", "catch_n"], rows, 100);
+  const rows = dataViewRows(db, "SELECT year, COUNT(*) AS records, SUM(hooks) AS hooks, SUM(catch_n) AS catch_n, " +
+    "1000.0 * SUM(catch_n) / SUM(hooks) AS cpue FROM sets GROUP BY year ORDER BY year");
+  return dataViewTable(["year", "records", "catch_n", "hooks", "cpue"], rows, 100);
 }
 
 function dataViewHeading(text) {
@@ -146,7 +172,7 @@ async function renderDataView(output) {
             `These are the corrected records. The provider's first copy had zero hooks in ${returned.join(", ")}; Quality check returned it.`));
         }
       }
-      const sets = dataViewRows(db, "SELECT * FROM sets ORDER BY year, stratum, source_row");
+      const sets = dataViewRows(db, "SELECT *, CASE WHEN hooks > 0 THEN 1000.0 * catch_n / hooks END AS cpue FROM sets ORDER BY year, stratum, source_row");
       parts.push(dataViewHeading("Records (sets table)"), dataViewTable(dataViewColumns(sets), sets));
       const catches = dataViewRows(db, "SELECT * FROM removals ORDER BY year");
       parts.push(dataViewHeading("Annual catch (removals table)"), dataViewTable(dataViewColumns(catches), catches));

@@ -10,7 +10,7 @@ const publicExample = payload.cloud?.data_kind === "public-wcpfc-albacore" ||
   !!payload.saved?.outputs?.extract?.output?.sets?.[0]?.stratum;
 if (publicExample) {
   document.querySelector(".intro").textContent =
-    "Fiji longline albacore · public WCPFC aggregated data · CPUE → assessment → MSE.";
+    "Public Fiji albacore data, run through CPUE, assessment and MSE as one workflow.";
   $("filter-help").textContent = "Drops year-area-quarter cells with fewer than 1 million hooks: 5 of the 132 cells to 2021.";
 }
 let planVersion = 0,
@@ -221,13 +221,20 @@ function affectedByChange(key) {
     byKey[key].parents.some(affectedByChange);
 }
 
+// Job labels read "Run 05 (round 1)"; the workflow run they belong to is "Round 1".
+// Older records carried the workflow run's own label, so they compare directly.
+function recordRound(runId) {
+  const match = /\(round (\d+)\)$/.exec(runId || "");
+  return match ? `Round ${match[1]}` : runId;
+}
+
 function stageStatus(key) {
   if (!busy && mode !== "saved" && records[key] && affectedByChange(key)) {
     return "outdated";
   }
   if (states[key]) return states[key];
   if (!records[key]) return "waiting";
-  return records[key].run_id === latestRun ? "complete" : "retained";
+  return recordRound(records[key].run_id) === latestRun ? "complete" : "retained";
 }
 
 const labels = {
@@ -438,8 +445,10 @@ function jobNode(node, colour, path) {
   status.append(statusText);
   card.append(status);
 
+  // After a run each node shows the label of the execution that made its output.
+  const runLabel = records[key]?.run_id || "";
   const summary = key.endsWith("_summary");
-  if (summary && !multilineStatus) {
+  if (summary && !multilineStatus && !runLabel) {
     const subtitle = svgElement("text", {
       x: 14,
       y: statusY + 22,
@@ -449,19 +458,24 @@ function jobNode(node, colour, path) {
     card.append(subtitle);
   }
 
-  const prior = records[key] &&
-    ["retained", "waiting", "handover", "outdated"].includes(state);
   const origin = svgElement("text", {
     x: database ? w / 2 : 14,
     y: database ? 17 : h - 11,
     "text-anchor": database ? "middle" : "start",
-    class: "node-origin",
+    class: "node-origin" + (runLabel ? " node-run" : ""),
   });
-  origin.textContent = prior
-    ? records[key].run_id
-    : summary
-    ? ""
-    : node.subtitle || "";
+  const labelParts = runLabel.match(/^(Run \d+) \((round \d+)\)$/);
+  const roomForLabel = database ? w - 24 : w - 14 - ((key === "qc" || key === "extract") ? 30 : 54);
+  if (labelParts && runLabel.length * 7.4 > roomForLabel) {
+    // Narrow nodes put the round on a second line above the View control.
+    for (const [index, line] of [labelParts[1], labelParts[2]].entries()) {
+      const part = svgElement("tspan", { x: 14, y: h - 26 + index * 15 });
+      part.textContent = line;
+      origin.append(part);
+    }
+  } else {
+    origin.textContent = runLabel || (summary ? "" : node.subtitle || "");
+  }
   card.append(origin);
 
   const compactView = key === "qc" || key === "extract";
@@ -1936,8 +1950,8 @@ async function activateMode(next, { fallbackReason = "", preserveSelection = fal
     savedEvents().forEach(log);
     replayFinished = false;
     $("replay-label").textContent = savedRunLabel();
-    status("", "Saved results", `${Object.keys(records).length} completed jobs from a recorded run. ` +
-      "Press Replay run to watch it step by step." +
+    status("", "Saved results", `${Object.keys(records).length} jobs from a recorded run. ` +
+      "Press Replay run to watch it." +
       (location.protocol === "file:" ? " Works offline." : ""));
   } else if (unresolvedLive) {
     showError(Object.assign(Error("The previous " + runModeLabel.toLowerCase() + " has an unresolved outcome."), {
@@ -1985,9 +1999,9 @@ async function activateMode(next, { fallbackReason = "", preserveSelection = fal
   }
   $("run-id").textContent = latestRun;
   $("execution-note").textContent = mode === "cloud"
-    ? localBackend ? "Local results stay in your workspace. Download a completed run to keep its outputs and producing records."
-      : "Live results expire after 10 minutes. Download this run to keep them."
-    : "Saved results and run records are available here. Local run explains how to calculate new results on this computer.";
+    ? localBackend ? "Local results stay in your workspace."
+      : "Live results expire after 10 minutes; download a run to keep it."
+    : "Saved results: nothing is recalculated.";
   render();
 }
 
@@ -1996,7 +2010,7 @@ function savedEvents() {
 }
 function savedRunIdentity() {
   const values = Object.values(payload.saved?.records || {});
-  const runs = [...new Set(values.map((record) => record.run_id).filter(Boolean))];
+  const runs = [...new Set(values.map((record) => recordRound(record.run_id)).filter(Boolean))];
   const times = savedEvents().map((event) => event.at).filter(Boolean).sort();
   const started = times[0] ||
     values.map((record) => record.execution?.calculation?.started_at).filter(Boolean).sort()[0] || "";
@@ -2007,10 +2021,10 @@ function savedRunIdentity() {
 }
 function savedRunLabel() {
   const id = savedRunIdentity();
-  return [/\brun\b/i.test(id.run) ? id.run : `Run ${id.run}`, id.date && `recorded ${id.date}`,
+  return [/\b(run|round)\b/i.test(id.run) ? id.run : `Run ${id.run}`, id.date && `recorded ${id.date}`,
     id.actions && `GitHub Actions run ${id.actions}`, id.commit && `code ${id.commit.slice(0, 7)}`]
     .filter(Boolean).join(" · ") +
-    ". Recorded events, about one minute; nothing is recalculated. Results are the saved files, checked against their checksums.";
+    ". Plays back in about a minute; nothing is recalculated.";
 }
 // Compress the recorded event times to about one minute, keeping their order.
 function replaySchedule(events, total = 60000, gap = 150) {

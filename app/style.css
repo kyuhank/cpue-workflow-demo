@@ -2290,3 +2290,122 @@ dialog iframe {
   .mode-notice { flex-direction: column; align-items: flex-start; gap: 4px; }
   .mode-notice > button { align-self: flex-end; padding: 2px 0; }
 }
+
+/* 1.15 refinement: quieter header, grouped settings, one-line view guide,
+   a diagram that fits the page at desktop width, readable tables. */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+main { max-width: 1440px; padding: 20px 32px 18px; }
+.masthead { align-items: center; margin-bottom: 14px; padding-bottom: 12px; }
+.masthead h1 { font-size: clamp(24px, 2.4vw, 30px); letter-spacing: -0.8px; margin: 0 0 4px; }
+.intro { font-size: 14px; }
+.header-links { gap: 6px 16px; font-size: 13px; }
+.header-links .quiet { padding: 4px 0; }
+
+.explain {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  margin: 0 0 14px; padding: 0; border: 0; background: none;
+}
+.explain h2 { margin: 0; font-size: 13px; color: var(--muted); font-weight: 600; }
+.explain ol { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0; list-style: none; }
+.explain li + li::before { content: "·"; margin-right: 18px; color: #9aa8b1; }
+
+.controls {
+  display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px;
+  margin-bottom: 14px;
+}
+.control-group {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 16px;
+  margin: 0; padding: 8px 14px 12px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--paper);
+  min-width: 0;
+}
+.control-group.model-group { flex: 1 1 520px; }
+.control-group legend {
+  padding: 0 4px; font-size: 11px; font-weight: 700; letter-spacing: .3px;
+  color: var(--muted); text-transform: uppercase;
+}
+.controls label { position: relative; gap: 4px; }
+.controls label small,
+.controls label small.tip {
+  /* Helper text: a tooltip on hover or keyboard focus; screen readers read it via aria-describedby. */
+  display: block; position: absolute; z-index: 5; left: 0; top: calc(100% + 6px);
+  width: max-content; max-width: 30ch; min-height: 0; padding: 6px 9px;
+  border-radius: 6px; background: #243649; color: #fff;
+  font-size: 12px; line-height: 1.4; box-shadow: 0 6px 18px #17304420;
+  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .12s;
+}
+.controls label:hover small,
+.controls label:focus-within small { opacity: 1; visibility: visible; }
+.controls .model-group label:last-child small { left: auto; right: 0; }
+.controls .control-group > .quiet { margin: 0 0 4px; }
+.controls select { padding: 6px 28px 6px 9px; }
+
+.status { min-height: 0; padding: 12px 18px; margin-bottom: 14px; }
+.status strong { font-size: 15px; }
+.replay-bar { margin-top: 0; }
+
+.tabs.view-switch { margin-bottom: 8px; }
+.tabs.view-switch button { min-width: 0; padding: 7px 14px; }
+.view-guide {
+  margin: 0 0 10px; padding: 0 2px; border: 0; background: none;
+  justify-content: flex-start; gap: 6px 16px; flex-wrap: wrap;
+}
+.view-guide p { font-size: 13px; }
+
+/* Diagram: fit a 1280 px window; scroll inside the panel only below that. */
+.modules { padding: 14px 10px 6px; }
+.workflow-diagram { min-width: 1080px; }
+.node-run { font-size: 12.5px; font-weight: 600; fill: #50616d; }
+.workflow-node.waiting .node-shape { fill: #fbfcfd; stroke-dasharray: 5 4; stroke-opacity: .75; }
+.workflow-node.waiting .node-status { color: #8a99a3; }
+.workflow-node.complete .node-shape { fill: color-mix(in srgb, var(--accent) 6%, white); }
+.workflow-node.retained .node-shape { fill: #f3f5f6; stroke-opacity: .7; }
+
+.bottom-bar { margin: 10px 0; }
+footer {
+  flex-wrap: wrap; gap: 6px 14px; margin-top: 16px; padding-top: 10px;
+  font-size: 12px; color: #6d7d88;
+}
+footer p:nth-child(2) { margin-left: 0; }
+footer .footer-note::after { content: ""; }
+footer #execution-note::before { content: "·"; margin-right: 14px; color: #9aa8b1; }
+footer .footer-links { display: flex; gap: 16px; margin-left: auto; }
+footer .link-button { font-size: 12px; font-weight: 500; text-decoration: none; }
+
+/* Tables: header units, numbers right-aligned, scroll inside the table only. */
+.data-table-wrap { width: fit-content; max-width: 100%; overflow: auto; -webkit-overflow-scrolling: touch; }
+.data-table { width: max-content; }
+.data-table th { z-index: 1; vertical-align: bottom; max-width: 16ch; }
+.data-table th button.sort { white-space: normal; line-height: 1.3; }
+.data-table th.number, .data-table th.number button.sort { text-align: right; }
+.data-table th button.sort { width: 100%; text-align: left; cursor: pointer; }
+.data-table th[aria-sort="ascending"] button.sort::after { content: " ▲"; font-size: 9px; }
+.data-table th[aria-sort="descending"] button.sort::after { content: " ▼"; font-size: 9px; }
+.data-table td { padding: 5px 10px; }
+.data-table td.key { color: var(--ink); }
+.data-table td.text { text-align: left; }
+.data-table td.number { text-align: right; }
+.data-table td.text:last-child { white-space: normal; min-width: 24ch; max-width: 48ch; }
+.data-table tbody tr:nth-child(even) td { background: #fafbfc; }
+
+@media (max-width: 650px) {
+  main { padding: 14px 16px; }
+  .masthead { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .explain { gap: 6px 10px; }
+  .explain li + li::before { margin-right: 10px; }
+  .explain ol { gap: 4px 10px; }
+  .control-group { width: 100%; padding: 8px 12px 10px; }
+  .controls label { flex: 1 1 140px; }
+  .controls select { width: 100%; }
+  .controls label small.tip { display: none; }
+  footer .footer-links { margin-left: 0; }
+  footer #execution-note::before { content: none; }
+}
+@media (max-width: 650px) {
+  .explain ol { flex-direction: column; gap: 6px; }
+  .explain li + li::before { content: none; }
+  .controls label { align-content: start; }
+}
