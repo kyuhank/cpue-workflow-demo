@@ -127,9 +127,9 @@ To archive a new version (owner only):
 1. In Zenodo, sign in with GitHub and turn on this repository under
    Account > GitHub.
 2. Set `version` and `date-released` in `CITATION.cff` to the new version
-   (1.14.3 for this saved example) and commit on `main`.
-3. Create a GitHub release with tag `v1.14.3` and attach
-   `docs/downloads/fisheries-workflow-offline-1.14.3.zip` and its `.sha256`.
+   (1.15.0 for this saved example) and commit on `main`.
+3. Create a GitHub release with tag `v1.15.0` and attach
+   `docs/downloads/fisheries-workflow-offline-1.15.0.zip` and its `.sha256`.
 4. Zenodo archives the release and gives it a DOI. Add the DOI to `CITATION.cff`
    and the README.
 
