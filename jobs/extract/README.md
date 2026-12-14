@@ -18,7 +18,7 @@ From the repository root, run this job and prepare any required inputs:
 make job JOB=extract
 ```
 
-[run.R](https://github.com/kyuhank/fisheries-workflow-cpue-demo/blob/2058f3bb41da91a2305e60380c4aa6f1cbb1e716/jobs/extract/run.R) is the entry point. It receives the coordinator’s named
+[run.R](https://github.com/kyuhank/fisheries-workflow-cpue-demo/blob/8fede2f8dae12bc4c2f27c91df4d4bdfe947c16b/jobs/extract/run.R) is the entry point. It receives the coordinator’s named
 `context` and uses the recorded shared libraries; a copied script is not standalone.
 See the [job guide](../README.md) for container and output options.
 
@@ -26,7 +26,7 @@ See the [job guide](../README.md) for container and output options.
 | --- | --- |
 | `runs/extract/output.json` | saved calculation result |
 | `runs/extract/report.pdf` | compiled Quarto result PDF |
-| `runs/extract/report.html` | result page from [component renderer](https://github.com/kyuhank/fisheries-workflow-cpue-demo/blob/2058f3bb41da91a2305e60380c4aa6f1cbb1e716/R/render.R) |
+| `runs/extract/report.html` | result page from [component renderer](https://github.com/kyuhank/fisheries-workflow-cpue-demo/blob/8fede2f8dae12bc4c2f27c91df4d4bdfe947c16b/R/render.R) |
 | `runs/extract/record.json` | producing inputs, settings, exact code and software |
 
 **Used by:** [CPUE analysis A (`cpue_a`)](../cpue_a/README.md), [CPUE analysis B (`cpue_b`)](../cpue_b/README.md), [Prepare inputs A (`prepare_a`)](../prepare_a/README.md), [Prepare inputs B (`prepare_b`)](../prepare_b/README.md).

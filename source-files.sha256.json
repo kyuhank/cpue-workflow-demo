@@ -3,14 +3,14 @@
   "repositories": {
     "cpue": {
       "repository": "https://github.com/kyuhank/fisheries-workflow-cpue-demo",
-      "commit": "2058f3bb41da91a2305e60380c4aa6f1cbb1e716",
+      "commit": "8fede2f8dae12bc4c2f27c91df4d4bdfe947c16b",
       "files": {
         "LICENSE": "26c8d9e75d01952b966e310e5133714f48891fd9c1d3834ab8420c5681536403",
         "Makefile": "50092a2d4ed1f9b614d75eb0e2c00f1dab114753cbfad91c3ddb8a36a7566472",
         "R/adapter.R": "5304e0ea22bf7a697476bff79f38e7b5b496cac802f166d6d3861c325d4158ab",
         "R/common.R": "4befb1217f341840864249e30182819e3452c685dd30267c0f6bb7f3870b912d",
         "R/cpue.R": "dd1e584c4a6f6287b8280790cdfecbcbef7a3066f04f6a65b073db455d8d3378",
-        "R/render.R": "f2417c584c9205793d3018082c49b901b80131ed805e1de9b44581fbdce71dac",
+        "R/render.R": "6de1a5710bae2a82dd3586c82b2c0aeb830c371ddb2afcc8fe7ddc91838668b6",
         "R/runtime.R": "d3d6c9d60998abcf49f3a8b870cf9e24ec2720a4091bed9bb7daf6d2e60dc716",
         "README.md": "39839dd1933af95c16168f40c71abc013caf28aded303e87fff0f988cb0f900e",
         "SOURCE.json": "c650d2ed3d586371bb2f999ee28524bed9291f6f90b22c37f927e1e3d03d8d9a",
@@ -46,14 +46,14 @@
     },
     "assessment": {
       "repository": "https://github.com/kyuhank/fisheries-workflow-assessment-demo",
-      "commit": "25b16006e469996cc59fedf82246b0a8ba916272",
+      "commit": "237e1d5daa905059e8710a444508c73df30e2fab",
       "files": {
         "LICENSE": "26c8d9e75d01952b966e310e5133714f48891fd9c1d3834ab8420c5681536403",
         "Makefile": "50092a2d4ed1f9b614d75eb0e2c00f1dab114753cbfad91c3ddb8a36a7566472",
         "R/adapter.R": "91022ee610307e0cfb7cb46e92b4a1c355edf4845997c886b6d359797c989b76",
         "R/assessment.R": "c807989ab5de3da1d4ac44cd7e11d84b2eee5d112c2ea74b481f896457abdf06",
         "R/common.R": "4befb1217f341840864249e30182819e3452c685dd30267c0f6bb7f3870b912d",
-        "R/render.R": "f2417c584c9205793d3018082c49b901b80131ed805e1de9b44581fbdce71dac",
+        "R/render.R": "6de1a5710bae2a82dd3586c82b2c0aeb830c371ddb2afcc8fe7ddc91838668b6",
         "R/runtime.R": "d3d6c9d60998abcf49f3a8b870cf9e24ec2720a4091bed9bb7daf6d2e60dc716",
         "README.md": "ea9c40206d486fd8fd7cfcf1751d9d4cc6c8480073379d0c48383ee593f337e4",
         "SOURCE.json": "9a68cc4c15e1b17ca128f4e167acf96cd4d28e771c1e34a8fd10cf5dfe638236",
@@ -89,7 +89,7 @@
     },
     "mse": {
       "repository": "https://github.com/kyuhank/fisheries-workflow-mse-demo",
-      "commit": "a631b2d7c9582431f1f5b8afd058d479a6d0213c",
+      "commit": "678038f6e2af9f162e82fd20e0e2ecac8742b377",
       "files": {
         "LICENSE": "26c8d9e75d01952b966e310e5133714f48891fd9c1d3834ab8420c5681536403",
         "Makefile": "50092a2d4ed1f9b614d75eb0e2c00f1dab114753cbfad91c3ddb8a36a7566472",
@@ -97,7 +97,7 @@
         "R/assessment-recurrence.R": "86bb7635ba7b98c885bfba7ccda9d7364445268dd2dfba9253612345c5dc724e",
         "R/common.R": "4befb1217f341840864249e30182819e3452c685dd30267c0f6bb7f3870b912d",
         "R/mse.R": "ff85c2a4595aea9854c8900a0a8cb40aa4a019cb81ef28d26b02d7571a98b989",
-        "R/render.R": "f2417c584c9205793d3018082c49b901b80131ed805e1de9b44581fbdce71dac",
+        "R/render.R": "6de1a5710bae2a82dd3586c82b2c0aeb830c371ddb2afcc8fe7ddc91838668b6",
         "R/runtime.R": "d3d6c9d60998abcf49f3a8b870cf9e24ec2720a4091bed9bb7daf6d2e60dc716",
         "README.md": "4ee582af594cbeca93b382d00d66e6515cfcc71bee81f351bc7beaa9cad9e9cd",
         "SOURCE.json": "350fd9b202d918ef844b1642633e02b675930b618dab3ea7bbc5ea8c141ac728",
