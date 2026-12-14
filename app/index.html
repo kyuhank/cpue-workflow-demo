@@ -36,6 +36,7 @@
         <fieldset class="control-group model-group"><legend>Analysis settings</legend>
         <label>Last data year<select id="snapshot" aria-describedby="snapshot-help"><option selected>2021</option><option>2022</option></select><small id="snapshot-help" class="tip">Includes this year.</small></label>
         <label>CPUE A effort filter<select id="filter" aria-describedby="filter-help"><option value="0">Off</option><option value="1000000">On</option></select><small id="filter-help" class="tip">Drops year-area-quarter cells with fewer than 1 million hooks before CPUE A is fitted.</small></label>
+        <label>CPUE B effort creep<select id="effort-creep" aria-describedby="effort-creep-help" disabled><option value="0.01" selected>1% per year (fixed)</option></select><small id="effort-creep-help" class="tip">CPUE B counts each hook as 1% more effective each year.</small></label>
         <label>Growth rate (A2, B2)<select id="growth-rate" aria-describedby="growth-rate-help"><option value="0.25">0.25 per year</option><option value="0.30" selected>0.30 per year</option><option value="0.35">0.35 per year</option></select><small id="growth-rate-help" class="tip">Fixed in assessments A2 and B2.</small></label>
         <label>MSE catch buffer<select id="mse-buffer" aria-describedby="mse-buffer-help"><option value="0.6">60% of target</option><option value="0.8" selected>80% of target</option><option value="1">100% of target</option></select><small id="mse-buffer-help" class="tip">Scales the Buffered rule's catch target.</small></label>
         </fieldset>

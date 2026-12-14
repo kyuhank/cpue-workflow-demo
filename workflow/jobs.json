@@ -34,7 +34,7 @@
       "key": "cpue_b", "title": "CPUE analysis B",
       "module": "cpue", "owner": "CPUE analyst",
       "parents": ["extract"], "run": "jobs/cpue_b/run.R",
-      "description": "Fit an alternative index with year and quarter effects."
+      "description": "Fit an alternative index with year and quarter effects and 1% a year effort creep."
     },
     {
       "key": "cpue_summary", "title": "Compare CPUE results",

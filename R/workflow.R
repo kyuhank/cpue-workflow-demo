@@ -49,6 +49,7 @@ workflow_job_settings <- function(workflow, key) {
   switch(key,
     submission = list(last_year = workflow$settings$last_year),
     cpue_a = list(min_hooks = workflow$settings$min_hooks_a),
+    cpue_b = list(effort_creep = 0.01),
     assessment_a1 = list(r = 0.25), assessment_b1 = list(r = 0.25),
     assessment_a2 = list(r = workflow$settings$growth_rate_2), assessment_b2 = list(r = workflow$settings$growth_rate_2),
     mse_buffered = list(buffer = workflow$settings$mse_buffer), json_object())
