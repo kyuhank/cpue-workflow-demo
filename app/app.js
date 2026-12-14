@@ -2022,7 +2022,9 @@ function savedRunIdentity() {
 }
 function savedRunLabel() {
   const id = savedRunIdentity();
-  return [/\b(run|round)\b/i.test(id.run) ? id.run : `Run ${id.run}`, id.date && `recorded ${id.date}`,
+  const run = /^Round \d+(, Round \d+)*$/.test(id.run) ? `Saved run, ${id.run.toLowerCase()}`
+    : /\brun\b/i.test(id.run) ? id.run : `Run ${id.run}`;
+  return [run, id.date && `recorded ${id.date}`,
     id.actions && `GitHub Actions run ${id.actions}`, id.commit && `code ${id.commit.slice(0, 7)}`]
     .filter(Boolean).join(" · ") +
     ". Plays back in about a minute; nothing is recalculated.";
