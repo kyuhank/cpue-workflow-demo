@@ -1,0 +1,352 @@
+{
+ "cpue_kept": {
+  "submission": {
+   "label": "Run 01 (round 1)",
+   "record_equal": true,
+   "files": 77,
+   "files_identical": true
+  },
+  "qc": {
+   "label": "Run 02 (round 1)",
+   "record_equal": true,
+   "files": 75,
+   "files_identical": true
+  },
+  "database": {
+   "label": "Run 03 (round 1)",
+   "record_equal": true,
+   "files": 78,
+   "files_identical": true
+  },
+  "extract": {
+   "label": "Run 04 (round 1)",
+   "record_equal": true,
+   "files": 77,
+   "files_identical": true
+  },
+  "cpue_b": {
+   "label": "Run 06 (round 1)",
+   "record_equal": true,
+   "files": 77,
+   "files_identical": true
+  },
+  "prepare_b": {
+   "label": "Run 08 (round 1)",
+   "record_equal": true,
+   "files": 77,
+   "files_identical": true
+  },
+  "assessment_b1": {
+   "label": "Run 12 (round 1)",
+   "record_equal": true,
+   "files": 77,
+   "files_identical": true
+  },
+  "assessment_b2": {
+   "label": "Run 13 (round 1)",
+   "record_equal": true,
+   "files": 77,
+   "files_identical": true
+  }
+ },
+ "cpue_rerun": {
+  "cpue_a": "Run 23 (round 2)",
+  "cpue_summary": "Run 25 (round 2)",
+  "cpue_report": "Run 28 (round 2)",
+  "prepare_a": "Run 24 (round 2)",
+  "assessment_a1": "Run 26 (round 2)",
+  "assessment_a2": "Run 27 (round 2)",
+  "assessment_summary": "Run 29 (round 2)",
+  "assessment_report": "Run 31 (round 2)",
+  "mse_prepare": "Run 30 (round 2)",
+  "mse_constant": "Run 32 (round 2)",
+  "mse_index": "Run 33 (round 2)",
+  "mse_buffered": "Run 34 (round 2)",
+  "mse_summary": "Run 35 (round 2)",
+  "mse_report": "Run 36 (round 2)"
+ },
+ "baseline_labels": {
+  "assessment_a1": "Run 10 (round 1)",
+  "assessment_a2": "Run 11 (round 1)",
+  "assessment_b1": "Run 12 (round 1)",
+  "assessment_b2": "Run 13 (round 1)",
+  "assessment_report": "Run 17 (round 1)",
+  "assessment_summary": "Run 15 (round 1)",
+  "cpue_a": "Run 05 (round 1)",
+  "cpue_b": "Run 06 (round 1)",
+  "cpue_report": "Run 14 (round 1)",
+  "cpue_summary": "Run 09 (round 1)",
+  "database": "Run 03 (round 1)",
+  "extract": "Run 04 (round 1)",
+  "mse_buffered": "Run 20 (round 1)",
+  "mse_constant": "Run 18 (round 1)",
+  "mse_index": "Run 19 (round 1)",
+  "mse_prepare": "Run 16 (round 1)",
+  "mse_report": "Run 22 (round 1)",
+  "mse_summary": "Run 21 (round 1)",
+  "prepare_a": "Run 07 (round 1)",
+  "prepare_b": "Run 08 (round 1)",
+  "qc": "Run 02 (round 1)",
+  "submission": "Run 01 (round 1)"
+ },
+ "cpue_round": "Round 2",
+ "baseline_round": "Round 1",
+ "cpue_a_rows": {
+  "sets_used": [
+   132,
+   127
+  ],
+  "sets_excluded": [
+   0,
+   5
+  ],
+  "rows_included": [
+   132,
+   127
+  ],
+  "rows_excluded": [
+   0,
+   5
+  ],
+  "min_hooks": [
+   0,
+   1000000
+  ]
+ },
+ "largest_abs": [
+  2006,
+  0.90157981866098,
+  0.849896111519075,
+  -0.051683707141905066,
+  -0.05732571434292456
+ ],
+ "largest_rel": [
+  2004,
+  0.701783794695672,
+  0.660855108858011,
+  -0.04092868583766096,
+  -0.058320933237578754
+ ],
+ "assessment_A": {
+  "assessment_a1": {
+   "K": [
+    1029323.86023198,
+    1024741.79607483
+   ],
+   "final_year": [
+    2021,
+    2021
+   ],
+   "B_over_K_final": [
+    0.501073513624414,
+    0.496779710689145
+   ]
+  },
+  "assessment_a2": {
+   "K": [
+    890249.065871244,
+    886799.367137008
+   ],
+   "final_year": [
+    2021,
+    2021
+   ],
+   "B_over_K_final": [
+    0.494905615921663,
+    0.490693061053281
+   ]
+  }
+ },
+ "baseline_vs_docs_example_identical": {
+  "assessment_a1": true,
+  "assessment_a2": true,
+  "assessment_b1": true,
+  "assessment_b2": true,
+  "assessment_report": true,
+  "assessment_summary": true,
+  "cpue_a": true,
+  "cpue_b": true,
+  "cpue_report": true,
+  "cpue_summary": true,
+  "database": true,
+  "extract": true,
+  "mse_buffered": true,
+  "mse_constant": true,
+  "mse_index": true,
+  "mse_prepare": true,
+  "mse_report": true,
+  "mse_summary": true,
+  "prepare_a": true,
+  "prepare_b": true,
+  "qc": true,
+  "submission": true
+ },
+ "checksums_baseline": {
+  "assessment_a1": "53b68124738d7abc5d7204ec88db718c091cb8b1448e0d982d33efd18d4aaa65",
+  "assessment_a2": "dc2e0ae4ff30b62c97fd08e5c89ffd618ca69c7b1ea7434b908d3860d1aa0964",
+  "assessment_b1": "ff332bcb9e2ad3f36e25920af82efc679071e3b5a561c873d5fe8c9870cf5058",
+  "assessment_b2": "b05abc33699faffbc8aaf21434647607f6918ddf9cf7ad26d5edc3e24d87a818",
+  "assessment_report": "9b1f859265e720ea42d38c88dd8f0d6428992b9bc0f5295ff03a23aa668a7eec",
+  "assessment_summary": "9b1f859265e720ea42d38c88dd8f0d6428992b9bc0f5295ff03a23aa668a7eec",
+  "cpue_a": "7fda65c3050d87224d40e78015c35f3c85e5cf5ae12e26da7469e65af5775116",
+  "cpue_b": "9bc321b420051dd17979fcb379204973ea980b4fc6c7bd2a0e6cf2db1be1b2df",
+  "cpue_report": "f0240e0f35851b9c3d28a166407d83760dbb772d1d933f713fb42e18e1b33a94",
+  "cpue_summary": "f0240e0f35851b9c3d28a166407d83760dbb772d1d933f713fb42e18e1b33a94",
+  "database": "4f1cd0076d591652c2a7e9ed2371c32fcd4f90b4f5072ce9935334c61ff1116e",
+  "extract": "91d950a377003c6fcf1b33c935b7ea822eb4bcd77397fa0e2edc87dd622ec9fa",
+  "mse_buffered": "42afd601b07864784ad811597f7cdad0e32344f3d2fb9b1379904fdbbafdfc74",
+  "mse_constant": "82b20a2aaed7306c56e578ec24416f8c2e5c0069dec2e4b84dcdb683b1b14958",
+  "mse_index": "4cd28a69888ec1fe3e5984ef62750e022c3439948647c60a809eb51054fd9b8d",
+  "mse_prepare": "7a145d16baecb1df27645cdb3a2a088dcf146a34ec191215cc089f54d2a1cbe1",
+  "mse_report": "9590825f9237f99d262b78f8e92399431b758a71d7acb31bc03d1f06d0d2e191",
+  "mse_summary": "9590825f9237f99d262b78f8e92399431b758a71d7acb31bc03d1f06d0d2e191",
+  "prepare_a": "904b5e1f6f00b34defb9c83d7199126a3595a5fa50d189c3599243526e316fdd",
+  "prepare_b": "70b6c1cf6f483581fbc7e2e4c1e6fe326bf656da7ebffe0d7c7a5bd91a06a0ea",
+  "qc": "cae5a3dcfb55a930e759bf98edfdcd7058d38deb1bf0505d83438a2099407025",
+  "submission": "c3c2435fa25ec18dbd13e4d89cc7370e0340f5ee9c7314d0dd86d0c2d95a3bf2"
+ },
+ "checksums_cpue_update": {
+  "assessment_a1": "030db6c8e7cb902f1e4a91411e0264ee91b8cb7d7154f68f6565533deee0f55f",
+  "assessment_a2": "e1d675efd8f0f7a9a3c91a7225c750c63c137e1dd1c2de5f347214ecb082693e",
+  "assessment_b1": "ff332bcb9e2ad3f36e25920af82efc679071e3b5a561c873d5fe8c9870cf5058",
+  "assessment_b2": "b05abc33699faffbc8aaf21434647607f6918ddf9cf7ad26d5edc3e24d87a818",
+  "assessment_report": "f00edde8a3761c8818e0a78094420606a3c803ebce9440c43be1250abf5fb84b",
+  "assessment_summary": "f00edde8a3761c8818e0a78094420606a3c803ebce9440c43be1250abf5fb84b",
+  "cpue_a": "f137ad804ce888f36ecd57aa4601e1576c68e0cddee5eb8402a6fbf337c0d3b3",
+  "cpue_b": "9bc321b420051dd17979fcb379204973ea980b4fc6c7bd2a0e6cf2db1be1b2df",
+  "cpue_report": "0900849b94500254896f6906af1c5ecd7957299bfb7b6fa862a870e4bdcd8488",
+  "cpue_summary": "0900849b94500254896f6906af1c5ecd7957299bfb7b6fa862a870e4bdcd8488",
+  "database": "4f1cd0076d591652c2a7e9ed2371c32fcd4f90b4f5072ce9935334c61ff1116e",
+  "extract": "91d950a377003c6fcf1b33c935b7ea822eb4bcd77397fa0e2edc87dd622ec9fa",
+  "mse_buffered": "17403270a8156d9f2ec9fc29303ed284bafbeb1b84caa6d1b446fed85adbf503",
+  "mse_constant": "180c010f5d03b3083f7a4998eee3a3e395812b015cbaf72fd3edcc8be7bf79bb",
+  "mse_index": "85dd58bc776006a459f8fa045fe549bc3c4b588225f541eac1cef0f127bd01b2",
+  "mse_prepare": "baedf0c81e834f31da9f3867200e7ce8e5ad39374ab839a7ead88d64bf525125",
+  "mse_report": "38e7a81360890d26933840c476da9bc9d72ec6834757bb1ad6f01f17c149ba6d",
+  "mse_summary": "38e7a81360890d26933840c476da9bc9d72ec6834757bb1ad6f01f17c149ba6d",
+  "prepare_a": "267416d989e91e9e6cf54f39e3bd6723f4d00fab0039307235d664ecc4de582f",
+  "prepare_b": "70b6c1cf6f483581fbc7e2e4c1e6fe326bf656da7ebffe0d7c7a5bd91a06a0ea",
+  "qc": "cae5a3dcfb55a930e759bf98edfdcd7058d38deb1bf0505d83438a2099407025",
+  "submission": "c3c2435fa25ec18dbd13e4d89cc7370e0340f5ee9c7314d0dd86d0c2d95a3bf2"
+ },
+ "year_run": {
+  "round": "Round 2",
+  "run": 22,
+  "kept": 0,
+  "labels": {
+   "submission": "Run 23 (round 2)",
+   "qc": "Run 24 (round 2)",
+   "database": "Run 25 (round 2)",
+   "extract": "Run 26 (round 2)",
+   "cpue_a": "Run 27 (round 2)",
+   "cpue_b": "Run 28 (round 2)",
+   "cpue_summary": "Run 31 (round 2)",
+   "cpue_report": "Run 36 (round 2)",
+   "prepare_a": "Run 29 (round 2)",
+   "prepare_b": "Run 30 (round 2)",
+   "assessment_a1": "Run 32 (round 2)",
+   "assessment_a2": "Run 33 (round 2)",
+   "assessment_b1": "Run 34 (round 2)",
+   "assessment_b2": "Run 35 (round 2)",
+   "assessment_summary": "Run 37 (round 2)",
+   "assessment_report": "Run 39 (round 2)",
+   "mse_prepare": "Run 38 (round 2)",
+   "mse_constant": "Run 40 (round 2)",
+   "mse_index": "Run 41 (round 2)",
+   "mse_buffered": "Run 42 (round 2)",
+   "mse_summary": "Run 43 (round 2)",
+   "mse_report": "Run 44 (round 2)"
+  },
+  "settings": {
+   "growth_rate_2": 0.3,
+   "last_year": 2022,
+   "min_hooks_a": 0,
+   "mse": true,
+   "mse_buffer": 0.8
+  },
+  "year_range_by_job": {
+   "assessment_a1": [
+    2000,
+    2022
+   ],
+   "assessment_a2": [
+    2000,
+    2022
+   ],
+   "assessment_b1": [
+    2000,
+    2022
+   ],
+   "assessment_b2": [
+    2000,
+    2022
+   ],
+   "assessment_report": [
+    2000,
+    2022
+   ],
+   "assessment_summary": [
+    2000,
+    2022
+   ],
+   "cpue_a": [
+    2000,
+    2022
+   ],
+   "cpue_b": [
+    2000,
+    2022
+   ],
+   "cpue_report": [
+    2000,
+    2022
+   ],
+   "cpue_summary": [
+    2000,
+    2022
+   ],
+   "database": [
+    2000,
+    2022
+   ],
+   "extract": [
+    2000,
+    2022
+   ],
+   "mse_buffered": [
+    2023,
+    2037
+   ],
+   "mse_constant": [
+    2023,
+    2037
+   ],
+   "mse_index": [
+    2023,
+    2037
+   ],
+   "mse_prepare": null,
+   "mse_report": [
+    2023,
+    2037
+   ],
+   "mse_summary": [
+    2023,
+    2037
+   ],
+   "prepare_a": [
+    2000,
+    2022
+   ],
+   "prepare_b": [
+    2000,
+    2022
+   ],
+   "qc": null,
+   "submission": [
+    2000,
+    2022
+   ]
+  }
+ }
+}

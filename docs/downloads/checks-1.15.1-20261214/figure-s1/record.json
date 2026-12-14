@@ -1,0 +1,41 @@
+{
+  "coordinate_system": "viewport screenshot; fixed modal; no scroll offset",
+  "selected_record": "mse_summary",
+  "cards": [
+    {
+      "text": "Data\nData through 2021\nReleased fleet\u2013quarter\u20135-degree-cell aggregate \u00b7 April 2026 release",
+      "bounds": {
+        "x": 165,
+        "y": 374.796875,
+        "width": 308.65625,
+        "height": 181
+      }
+    },
+    {
+      "text": "Code\n07d19c614437\nkyuhank/fisheries-workflow-mse-demo",
+      "bounds": {
+        "x": 485.65625,
+        "y": 374.796875,
+        "width": 308.671875,
+        "height": 181
+      }
+    },
+    {
+      "text": "Container\nfisheries-workflow\nghcr.io/pacificcommunity/fisheries-workflow\nContainer image \u2197\nsha256:9dea950a713b87daad728517138bcb664a151f0f5b44a1d5370623734a5bca9d\nR 4.6.0 \u00b7 Quarto 1.9.37",
+      "bounds": {
+        "x": 806.328125,
+        "y": 374.796875,
+        "width": 308.65625,
+        "height": 181
+      }
+    }
+  ],
+  "device_scale_factor": 3.4,
+  "mode": "saved",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "document_width": 1280,
+  "source_reader_sha256": "beac6fd6fbe317a0e4456abc4e818cd62badff046fe71e1867df62969aa2627b"
+}
