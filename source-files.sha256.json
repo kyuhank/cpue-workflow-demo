@@ -3,7 +3,7 @@
   "repositories": {
     "cpue": {
       "repository": "https://github.com/kyuhank/fisheries-workflow-cpue-demo",
-      "commit": "c22e504dfff7f55f8810d91f1ac27d512019f133",
+      "commit": "599453aa5e446f430c9d2c6d2d080d6a62d92ca7",
       "files": {
         "LICENSE": "26c8d9e75d01952b966e310e5133714f48891fd9c1d3834ab8420c5681536403",
         "Makefile": "50092a2d4ed1f9b614d75eb0e2c00f1dab114753cbfad91c3ddb8a36a7566472",
@@ -21,7 +21,7 @@
         "jobs/cpue_b/README.md": "817f1b159edf0bc41f3f37ac2441d186f79e14e1bad00ff167b80ae77764cf0d",
         "jobs/cpue_b/run.R": "1f8c9f2bbfd112bfb3065ae50b33f1d27849f699507c3839fb92fdf8ec21fb92",
         "jobs/cpue_report/README.md": "4469b2aaed61152a8194d9ce5a6a1dfa7468ce122c9f4bc645185c965514e49a",
-        "jobs/cpue_report/report.qmd": "4168f5647fa5486590c8bf1057edace3bc531c1e19e19d21d393dcb38a3b078c",
+        "jobs/cpue_report/report.qmd": "063f57a3cd17d42641aca8d17c81dbf4462da37a6f1775d22b15cad5e82ef843",
         "jobs/cpue_report/run.R": "71deefbab947d096f044d675691d1640e6a2b16276ce100017ee4d91a32d3694",
         "jobs/cpue_summary/README.md": "571bf848d695d64577961a01e3cc0c7dd9d14d0e6166df68f92cb6cb36fd4754",
         "jobs/cpue_summary/run.R": "c5034f2d8c16433cea975939eae287a39e348b5373776df8057268f696815aed",
@@ -33,7 +33,7 @@
         "jobs/qc/run.R": "9737e611cdc352101b32c8b7e829e9fedb6842a5a2365da48735ba021a2c71bc",
         "jobs/submission/README.md": "a579307297c4f8db23f6f9329f819a292fe76c2736b113652f5eb8cd276f7b52",
         "jobs/submission/run.R": "265e9b83beb85e729b168f3939365bdd28e7b514e2eb90438a09c705491a2472",
-        "reports/results.qmd": "691f5d4b9bf00858ee0d87e0844e22c7826824e2d7e22bd57f1e0dc66a686b4c",
+        "reports/results.qmd": "75dc5e8f17234c9f0ca175c18d6e1b1162197e558c88059344f73cf0433d333b",
         "runtime.json": "70b3bb02b177bcba45195a60bb0dc80a8546a0602455b8e485e51bd6d570efb9",
         "scripts/info.R": "5f2527c30622145fa51c3c7eb456faf0fa35017863c268b609e3196102e123bf",
         "scripts/launch.R": "81b431c3373385156b8088a8dce6c6e1e91da61c4735dd6e37f57c5e0c6cf912",
@@ -46,7 +46,7 @@
     },
     "assessment": {
       "repository": "https://github.com/kyuhank/fisheries-workflow-assessment-demo",
-      "commit": "ab24c295054242655558f49e72cd4668b9a7f087",
+      "commit": "a5a79eb94bb7e9d7f0651b6e049835d7028e8863",
       "files": {
         "LICENSE": "26c8d9e75d01952b966e310e5133714f48891fd9c1d3834ab8420c5681536403",
         "Makefile": "50092a2d4ed1f9b614d75eb0e2c00f1dab114753cbfad91c3ddb8a36a7566472",
@@ -68,7 +68,7 @@
         "jobs/assessment_b2/README.md": "f2ac6ce0bcaa72e7a7376be3c9dc263aadfd65e795ee1187836ef46ec788f609",
         "jobs/assessment_b2/run.R": "bdc313361eeee533d77eea41f7dd297205c51151c7c857ba6f2f711eedcd1f24",
         "jobs/assessment_report/README.md": "32cbc3b8b2ab64a27339c22e10a4b638e330246d3481ae2796d4373b60e6f272",
-        "jobs/assessment_report/report.qmd": "5b56911507dd572b4564ae3b3bae6306bfc071bbabc16028728441f970760d77",
+        "jobs/assessment_report/report.qmd": "05a9d6bff5809667af415c944954e5f928bd8c29e3b3b3a0b1f16af9491330c4",
         "jobs/assessment_report/run.R": "2d7054dfee0b4b029c4db2f2d847e1ce5c4a6e97c7d4b7f77189f119b9448baa",
         "jobs/assessment_summary/README.md": "4eb2c27825e82fc9d35c8f311248f7601e71a7149e4843054f1417d2ef85e18b",
         "jobs/assessment_summary/run.R": "53197ec03051c810073b4fd23ec11bb2f5093efa1020250615ef8e0cb73d97ae",
@@ -76,7 +76,7 @@
         "jobs/prepare_a/run.R": "2c83b270a73eae3e39fb30bd6bc9a0cefe299c68a00186134b71ba1d6feb0bc9",
         "jobs/prepare_b/README.md": "fdd003bf2887f0faea50025fdfedd6126c22f94ed06d7a2507d95b64d06b2e99",
         "jobs/prepare_b/run.R": "f014a6e0133069991570cd0b5f3458b287652a915b198a50c7a3f247cf1243c4",
-        "reports/results.qmd": "691f5d4b9bf00858ee0d87e0844e22c7826824e2d7e22bd57f1e0dc66a686b4c",
+        "reports/results.qmd": "75dc5e8f17234c9f0ca175c18d6e1b1162197e558c88059344f73cf0433d333b",
         "runtime.json": "70b3bb02b177bcba45195a60bb0dc80a8546a0602455b8e485e51bd6d570efb9",
         "scripts/info.R": "5f2527c30622145fa51c3c7eb456faf0fa35017863c268b609e3196102e123bf",
         "scripts/launch.R": "81b431c3373385156b8088a8dce6c6e1e91da61c4735dd6e37f57c5e0c6cf912",
@@ -89,7 +89,7 @@
     },
     "mse": {
       "repository": "https://github.com/kyuhank/fisheries-workflow-mse-demo",
-      "commit": "9c9ed55d1ff7f0985fe3ea9addfe261505de3897",
+      "commit": "07d19c614437eaf56ca923ab075da1a82080551f",
       "files": {
         "LICENSE": "26c8d9e75d01952b966e310e5133714f48891fd9c1d3834ab8420c5681536403",
         "Makefile": "50092a2d4ed1f9b614d75eb0e2c00f1dab114753cbfad91c3ddb8a36a7566472",
@@ -112,11 +112,11 @@
         "jobs/mse_prepare/README.md": "4f79d8163992662301e4a933757bc3be4ae6137b06bc9a16bbb688a98b163dc3",
         "jobs/mse_prepare/run.R": "dae23c4c405f5ac70aa64947d5a8c503e2c3e765d176d4c7fe7fe68d64a18cae",
         "jobs/mse_report/README.md": "24a4fd05b3c60784216e5b75f3ec3233207365a5fe1f34e2b2da770a825305c4",
-        "jobs/mse_report/report.qmd": "682de26fa283753d9f81f300d778952211febfbff00cce0aa2274a7ef96dc3a1",
+        "jobs/mse_report/report.qmd": "9e910553a6d54e1a6b271cb638a2192b10d20b99d6ad26d368e25557143bc8ae",
         "jobs/mse_report/run.R": "0e4bc6fe0a570a0316bbea5bb6a1bcd375dc6c150f5b5e4c7b702cb24e4ad174",
         "jobs/mse_summary/README.md": "dc93028c7b0425912f62a958527b993ab3593f4c0e5dc7b78eab9501cdce0165",
         "jobs/mse_summary/run.R": "09719a18af53a22a4fce05e5f6d833e6adeedaa1dd2d4461b76e8cd7861627bc",
-        "reports/results.qmd": "691f5d4b9bf00858ee0d87e0844e22c7826824e2d7e22bd57f1e0dc66a686b4c",
+        "reports/results.qmd": "75dc5e8f17234c9f0ca175c18d6e1b1162197e558c88059344f73cf0433d333b",
         "runtime.json": "70b3bb02b177bcba45195a60bb0dc80a8546a0602455b8e485e51bd6d570efb9",
         "scripts/info.R": "5f2527c30622145fa51c3c7eb456faf0fa35017863c268b609e3196102e123bf",
         "scripts/launch.R": "81b431c3373385156b8088a8dce6c6e1e91da61c4735dd6e37f57c5e0c6cf912",
