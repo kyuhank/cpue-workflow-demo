@@ -108,3 +108,41 @@ Changes in the views against 1.11.5:
 - (a) Same four tasks, roles and Complete states.
 - (b) "Output from" shows "Run 16 (round 1)" (Prepare MSE) and "Run 21 (round 1)" (MSE results summary) instead of "Run 001".
 - (c) Card heading is still "Container" (link "Container image ↗"); the interface does not use "software image". Code card shows `07d19c614437` (was `af0aac308321`); software line is "R 4.6.0 · Quarto 1.9.37" (was "R 4.6.0 · RTMB 2.0 · Quarto 1.9.37"). Record title: "Job 21 · MSE results summary · Run 21 (round 1)".
+
+## 3b. Figure S1 recaptured at 1.15.2 (supersedes section 3)
+
+Demo main moved to `dafc03185ee2c0499733a7abc1f6c3870986cdbd` (version 1.15.2;
+saved records name build commit `69b8fda5a075b0280dd1b8b47de1b51b9a11f0ec`). The
+figure was recaptured the same way from `docs/offline.html` of a fresh worktree
+at dafc031 (served on 127.0.0.1:8792, View example selected, one paper-API
+request blocked; `figure-s1-1.15.2/capture-requests.json`). Capture sizes:
+tasks 4352 x 4570, jobs 4352 x 4920, record 4352 x 2448 px.
+
+In the paper worktree (not committed): `public-1.15.1/` removed,
+`manuscript/figures/orchestration-source/public-1.15.2/` added, and
+`scripts/build-orchestration-figure.R` updated for 1.15.2
+(`figure-s1-1.15.2/build-orchestration-figure.diff` against the paper's HEAD:
+source folder, version, commits, capture sizes, card width 480.5, panel (c)
+title "code and software image", record heading "Software image"). Built with
+
+```sh
+cd cpue-workflow-paper-worktrees/revise
+R_PROFILE_USER=/dev/null R_LIBS=/home/kyuhank/R/rsvg-lib:/home/kyuhank/R/library \
+  Rscript --vanilla scripts/build-figures.R orchestration     # exit 0
+cp manuscript/figures/orchestration.{svg,pdf} supplement/resources/
+```
+
+A second build gave byte-identical SVG and PNG; the PDF differs only in its
+`/CreationDate`. Hashes: `figure-s1-1.15.2/figure-sha256.txt`.
+
+Visible strings, panel (b): header "JOB / REQUIRED INPUTS", "STATE", "OUTPUT FROM";
+row "Prepare MSE", "Inputs" "Assessment A1" "Assessment A2" "Assessment B1"
+"Assessment B2", "Complete", "Run 16 (round 1)"; row "MSE results summary",
+"Inputs" "Constant catch" "Index rule" "Buffered rule", "Complete",
+"Run 21 (round 1)". No "Job NN" labels.
+Panel (c): title "(c) Part of the run record: code and software image" (set by
+the builder); Code card "Code", "07d19c614437", "kyuhank/fisheries-workflow-mse-demo";
+second card "Software image", "fisheries-workflow",
+"ghcr.io/pacificcommunity/fisheries-workflow", "Software image ↗",
+"sha256:9dea950a713b87daad728517138bcb664a151f0f5b44a1d5370623734a5bca9d",
+"R 4.6.0 · Quarto 1.9.37".

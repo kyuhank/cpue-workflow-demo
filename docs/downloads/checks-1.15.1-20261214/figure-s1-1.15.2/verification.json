@@ -1,0 +1,62 @@
+{
+  "scope": "Saved public-data example; actual browser captures of the locally served docs/ site, no analyses executed",
+  "format": "PNG",
+  "device_scale_factor": 3.4,
+  "raster_scale": {
+    "tasks": 3.4,
+    "jobs": 3.4,
+    "record": 3.4
+  },
+  "source_reader_sha256": "1c697369b2eb0034f4700fe4219103ca3e3c6677d028f2bdb777f1e9fa7dd458",
+  "interface_commit": "dafc03185ee2c0499733a7abc1f6c3870986cdbd",
+  "scientific_build_commit": "69b8fda5a075b0280dd1b8b47de1b51b9a11f0ec",
+  "scientific_build_note": "Saved example records name build commit 69b8fda; the coordinator reports outputs identical to 1.15.1, whose saved outputs equal a fresh local run at 289e511 byte for byte.",
+  "version": "1.15.2",
+  "served_url": "http://127.0.0.1:8792/offline.html (python3 -m http.server, docs/ folder)",
+  "run_mode": "View example (saved), selected in the Run mode menu",
+  "external_requests": "blocked by the capture script: https://gvunwnpsfmylmqfqowzp.supabase.co/functions/v1/paper-api/info",
+  "browser": "Chrome for Testing 159.0.8154.6 (Playwright chromium-1255)",
+  "timestamp_utc": "2026-12-14T04:27:17.216612+00:00",
+  "files": {
+    "jobs.json": {
+      "sha256": "7701cc2238a100a370912ed837623f2c0d06ef8b85cbf9765dd62f3e5777216d",
+      "bytes": 8889
+    },
+    "jobs.png": {
+      "sha256": "ae08f78a600a659d0103b1a9773ae025499b13baab07dda6d14123c1f0519d3f",
+      "bytes": 946667,
+      "dimensions": [
+        4352,
+        4920
+      ]
+    },
+    "record.json": {
+      "sha256": "4684089afe8ef99382b640d42446baa62fb7bf72641d8eb82da2be92e609971d",
+      "bytes": 1191
+    },
+    "record.png": {
+      "sha256": "46388fee545ecb446344aafe2bca966b4abef9395623890bb3325b1c0c4a226c",
+      "bytes": 658829,
+      "dimensions": [
+        4352,
+        2448
+      ]
+    },
+    "task-details.json": {
+      "sha256": "69b6a6703b429f5b7beca1a611a43c3ad7dc39980654e22df04fef97ef782305",
+      "bytes": 10686
+    },
+    "tasks.json": {
+      "sha256": "057921f3329dc46bd5c822bc4aae7bef1568ea0181ddcdcb1d8e7e9f6a0baacc",
+      "bytes": 2035
+    },
+    "tasks.png": {
+      "sha256": "56bee7d8b1931f25d00e7e98f68425516f09760a656b08f57319fc6e646e91f3",
+      "bytes": 774250,
+      "dimensions": [
+        4352,
+        4570
+      ]
+    }
+  }
+}

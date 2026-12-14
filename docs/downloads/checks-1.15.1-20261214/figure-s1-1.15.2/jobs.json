@@ -1,0 +1,404 @@
+{
+  "rows": [
+    {
+      "job": null,
+      "bounds": {
+        "x": 246.5,
+        "y": 751.421875,
+        "width": 973.5,
+        "height": 35.5
+      },
+      "cells": [
+        {
+          "text": "JOB / REQUIRED INPUTS",
+          "bounds": {
+            "x": 246.5,
+            "y": 751.421875,
+            "width": 330.984375,
+            "height": 35.5
+          }
+        },
+        {
+          "text": "RESPONSIBLE",
+          "bounds": {
+            "x": 577.484375,
+            "y": 751.421875,
+            "width": 153.546875,
+            "height": 35.5
+          }
+        },
+        {
+          "text": "STATE",
+          "bounds": {
+            "x": 731.03125,
+            "y": 751.421875,
+            "width": 157.109375,
+            "height": 35.5
+          }
+        },
+        {
+          "text": "OUTPUT FROM",
+          "bounds": {
+            "x": 888.140625,
+            "y": 751.421875,
+            "width": 185.640625,
+            "height": 35.5
+          }
+        },
+        {
+          "text": "ACTIONS",
+          "bounds": {
+            "x": 1073.78125,
+            "y": 751.421875,
+            "width": 146.21875,
+            "height": 35.5
+          }
+        }
+      ]
+    },
+    {
+      "job": "mse_prepare",
+      "bounds": {
+        "x": 246.5,
+        "y": 786.921875,
+        "width": 973.5,
+        "height": 100
+      },
+      "cells": [
+        {
+          "text": "Prepare MSE\nInputs\nAssessment A1\nAssessment A2\nAssessment B1\nAssessment B2",
+          "bounds": {
+            "x": 246.5,
+            "y": 786.921875,
+            "width": 330.984375,
+            "height": 100
+          }
+        },
+        {
+          "text": "MSE analyst",
+          "bounds": {
+            "x": 577.484375,
+            "y": 786.921875,
+            "width": 153.546875,
+            "height": 100
+          }
+        },
+        {
+          "text": "Complete",
+          "bounds": {
+            "x": 731.03125,
+            "y": 786.921875,
+            "width": 157.109375,
+            "height": 100
+          }
+        },
+        {
+          "text": "Run 16 (round 1)",
+          "bounds": {
+            "x": 888.140625,
+            "y": 786.921875,
+            "width": 185.640625,
+            "height": 100
+          }
+        },
+        {
+          "text": "Output\nRecord",
+          "bounds": {
+            "x": 1073.78125,
+            "y": 786.921875,
+            "width": 146.21875,
+            "height": 100
+          }
+        }
+      ]
+    },
+    {
+      "job": "mse_constant",
+      "bounds": {
+        "x": 246.5,
+        "y": 886.921875,
+        "width": 973.5,
+        "height": 85
+      },
+      "cells": [
+        {
+          "text": "Constant catch\nInputs\nPrepare MSE",
+          "bounds": {
+            "x": 246.5,
+            "y": 886.921875,
+            "width": 330.984375,
+            "height": 85
+          }
+        },
+        {
+          "text": "MSE analyst",
+          "bounds": {
+            "x": 577.484375,
+            "y": 886.921875,
+            "width": 153.546875,
+            "height": 85
+          }
+        },
+        {
+          "text": "Complete",
+          "bounds": {
+            "x": 731.03125,
+            "y": 886.921875,
+            "width": 157.109375,
+            "height": 85
+          }
+        },
+        {
+          "text": "Run 18 (round 1)",
+          "bounds": {
+            "x": 888.140625,
+            "y": 886.921875,
+            "width": 185.640625,
+            "height": 85
+          }
+        },
+        {
+          "text": "Output\nRecord",
+          "bounds": {
+            "x": 1073.78125,
+            "y": 886.921875,
+            "width": 146.21875,
+            "height": 85
+          }
+        }
+      ]
+    },
+    {
+      "job": "mse_index",
+      "bounds": {
+        "x": 246.5,
+        "y": 971.921875,
+        "width": 973.5,
+        "height": 85
+      },
+      "cells": [
+        {
+          "text": "Index rule\nInputs\nPrepare MSE",
+          "bounds": {
+            "x": 246.5,
+            "y": 971.921875,
+            "width": 330.984375,
+            "height": 85
+          }
+        },
+        {
+          "text": "MSE analyst",
+          "bounds": {
+            "x": 577.484375,
+            "y": 971.921875,
+            "width": 153.546875,
+            "height": 85
+          }
+        },
+        {
+          "text": "Complete",
+          "bounds": {
+            "x": 731.03125,
+            "y": 971.921875,
+            "width": 157.109375,
+            "height": 85
+          }
+        },
+        {
+          "text": "Run 19 (round 1)",
+          "bounds": {
+            "x": 888.140625,
+            "y": 971.921875,
+            "width": 185.640625,
+            "height": 85
+          }
+        },
+        {
+          "text": "Output\nRecord",
+          "bounds": {
+            "x": 1073.78125,
+            "y": 971.921875,
+            "width": 146.21875,
+            "height": 85
+          }
+        }
+      ]
+    },
+    {
+      "job": "mse_buffered",
+      "bounds": {
+        "x": 246.5,
+        "y": 1056.921875,
+        "width": 973.5,
+        "height": 85
+      },
+      "cells": [
+        {
+          "text": "Buffered rule\nInputs\nPrepare MSE",
+          "bounds": {
+            "x": 246.5,
+            "y": 1056.921875,
+            "width": 330.984375,
+            "height": 85
+          }
+        },
+        {
+          "text": "MSE analyst",
+          "bounds": {
+            "x": 577.484375,
+            "y": 1056.921875,
+            "width": 153.546875,
+            "height": 85
+          }
+        },
+        {
+          "text": "Complete",
+          "bounds": {
+            "x": 731.03125,
+            "y": 1056.921875,
+            "width": 157.109375,
+            "height": 85
+          }
+        },
+        {
+          "text": "Run 20 (round 1)",
+          "bounds": {
+            "x": 888.140625,
+            "y": 1056.921875,
+            "width": 185.640625,
+            "height": 85
+          }
+        },
+        {
+          "text": "Output\nRecord",
+          "bounds": {
+            "x": 1073.78125,
+            "y": 1056.921875,
+            "width": 146.21875,
+            "height": 85
+          }
+        }
+      ]
+    },
+    {
+      "job": "mse_summary",
+      "bounds": {
+        "x": 246.5,
+        "y": 1141.921875,
+        "width": 973.5,
+        "height": 85
+      },
+      "cells": [
+        {
+          "text": "MSE results summary\nInputs\nConstant catch\nIndex rule\nBuffered rule",
+          "bounds": {
+            "x": 246.5,
+            "y": 1141.921875,
+            "width": 330.984375,
+            "height": 85
+          }
+        },
+        {
+          "text": "MSE analyst",
+          "bounds": {
+            "x": 577.484375,
+            "y": 1141.921875,
+            "width": 153.546875,
+            "height": 85
+          }
+        },
+        {
+          "text": "Complete",
+          "bounds": {
+            "x": 731.03125,
+            "y": 1141.921875,
+            "width": 157.109375,
+            "height": 85
+          }
+        },
+        {
+          "text": "Run 21 (round 1)",
+          "bounds": {
+            "x": 888.140625,
+            "y": 1141.921875,
+            "width": 185.640625,
+            "height": 85
+          }
+        },
+        {
+          "text": "Output\nRecord",
+          "bounds": {
+            "x": 1073.78125,
+            "y": 1141.921875,
+            "width": 146.21875,
+            "height": 85
+          }
+        }
+      ]
+    },
+    {
+      "job": "mse_report",
+      "bounds": {
+        "x": 246.5,
+        "y": 1226.921875,
+        "width": 973.5,
+        "height": 85
+      },
+      "cells": [
+        {
+          "text": "MSE report\nInputs\nMSE results summary",
+          "bounds": {
+            "x": 246.5,
+            "y": 1226.921875,
+            "width": 330.984375,
+            "height": 85
+          }
+        },
+        {
+          "text": "MSE analyst",
+          "bounds": {
+            "x": 577.484375,
+            "y": 1226.921875,
+            "width": 153.546875,
+            "height": 85
+          }
+        },
+        {
+          "text": "Complete",
+          "bounds": {
+            "x": 731.03125,
+            "y": 1226.921875,
+            "width": 157.109375,
+            "height": 85
+          }
+        },
+        {
+          "text": "Run 22 (round 1)",
+          "bounds": {
+            "x": 888.140625,
+            "y": 1226.921875,
+            "width": 185.640625,
+            "height": 85
+          }
+        },
+        {
+          "text": "Output\nRecord",
+          "bounds": {
+            "x": 1073.78125,
+            "y": 1226.921875,
+            "width": 146.21875,
+            "height": 85
+          }
+        }
+      ]
+    }
+  ],
+  "device_scale_factor": 3.4,
+  "mode": "saved",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "document_width": 1280,
+  "source_reader_sha256": "1c697369b2eb0034f4700fe4219103ca3e3c6677d028f2bdb777f1e9fa7dd458"
+}

@@ -1,0 +1,41 @@
+{
+  "url": "http://127.0.0.1:8792/offline.html",
+  "requests": 15,
+  "blocked_external_requests": [
+    "https://gvunwnpsfmylmqfqowzp.supabase.co/functions/v1/paper-api/info"
+  ],
+  "non_local_requests": [
+    "chrome-extension://mhjfbmdgcfjbbpaeojofohoefgiehjai/browser_api.js",
+    "chrome-extension://mhjfbmdgcfjbbpaeojofohoefgiehjai/index.css",
+    "chrome-extension://mhjfbmdgcfjbbpaeojofohoefgiehjai/main.js",
+    "chrome-extension://mhjfbmdgcfjbbpaeojofohoefgiehjai/pdf_scripting_api.js",
+    "chrome-extension://mhjfbmdgcfjbbpaeojofohoefgiehjai/pdf_viewer_wrapper.js",
+    "chrome-extension://mhjfbmdgcfjbbpaeojofohoefgiehjai/shared.rollup.js",
+    "chrome://resources/css/roboto.css",
+    "chrome://resources/css/text_defaults_md.css",
+    "chrome://resources/js/assert.js",
+    "chrome://resources/js/load_time_data.js",
+    "chrome://resources/lit/v3_0/lit.rollup.js",
+    "chrome://resources/mojo/mojo/public/js/bindings.js",
+    "https://gvunwnpsfmylmqfqowzp.supabase.co/functions/v1/paper-api/info"
+  ],
+  "record_run_id": "Run 21 (round 1)",
+  "record_execution": {
+    "calculation": {
+      "container_id": "849b09cf64371d3cc136052bd062fb39feb03db6c384013effa39d48d2706192",
+      "exit_code": 0,
+      "finished_at": "2026-12-14T04:19:39.760Z",
+      "image_id": "sha256:3f2b5d1eccea99114d3e089f281bdd531cbd2f1cfd8405d4f3b68722136c0158",
+      "started_at": "2026-12-14T04:19:38.841Z"
+    },
+    "container": "ghcr.io/pacificcommunity/fisheries-workflow@sha256:9dea950a713b87daad728517138bcb664a151f0f5b44a1d5370623734a5bca9d",
+    "image_id": "sha256:3f2b5d1eccea99114d3e089f281bdd531cbd2f1cfd8405d4f3b68722136c0158",
+    "local": false,
+    "max_workers": 4,
+    "offline": false
+  },
+  "record_source": {
+    "commit": "69b8fda5a075b0280dd1b8b47de1b51b9a11f0ec",
+    "repository": "https://github.com/kyuhank/fisheries-workflow-demo"
+  }
+}

@@ -1,0 +1,60 @@
+diff --git a/scripts/build-orchestration-figure.R b/scripts/build-orchestration-figure.R
+index 344f13a..b290f29 100644
+--- a/scripts/build-orchestration-figure.R
++++ b/scripts/build-orchestration-figure.R
+@@ -1,4 +1,4 @@
+-# Panels from the saved public-data example, version 1.11.5.
++# Panels from the saved public-data example, version 1.15.2.
+ # Crop bounds in CSS pixels; panel positions and widths in millimetres.
+ 
+ # Scale CSS bounds to native raster pixels.
+@@ -12,19 +12,19 @@ pixel_bounds <- function(bounds, scale, outward = FALSE) {
+ }
+ 
+ build_orchestration_figure <- function() {
+-  source_dir <- file.path(FIGURE_SOURCE, "orchestration-source", "public-1.11.5")
++  source_dir <- file.path(FIGURE_SOURCE, "orchestration-source", "public-1.15.2")
+   figure_height <- 225
+   verification <- read_json(file.path(source_dir, "verification.json"))
+   stopifnot(
+     verification$device_scale_factor == 3.4,
+     verification$format == "PNG",
+-    verification$version == "1.11.5",
+-    verification$interface_commit == "6dc2b71b24c946b17f05c93fe4d7810e29c36d1e",
+-    verification$scientific_build_commit == verification$interface_commit,
++    verification$version == "1.15.2",
++    verification$interface_commit == "dafc03185ee2c0499733a7abc1f6c3870986cdbd",
++    verification$scientific_build_commit == "69b8fda5a075b0280dd1b8b47de1b51b9a11f0ec",
+     identical(unlist(verification$raster_scale), c(tasks = 3.4, jobs = 3.4, record = 3.4))
+   )
+   capture_sizes <- list(
+-    tasks = c(4352L, 4549L), jobs = c(4352L, 5233L), record = c(4352L, 2448L)
++    tasks = c(4352L, 4570L), jobs = c(4352L, 4920L), record = c(4352L, 2448L)
+   )
+   read_capture <- function(name) {
+     info <- read_json(file.path(source_dir, paste0(name, ".json")))
+@@ -108,7 +108,7 @@ build_orchestration_figure <- function() {
+       role_text <- detail$fields[["task-responsibility"]]$textBounds
+       progress <- detail$fields[["task-progress"]]$bounds
+       stopifnot(
+-        task$name == detail$name, card$width == 476.5,
++        task$name == detail$name, card$width == 480.5,
+         heading$height == 19, responsibility$height == 34,
+         detail$fields[["task-name"]]$textBounds$right <= card$x + 16 + 344,
+         role_text$right <= responsibility$x + 320,
+@@ -177,13 +177,13 @@ build_orchestration_figure <- function() {
+     }
+     stopifnot(top < 166)
+ 
+-    panel_label(166, "(c) Part of the run record: code and container image")
++    panel_label(166, "(c) Part of the run record: code and software image")
+     record <- captures$record
+     stopifnot(
+       record$info$coordinate_system == "viewport screenshot; fixed modal; no scroll offset",
+       record$info$selected_record == "mse_summary"
+     )
+-    record_headings <- c("Code", "Container")
++    record_headings <- c("Code", "Software image")
+     record_lefts <- c(2, 89)
+     for (index in seq_along(record_headings)) {
+       heading <- record_headings[index]
