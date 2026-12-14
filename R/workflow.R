@@ -30,7 +30,7 @@ workflow_backend <- function(workflow, operation, ...) {
 workflow_runtime <- function(workflow, key) {
   if (is.null(workflow$runtimes[[key]])) {
     job <- c(workflow$config$jobs[[key]], source_job(workflow$sources, key)[c("group", "root", "repository", "commit")])
-    workflow_event(workflow, key, "activity", "Checking the assigned container and software.", activity = "preparing", title = "Preparing job software")
+    workflow_event(workflow, key, "activity", "Checking the assigned software image.", activity = "preparing", title = "Preparing job software")
     runtime <- workflow_backend(workflow, "prepare", job, workflow$sources, workflow$output)
     if (!is.list(runtime) || !is.list(runtime$software)) stop("Runtime preparation must return descriptor and actual software: ", key)
     workflow$runtimes[[key]] <- runtime
@@ -387,7 +387,7 @@ workflow_run <- function(workflow, start = "submission", scope = "workflow") {
         folder <- file.path(workflow$output, key); dir.create(folder, recursive = TRUE, showWarnings = FALSE)
         workflow$records[[key]] <- NULL; workflow_persist(workflow)
         workflow_event(workflow, key, "running", jobs[[key]]$description, group = as.list(stages[[stage_for[[key]]]]))
-        workflow_event(workflow, key, "activity", "Running this job's R code in its container.", activity = "calculating", title = "Calculating")
+        workflow_event(workflow, key, "activity", "Running this job's R code in its software image.", activity = "calculating", title = "Calculating")
         process <- spawn(function() workflow_backend(workflow, "calculate", jobs[[key]], context, folder, runtime))
         list(process = process, phase = "calculate", runtime = runtime, context = context, folder = folder, label = label)
       }, error = identity)

@@ -87,7 +87,7 @@ function renderRecord() {
         "SHA-256 recorded for each file",
       ],
       [
-        "Container",
+        "Software image",
         image ? image.split("@")[0].split("/").pop() : "Image not recorded",
         image
           ? image.split("@")[0]
@@ -101,9 +101,9 @@ function renderRecord() {
       uiElement("strong", "", value),
       uiElement("small", "", detail),
     );
-    if (label === "Container" && /^ghcr\.io\/[\w.-]+\/[\w.-]+@sha256:[a-f0-9]{64}$/.test(image || "")) {
+    if (label === "Software image" && /^ghcr\.io\/[\w.-]+\/[\w.-]+@sha256:[a-f0-9]{64}$/.test(image || "")) {
       const [owner, name] = image.split("@")[0].slice("ghcr.io/".length).split("/");
-      const link = uiElement("a", "record-image-link", "Container image ↗");
+      const link = uiElement("a", "record-image-link", "Software image ↗");
       link.href = `https://github.com/orgs/${encodeURIComponent(owner)}/packages/container/package/${encodeURIComponent(name)}`;
       link.target = "_blank";
       link.rel = "noopener noreferrer";

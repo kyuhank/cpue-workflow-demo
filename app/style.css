@@ -1066,17 +1066,6 @@ dialog iframe {
   color: var(--blue);
   text-decoration: underline;
 }
-.job-number {
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.job-name-cell > .job-number {
-  display: block;
-  margin-bottom: 4px;
-}
 .job-table .state {
   display: inline-flex;
   white-space: normal;

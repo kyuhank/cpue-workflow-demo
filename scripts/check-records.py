@@ -32,7 +32,7 @@ with sync_playwright() as playwright, tempfile.TemporaryDirectory() as directory
     page.locator('#all-tasks').click()
     page.locator('tr[data-job="assessment_a2"] .open-output').click()
     page.locator('[data-output="record"]').click()
-    expect(page.locator('.record-heading')).to_contain_text('Job 12 · Assessment A2 · ' + page.evaluate('records.assessment_a2.run_id'))
+    expect(page.locator('.record-heading')).to_contain_text('Assessment A2 · ' + page.evaluate('records.assessment_a2.run_id'))
     unit = page.evaluate('currentOutput.record.data_source.observation_unit')
     expect(page.locator('.record-card').first).to_contain_text(unit)
     assert 'Synthetic' not in page.locator('.record-card').first.inner_text()
@@ -41,12 +41,13 @@ with sync_playwright() as playwright, tempfile.TemporaryDirectory() as directory
     commit = page.evaluate('(currentOutput.record.analysis_source || currentOutput.record.source).commit')
     assert page.locator('a.record-source').filter(has_text='Job code & guide').get_attribute('href').endswith('/' + commit + '/jobs/assessment_a2')
     assert page.locator('.record-image-digest').inner_text() == page.evaluate('(currentOutput.record.runtime?.image || currentOutput.record.execution?.container || currentOutput.record.software.container).split("@")[1]')
+    assert page.locator('.record-image-link').inner_text() == 'Software image ↗'
     assert page.locator('.record-image-link').get_attribute('href') == 'https://github.com/orgs/pacificcommunity/packages/container/package/fisheries-workflow'
     page.locator('.record-input').click()
-    expect(page.locator('.record-heading')).to_contain_text('Job 09 · Prepare inputs A · ' + page.evaluate('records.prepare_a.run_id'))
+    expect(page.locator('.record-heading')).to_contain_text('Prepare inputs A · ' + page.evaluate('records.prepare_a.run_id'))
     cpue_label = page.evaluate('records.cpue_a.run_id')
     page.get_by_role('button', name='CPUE analysis A ' + cpue_label).click()
-    expect(page.locator('.record-heading')).to_contain_text('Job 05 · CPUE analysis A · ' + cpue_label)
+    expect(page.locator('.record-heading')).to_contain_text('CPUE analysis A · ' + cpue_label)
     with page.expect_download() as transfer:
         page.locator('#download-job-record').click()
     path = Path(directory) / 'record.json'

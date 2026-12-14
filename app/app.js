@@ -49,14 +49,9 @@ let waitingTransfer = null;
 let confirmingTransfer = false;
 let runRequested = false;
 const byKey = Object.fromEntries(jobs.map((job) => [job.key, job]));
-const jobNumbers = Object.freeze(Object.fromEntries(
-  jobs.map((job, index) => [job.key, String(index + 1).padStart(2, "0")]),
-));
-function jobNumber(key) {
-  return jobNumbers[key] ? "Job " + jobNumbers[key] : "";
-}
+// Jobs are named by title only; the run label is the one number readers see.
 function jobLabel(key) {
-  return [jobNumber(key), byKey[key]?.title].filter(Boolean).join(" · ");
+  return byKey[key]?.title || "";
 }
 const messages = [];
 
@@ -78,7 +73,7 @@ const cloud = new CloudRun(
   },
 );
 function call(type, data = {}) {
-  if (mode !== "cloud") throw Error("Choose " + runModeLabel + " for a new container execution.");
+  if (mode !== "cloud") throw Error("Choose " + runModeLabel + " to run new jobs in the software image.");
   if (unresolvedLive && ["run", "reset"].includes(type)) {
     throw Object.assign(Error("The previous " + runModeLabel.toLowerCase() + " has an unresolved outcome."), {
       executionUnknown: true,
@@ -958,8 +953,7 @@ function dependencyCard(key, current) {
   card.dataset.module = job.module;
   card.style.setProperty("--accent", colour);
   const module = uiElement("p", "dependency-module");
-  module.append(uiElement("span", "job-number", jobNumber(key)),
-    document.createTextNode(" · " + task.title));
+  module.textContent = task.title;
   card.append(module);
   const heading = uiElement("h4", "dependency-title");
   if (current) heading.textContent = job.title;
@@ -1071,7 +1065,7 @@ function renderJobTable() {
     const select = uiElement("button", "job-name", job.title);
     select.onclick = () => openOutput(job.key);
     select.setAttribute("aria-label", "Open " + job.title);
-    name.append(uiElement("span", "job-number", jobNumber(job.key)), select);
+    name.append(select);
     const owner = uiElement("td", "job-owner");
     owner.dataset.label = "Responsible";
     const ownerLabel = uiElement("span", "owner-label");
@@ -1718,8 +1712,7 @@ function displayOutput(title, output, kind = "Job output") {
   $("output-title").textContent = title;
   document.querySelector('[data-output="report"]').textContent =
     (output.record?.job || output.job || "").endsWith("_report") ? "Report" : "Results";
-  $("output-kind").textContent = [jobNumber(output.record?.job || output.job), kind]
-    .filter(Boolean).join(" · ");
+  $("output-kind").textContent = kind;
   // Keep saved report bytes intact; narrow screens scroll wide tables locally.
   const reportStyle = `<style>h1:has(+ article.result-view){display:none}@media(max-width:640px){
     html,body{max-width:100%;overflow-wrap:anywhere}
@@ -1900,7 +1893,7 @@ $("save-output").onclick = () => {
 
 function explainMode() {
   $("mode-help").textContent = mode === "cloud"
-    ? localBackend ? "Run this computer's R/Make containers offline." : "Run analyses on GitHub Actions."
+    ? localBackend ? "Run R/Make jobs in software images on this computer, offline." : "Run analyses on GitHub Actions."
     : "View saved results without rerunning the analyses.";
 }
 
@@ -2003,8 +1996,8 @@ async function activateMode(next, { fallbackReason = "", preserveSelection = fal
       ready = true;
       explainMode();
       status("", Object.keys(records).length ? "Results available" : "Ready to run",
-        localBackend ? "Runs execute this computer's R/Make containers without network access."
-          : "New runs use the current code and configured container image.");
+        localBackend ? "Runs use the software images on this computer, without network access."
+          : "New runs use the current code and configured software image.");
       await refreshPlan();
     } catch (error) {
       if (version !== modeVersion) return;

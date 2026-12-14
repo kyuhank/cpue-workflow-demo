@@ -187,7 +187,7 @@ release_readers <- function(directory, version) {
     paste(rows, collapse = "\n"), '</tbody></table><h2>Repeat and compare</h2>',
     '<p>Use R with jsonlite, digest, DBI and RSQLite, Make, Docker and a POSIX shell. Restore every required image from separate local archives first.</p>',
     '<pre>sh scripts/preserve-runtime.sh load /absolute/runtime-copy\nmake reproduce', release_html(target),
-    '</pre><p>New results go to <code>offline-runs/</code>; <code>reference/</code> preserves the saved run. The command checks sources and software, runs with pulls and container networking disabled, then compares numerical outputs.</p>',
+    '</pre><p>New results go to <code>offline-runs/</code>; <code>reference/</code> preserves the saved run. The command checks sources and software, runs with image pulls and network access turned off, then compares numerical outputs.</p>',
     '<p>The ZIP contains runtime identities; image bytes are preserved separately. These public observations feed simplified teaching models. They provide no stock advice. Source notices remain in <a href="data/public/README.md">the data guide</a> and <a href="THIRD_PARTY.md">THIRD_PARTY.md</a>.</p>')
   writeLines(release_page("Saved fisheries workflow", body), file.path(directory, "START-HERE.html"), useBytes = TRUE)
   paths <- release_files(directory)

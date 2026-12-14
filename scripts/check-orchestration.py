@@ -1,6 +1,7 @@
 """Check saved orchestration views and mocked Live job/scope contracts."""
 from pathlib import Path
 import json
+import re
 import tempfile
 import runpy
 from urllib.parse import urlsplit
@@ -82,8 +83,7 @@ def connections(page, key, parents, children):
             'cards => cards.map(card => card.dataset.job)')
         assert actual == expected, (key, group, actual)
         for member in expected:
-            number = page.evaluate('(key) => jobNumber(key)', member)
-            assert page.locator(f'[data-group="{group}"] [data-job="{member}"] .job-number').inner_text() == number
+            assert page.locator(f'[data-group="{group}"] [data-job="{member}"] .job-number').count() == 0
     assert not page.locator('#output-dialog').is_visible()
 
 
@@ -152,17 +152,17 @@ with tempfile.TemporaryDirectory() as directory, sync_playwright() as playwright
     assert page.locator('#job-table-body tr').count() == 4
     assert page.locator('#job-table-body .open-output').first.inner_text() == 'Output'
     assert page.locator('#job-table-body .open-job-record').first.inner_text() == 'Record'
-    assert page.locator('tr[data-job="cpue_a"] .job-number').inner_text() == 'Job 05'
-    assert page.locator('tr[data-job="cpue_report"] .job-number').inner_text() == 'Job 08'
+    assert page.locator('#job-table-body .job-number').count() == 0
+    assert 'Job 0' not in page.locator('#job-table-body').inner_text()
     expected = expected_record(page, 'cpue_a')
     page.locator('tr[data-job="cpue_a"] .open-output').click()
     assert_pdf_output(page, 'cpue_a', expected, phrases=('CPUE',))
-    assert page.locator('#output-kind').text_content().startswith('Job 05 · ')
+    assert page.locator('#output-kind').text_content() in ('Job output', 'Saved example output')
     close_pdf_output(page)
     page.locator('tr[data-job="cpue_a"] .open-job-record').click()
     page.locator('#output-record:visible').wait_for()
     assert page.locator('#output-record').is_visible()
-    assert page.locator('#output-record .record-heading h3').inner_text() == 'Job 05 · CPUE analysis A · ' + page.evaluate('records.cpue_a.run_id')
+    assert page.locator('#output-record .record-heading h3').inner_text() == 'CPUE analysis A · ' + page.evaluate('records.cpue_a.run_id')
     assert page.locator('#output-record .record-input').count() == 1
     page.locator('#output-close').click()
     page.locator('tr[data-job="cpue_report"] [data-input-job="cpue_summary"]').click()
@@ -174,7 +174,7 @@ with tempfile.TemporaryDirectory() as directory, sync_playwright() as playwright
     browse_dependencies(page)
     page.locator('#dependency-job').select_option('mse_prepare')
     card = page.locator('[data-group="current"] .dependency-card')
-    assert card.locator('.job-number').inner_text() == 'Job 17'
+    assert not re.search(r'\bJob \d', card.inner_text())
     assert card.locator('.dependency-owner').inner_text() == 'MSE analyst'
     assert card.locator('.run-label').inner_text() == page.evaluate('records.mse_prepare.run_id')
     assert card.locator('.state').inner_text() == 'Complete'
