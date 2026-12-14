@@ -18,7 +18,7 @@ From the repository root, run this job and prepare any required inputs:
 make job JOB=mse_summary
 ```
 
-[run.R](https://github.com/kyuhank/fisheries-workflow-mse-demo/blob/07d19c614437eaf56ca923ab075da1a82080551f/jobs/mse_summary/run.R) is the entry point. It receives the coordinator’s named
+[run.R](https://github.com/kyuhank/fisheries-workflow-mse-demo/blob/a631b2d7c9582431f1f5b8afd058d479a6d0213c/jobs/mse_summary/run.R) is the entry point. It receives the coordinator’s named
 `context` and uses the recorded shared libraries; a copied script is not standalone.
 See the [job guide](../README.md) for container and output options.
 
@@ -26,7 +26,7 @@ See the [job guide](../README.md) for container and output options.
 | --- | --- |
 | `runs/mse_summary/output.json` | saved calculation result |
 | `runs/mse_summary/report.pdf` | compiled Quarto result PDF |
-| `runs/mse_summary/report.html` | result page from [component renderer](https://github.com/kyuhank/fisheries-workflow-mse-demo/blob/07d19c614437eaf56ca923ab075da1a82080551f/R/render.R) |
+| `runs/mse_summary/report.html` | result page from [component renderer](https://github.com/kyuhank/fisheries-workflow-mse-demo/blob/a631b2d7c9582431f1f5b8afd058d479a6d0213c/R/render.R) |
 | `runs/mse_summary/record.json` | producing inputs, settings, exact code and software |
 
 **Used by:** [MSE report (`mse_report`)](../mse_report/README.md).
