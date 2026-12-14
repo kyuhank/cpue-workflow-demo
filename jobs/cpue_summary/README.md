@@ -18,7 +18,7 @@ From the repository root, run this job and prepare any required inputs:
 make job JOB=cpue_summary
 ```
 
-[run.R](https://github.com/kyuhank/fisheries-workflow-cpue-demo/blob/24b89983480219f36a87926977f4cf256bc8a4f2/jobs/cpue_summary/run.R) is the entry point. It receives the coordinator’s named
+[run.R](https://github.com/kyuhank/fisheries-workflow-cpue-demo/blob/491444079d404f1829896b5b73dd239031f0d539/jobs/cpue_summary/run.R) is the entry point. It receives the coordinator’s named
 `context` and uses the recorded shared libraries; a copied script is not standalone.
 See the [job guide](../README.md) for container and output options.
 
@@ -26,7 +26,7 @@ See the [job guide](../README.md) for container and output options.
 | --- | --- |
 | `runs/cpue_summary/output.json` | saved calculation result |
 | `runs/cpue_summary/report.pdf` | compiled Quarto result PDF |
-| `runs/cpue_summary/report.html` | result page from [component renderer](https://github.com/kyuhank/fisheries-workflow-cpue-demo/blob/24b89983480219f36a87926977f4cf256bc8a4f2/R/render.R) |
+| `runs/cpue_summary/report.html` | result page from [component renderer](https://github.com/kyuhank/fisheries-workflow-cpue-demo/blob/491444079d404f1829896b5b73dd239031f0d539/R/render.R) |
 | `runs/cpue_summary/record.json` | producing inputs, settings, exact code and software |
 
 **Used by:** [CPUE report (`cpue_report`)](../cpue_report/README.md).
