@@ -1,33 +1,33 @@
 # MSE results summary (`mse_summary`)
 
-Compare the three rules only when fitted stocks, scenarios and the actual saved error vectors match. Summarise catches, biomass and catch stability.
+Check that the three rules used the same fitted stocks, scenarios and saved random errors, then compare their catch, biomass and catch stability.
 
-**Path:** Three rule outputs → compare trial metrics → management comparison.
+**Steps:** Three rule outputs → compare trial metrics → management comparison.
 
-**Inputs:** Completed constant, index and buffered rule outputs, including their actual common error vectors.
+**Inputs:** The outputs of the constant, index and buffered rules, including the random errors they used.
 
-**From:** [Constant catch (`mse_constant`)](../mse_constant/README.md), [Index rule (`mse_index`)](../mse_index/README.md), [Buffered rule (`mse_buffered`)](../mse_buffered/README.md).
+**Runs after:** [Constant catch (`mse_constant`)](../mse_constant/README.md), [Index rule (`mse_index`)](../mse_index/README.md), [Buffered rule (`mse_buffered`)](../mse_buffered/README.md).
 
-**Settings:** No job-specific settings (`{}`).
+**Settings:** none.
 
-MSE must be enabled (`"mse": true`). The declared trials use 15 years, 20 paired replicates per fitted case and growth scenario, with catches capped at 40% of current biomass.
+Runs only when MSE is on (`"mse": true`). Each trial runs for 15 years, with 20 paired replicates for each fitted case and growth scenario, and catch is capped at 40% of current biomass.
 
-From the repository root, run this job and prepare any required inputs:
+To run this job, and any jobs it needs, from the repository root:
 
 ```sh
 make job JOB=mse_summary
 ```
 
-[run.R](https://github.com/kyuhank/fisheries-workflow-mse-demo/blob/c674419e91519bf6051341643cd710d35eb57ffe/jobs/mse_summary/run.R) is the entry point. It receives the coordinator’s named
-`context` and uses the recorded shared libraries; a copied script is not standalone.
-See the [job guide](../README.md) for container and output options.
+The code is in [run.R](https://github.com/kyuhank/fisheries-workflow-mse-demo/blob/c674419e91519bf6051341643cd710d35eb57ffe/jobs/mse_summary/run.R). It takes the `context` passed by the coordinator and uses
+the repository's shared libraries, so a copied `run.R` does not run on its own.
+See the [job guide](../README.md) for output options.
 
 | Saved file | Contents |
 | --- | --- |
-| `runs/mse_summary/output.json` | saved calculation result |
-| `runs/mse_summary/report.pdf` | compiled Quarto result PDF |
-| `runs/mse_summary/report.html` | result page from [component renderer](https://github.com/kyuhank/fisheries-workflow-mse-demo/blob/c674419e91519bf6051341643cd710d35eb57ffe/R/render.R) |
-| `runs/mse_summary/record.json` | producing inputs, settings, exact code and software |
+| `runs/mse_summary/output.json` | result values |
+| `runs/mse_summary/report.pdf` | report (Quarto PDF) |
+| `runs/mse_summary/report.html` | result page, made by the [renderer](https://github.com/kyuhank/fisheries-workflow-mse-demo/blob/c674419e91519bf6051341643cd710d35eb57ffe/R/render.R) |
+| `runs/mse_summary/record.json` | run record: inputs and the jobs that made them, settings, code and software |
 
 **Used by:** [MSE report (`mse_report`)](../mse_report/README.md).
 

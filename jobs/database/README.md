@@ -1,31 +1,31 @@
 # Prepare and load (`database`)
 
-Check the accepted records and calculate snapshot coverage in R. The coordinator stores these same records in the SQLite snapshot.
+Check the accepted records and summarise what the snapshot covers. The coordinator stores the same records in the SQLite snapshot.
 
-**Path:** Accepted rows → save SQLite snapshot → fixed data inputs.
+**Steps:** Accepted rows → save SQLite snapshot → fixed data inputs.
 
-**Inputs:** QC is the declared scheduling gate. The calculation reads accepted `runs/submission/output.json` rows; the QC result is recorded as the declared parent.
+**Inputs:** The accepted rows in `runs/submission/output.json`. The job waits for the quality check and records it as its parent.
 
-**From:** [Quality check (`qc`)](../qc/README.md).
+**Runs after:** [Quality check (`qc`)](../qc/README.md).
 
-**Settings:** No job-specific settings (`{}`).
+**Settings:** none.
 
-From the repository root, run this job and prepare any required inputs:
+To run this job, and any jobs it needs, from the repository root:
 
 ```sh
 make job JOB=database
 ```
 
-[run.R](https://github.com/kyuhank/fisheries-workflow-cpue-demo/blob/491444079d404f1829896b5b73dd239031f0d539/jobs/database/run.R) is the entry point. It receives the coordinator’s named
-`context` and uses the recorded shared libraries; a copied script is not standalone.
-See the [job guide](../README.md) for container and output options.
+The code is in [run.R](https://github.com/kyuhank/fisheries-workflow-cpue-demo/blob/491444079d404f1829896b5b73dd239031f0d539/jobs/database/run.R). It takes the `context` passed by the coordinator and uses
+the repository's shared libraries, so a copied `run.R` does not run on its own.
+See the [job guide](../README.md) for output options.
 
 | Saved file | Contents |
 | --- | --- |
-| `runs/database/output.json` | saved calculation result |
-| `runs/database/report.pdf` | compiled Quarto result PDF |
-| `runs/database/report.html` | result page from [component renderer](https://github.com/kyuhank/fisheries-workflow-cpue-demo/blob/491444079d404f1829896b5b73dd239031f0d539/R/render.R) |
-| `runs/database/record.json` | producing inputs, settings, exact code and software |
+| `runs/database/output.json` | result values |
+| `runs/database/report.pdf` | report (Quarto PDF) |
+| `runs/database/report.html` | result page, made by the [renderer](https://github.com/kyuhank/fisheries-workflow-cpue-demo/blob/491444079d404f1829896b5b73dd239031f0d539/R/render.R) |
+| `runs/database/record.json` | run record: inputs and the jobs that made them, settings, code and software |
 | `runs/database/snapshot.sqlite` | accepted fixed database snapshot |
 
 **Used by:** [Extract data (`extract`)](../extract/README.md).

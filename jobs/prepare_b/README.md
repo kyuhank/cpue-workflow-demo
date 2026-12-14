@@ -2,30 +2,30 @@
 
 Join CPUE index B to annual catches by year and reject an index year without a matching catch.
 
-**Path:** Index B and annual catches → join by year → assessment inputs B.
+**Steps:** Index B and annual catches → join by year → assessment inputs B.
 
 **Inputs:** The index `series` in `runs/cpue_b/output.json` and annual `catch` in `runs/extract/output.json`.
 
-**From:** [Extract data (`extract`)](../extract/README.md), [CPUE analysis B (`cpue_b`)](../cpue_b/README.md).
+**Runs after:** [Extract data (`extract`)](../extract/README.md), [CPUE analysis B (`cpue_b`)](../cpue_b/README.md).
 
-**Settings:** No job-specific settings (`{}`).
+**Settings:** none.
 
-From the repository root, run this job and prepare any required inputs:
+To run this job, and any jobs it needs, from the repository root:
 
 ```sh
 make job JOB=prepare_b
 ```
 
-[run.R](https://github.com/kyuhank/fisheries-workflow-assessment-demo/blob/7d532c7c4327a8bc601ad36cd6f812540bf57d7f/jobs/prepare_b/run.R) is the entry point. It receives the coordinator’s named
-`context` and uses the recorded shared libraries; a copied script is not standalone.
-See the [job guide](../README.md) for container and output options.
+The code is in [run.R](https://github.com/kyuhank/fisheries-workflow-assessment-demo/blob/7d532c7c4327a8bc601ad36cd6f812540bf57d7f/jobs/prepare_b/run.R). It takes the `context` passed by the coordinator and uses
+the repository's shared libraries, so a copied `run.R` does not run on its own.
+See the [job guide](../README.md) for output options.
 
 | Saved file | Contents |
 | --- | --- |
-| `runs/prepare_b/output.json` | saved calculation result |
-| `runs/prepare_b/report.pdf` | compiled Quarto result PDF |
-| `runs/prepare_b/report.html` | result page from [component renderer](https://github.com/kyuhank/fisheries-workflow-assessment-demo/blob/7d532c7c4327a8bc601ad36cd6f812540bf57d7f/R/render.R) |
-| `runs/prepare_b/record.json` | producing inputs, settings, exact code and software |
+| `runs/prepare_b/output.json` | result values |
+| `runs/prepare_b/report.pdf` | report (Quarto PDF) |
+| `runs/prepare_b/report.html` | result page, made by the [renderer](https://github.com/kyuhank/fisheries-workflow-assessment-demo/blob/7d532c7c4327a8bc601ad36cd6f812540bf57d7f/R/render.R) |
+| `runs/prepare_b/record.json` | run record: inputs and the jobs that made them, settings, code and software |
 
 **Used by:** [Assessment B1 (`assessment_b1`)](../assessment_b1/README.md), [Assessment B2 (`assessment_b2`)](../assessment_b2/README.md).
 

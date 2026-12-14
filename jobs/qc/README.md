@@ -1,33 +1,33 @@
 # Quality check (`qc`)
 
-Check positive effort, non-negative released catch and unique source-row IDs.
+Check that effort is positive, catch is not negative and each source row ID is unique.
 
-**Path:** Submitted rows → check effort, catch and IDs → accepted rows.
+**Steps:** Submitted rows → check effort, catch and IDs → accepted rows.
 
 **Inputs:** `runs/submission/output.json`; supplied raw-source rows are available for correction.
 
-**From:** [Data submission (`submission`)](../submission/README.md).
+**Runs after:** [Data submission (`submission`)](../submission/README.md).
 
-**Settings:** No job-specific settings (`{}`).
+**Settings:** none.
 
-To show the return step, the provider's copy has zero hooks in its first record. QC rejects that record, the submission goes back to the data provider, and the corrected rows are resubmitted before the database is loaded. The correction replaces the submitted result and its record; later results are the same as without the error.
+To show the return step, the provider's copy has zero hooks in its first record. QC rejects that record, the submission goes back to the data provider, and the corrected rows are resubmitted before the database is loaded. The corrected rows replace the submitted result and its record, so later results are the same as if there had been no error.
 
-From the repository root, run this job and prepare any required inputs:
+To run this job, and any jobs it needs, from the repository root:
 
 ```sh
 make job JOB=qc
 ```
 
-[run.R](https://github.com/kyuhank/fisheries-workflow-cpue-demo/blob/491444079d404f1829896b5b73dd239031f0d539/jobs/qc/run.R) is the entry point. It receives the coordinator’s named
-`context` and uses the recorded shared libraries; a copied script is not standalone.
-See the [job guide](../README.md) for container and output options.
+The code is in [run.R](https://github.com/kyuhank/fisheries-workflow-cpue-demo/blob/491444079d404f1829896b5b73dd239031f0d539/jobs/qc/run.R). It takes the `context` passed by the coordinator and uses
+the repository's shared libraries, so a copied `run.R` does not run on its own.
+See the [job guide](../README.md) for output options.
 
 | Saved file | Contents |
 | --- | --- |
-| `runs/qc/output.json` | saved calculation result |
-| `runs/qc/report.pdf` | compiled Quarto result PDF |
-| `runs/qc/report.html` | result page from [component renderer](https://github.com/kyuhank/fisheries-workflow-cpue-demo/blob/491444079d404f1829896b5b73dd239031f0d539/R/render.R) |
-| `runs/qc/record.json` | producing inputs, settings, exact code and software |
+| `runs/qc/output.json` | result values |
+| `runs/qc/report.pdf` | report (Quarto PDF) |
+| `runs/qc/report.html` | result page, made by the [renderer](https://github.com/kyuhank/fisheries-workflow-cpue-demo/blob/491444079d404f1829896b5b73dd239031f0d539/R/render.R) |
+| `runs/qc/record.json` | run record: inputs and the jobs that made them, settings, code and software |
 
 **Used by:** [Prepare and load (`database`)](../database/README.md).
 

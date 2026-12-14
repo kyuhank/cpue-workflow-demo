@@ -1,33 +1,33 @@
 # Prepare MSE (`mse_prepare`)
 
-Reconstruct next-year Schaefer stocks after the terminal assessment catch, then prepare common seeded growth and observation errors once for all three management rules.
+Project each fitted Schaefer stock one year past the last assessment catch, then draw one set of seeded growth and observation errors for all three harvest rules to share.
 
-**Path:** Four fitted cases → define future trials → shared simulation inputs.
+**Steps:** Four fitted cases → define future trials → shared simulation inputs.
 
 **Inputs:** All four assessment outputs: r, K, q, annual catches, observed indices and the declared next-year biomass.
 
-**From:** [Assessment A1 (`assessment_a1`)](../assessment_a1/README.md), [Assessment A2 (`assessment_a2`)](../assessment_a2/README.md), [Assessment B1 (`assessment_b1`)](../assessment_b1/README.md), [Assessment B2 (`assessment_b2`)](../assessment_b2/README.md).
+**Runs after:** [Assessment A1 (`assessment_a1`)](../assessment_a1/README.md), [Assessment A2 (`assessment_a2`)](../assessment_a2/README.md), [Assessment B1 (`assessment_b1`)](../assessment_b1/README.md), [Assessment B2 (`assessment_b2`)](../assessment_b2/README.md).
 
-**Settings:** No job-specific settings (`{}`).
+**Settings:** none.
 
-MSE must be enabled (`"mse": true`). The declared trials use 15 years, 20 paired replicates per fitted case and growth scenario, with catches capped at 40% of current biomass.
+Runs only when MSE is on (`"mse": true`). Each trial runs for 15 years, with 20 paired replicates for each fitted case and growth scenario, and catch is capped at 40% of current biomass.
 
-From the repository root, run this job and prepare any required inputs:
+To run this job, and any jobs it needs, from the repository root:
 
 ```sh
 make job JOB=mse_prepare
 ```
 
-[run.R](https://github.com/kyuhank/fisheries-workflow-mse-demo/blob/c674419e91519bf6051341643cd710d35eb57ffe/jobs/mse_prepare/run.R) is the entry point. It receives the coordinator’s named
-`context` and uses the recorded shared libraries; a copied script is not standalone.
-See the [job guide](../README.md) for container and output options.
+The code is in [run.R](https://github.com/kyuhank/fisheries-workflow-mse-demo/blob/c674419e91519bf6051341643cd710d35eb57ffe/jobs/mse_prepare/run.R). It takes the `context` passed by the coordinator and uses
+the repository's shared libraries, so a copied `run.R` does not run on its own.
+See the [job guide](../README.md) for output options.
 
 | Saved file | Contents |
 | --- | --- |
-| `runs/mse_prepare/output.json` | saved calculation result |
-| `runs/mse_prepare/report.pdf` | compiled Quarto result PDF |
-| `runs/mse_prepare/report.html` | result page from [component renderer](https://github.com/kyuhank/fisheries-workflow-mse-demo/blob/c674419e91519bf6051341643cd710d35eb57ffe/R/render.R) |
-| `runs/mse_prepare/record.json` | producing inputs, settings, exact code and software |
+| `runs/mse_prepare/output.json` | result values |
+| `runs/mse_prepare/report.pdf` | report (Quarto PDF) |
+| `runs/mse_prepare/report.html` | result page, made by the [renderer](https://github.com/kyuhank/fisheries-workflow-mse-demo/blob/c674419e91519bf6051341643cd710d35eb57ffe/R/render.R) |
+| `runs/mse_prepare/record.json` | run record: inputs and the jobs that made them, settings, code and software |
 
 **Used by:** [Constant catch (`mse_constant`)](../mse_constant/README.md), [Index rule (`mse_index`)](../mse_index/README.md), [Buffered rule (`mse_buffered`)](../mse_buffered/README.md).
 

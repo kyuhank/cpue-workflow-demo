@@ -1,33 +1,33 @@
 # Assessment B2 (`assessment_b2`)
 
-Fit the toy Schaefer model to index B with the selected fixed intrinsic growth and initial biomass equal to K. RTMB estimates one log(K) parameter; catchability q is profiled.
+Fit a simple Schaefer model to index B with the selected fixed intrinsic growth and initial biomass equal to K. RTMB estimates one log(K) parameter; catchability q is profiled.
 
-**Path:** Annual index and catches → fixed-growth Schaefer fit → biomass trajectory.
+**Steps:** Annual index and catches → fixed-growth Schaefer fit → biomass trajectory.
 
 **Inputs:** Joined index and catch `rows` in `runs/prepare_b/output.json`.
 
-**From:** [Prepare inputs B (`prepare_b`)](../prepare_b/README.md).
+**Runs after:** [Prepare inputs B (`prepare_b`)](../prepare_b/README.md).
 
 **Settings:** `growth_rate_2` saved as `r` (default: 0.30; choices: 0.25, 0.30, 0.35).
 
-Biomass is reported as B/K and catches in tonnes. Growth and initial depletion are fixed sensitivity assumptions; convergence does not establish real-stock validity or uncertainty.
+Biomass is given as B/K and catch in tonnes. Growth and starting depletion are fixed assumptions for sensitivity; a converged fit says nothing about the real stock or its uncertainty.
 
-From the repository root, run this job and prepare any required inputs:
+To run this job, and any jobs it needs, from the repository root:
 
 ```sh
 make job JOB=assessment_b2
 ```
 
-[run.R](https://github.com/kyuhank/fisheries-workflow-assessment-demo/blob/7d532c7c4327a8bc601ad36cd6f812540bf57d7f/jobs/assessment_b2/run.R) is the entry point. It receives the coordinator’s named
-`context` and uses the recorded shared libraries; a copied script is not standalone.
-See the [job guide](../README.md) for container and output options.
+The code is in [run.R](https://github.com/kyuhank/fisheries-workflow-assessment-demo/blob/7d532c7c4327a8bc601ad36cd6f812540bf57d7f/jobs/assessment_b2/run.R). It takes the `context` passed by the coordinator and uses
+the repository's shared libraries, so a copied `run.R` does not run on its own.
+See the [job guide](../README.md) for output options.
 
 | Saved file | Contents |
 | --- | --- |
-| `runs/assessment_b2/output.json` | saved calculation result |
-| `runs/assessment_b2/report.pdf` | compiled Quarto result PDF |
-| `runs/assessment_b2/report.html` | result page from [component renderer](https://github.com/kyuhank/fisheries-workflow-assessment-demo/blob/7d532c7c4327a8bc601ad36cd6f812540bf57d7f/R/render.R) |
-| `runs/assessment_b2/record.json` | producing inputs, settings, exact code and software |
+| `runs/assessment_b2/output.json` | result values |
+| `runs/assessment_b2/report.pdf` | report (Quarto PDF) |
+| `runs/assessment_b2/report.html` | result page, made by the [renderer](https://github.com/kyuhank/fisheries-workflow-assessment-demo/blob/7d532c7c4327a8bc601ad36cd6f812540bf57d7f/R/render.R) |
+| `runs/assessment_b2/record.json` | run record: inputs and the jobs that made them, settings, code and software |
 
 **Used by:** [Compare assessments (`assessment_summary`)](../assessment_summary/README.md), [Prepare MSE (`mse_prepare`)](../mse_prepare/README.md).
 

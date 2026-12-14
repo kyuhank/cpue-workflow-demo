@@ -2,32 +2,32 @@
 
 Compare the two saved CPUE indices without fitting another model.
 
-**Path:** Indices A and B → align years → index comparison.
+**Steps:** Indices A and B → align years → index comparison.
 
 **Inputs:** The `series` and method metadata in `runs/cpue_a/output.json` and `runs/cpue_b/output.json`.
 
-**From:** [CPUE analysis A (`cpue_a`)](../cpue_a/README.md), [CPUE analysis B (`cpue_b`)](../cpue_b/README.md).
+**Runs after:** [CPUE analysis A (`cpue_a`)](../cpue_a/README.md), [CPUE analysis B (`cpue_b`)](../cpue_b/README.md).
 
-**Settings:** No job-specific settings (`{}`).
+**Settings:** none.
 
-The result preserves both producing methods, prediction support, weights, units and checks. A uses a cell–quarter adjustment; B adjusts for quarter only.
+The result keeps each index's method, prediction strata, weights, units and checks. A adjusts for cell and quarter; B for quarter only.
 
-From the repository root, run this job and prepare any required inputs:
+To run this job, and any jobs it needs, from the repository root:
 
 ```sh
 make job JOB=cpue_summary
 ```
 
-[run.R](https://github.com/kyuhank/fisheries-workflow-cpue-demo/blob/491444079d404f1829896b5b73dd239031f0d539/jobs/cpue_summary/run.R) is the entry point. It receives the coordinator’s named
-`context` and uses the recorded shared libraries; a copied script is not standalone.
-See the [job guide](../README.md) for container and output options.
+The code is in [run.R](https://github.com/kyuhank/fisheries-workflow-cpue-demo/blob/491444079d404f1829896b5b73dd239031f0d539/jobs/cpue_summary/run.R). It takes the `context` passed by the coordinator and uses
+the repository's shared libraries, so a copied `run.R` does not run on its own.
+See the [job guide](../README.md) for output options.
 
 | Saved file | Contents |
 | --- | --- |
-| `runs/cpue_summary/output.json` | saved calculation result |
-| `runs/cpue_summary/report.pdf` | compiled Quarto result PDF |
-| `runs/cpue_summary/report.html` | result page from [component renderer](https://github.com/kyuhank/fisheries-workflow-cpue-demo/blob/491444079d404f1829896b5b73dd239031f0d539/R/render.R) |
-| `runs/cpue_summary/record.json` | producing inputs, settings, exact code and software |
+| `runs/cpue_summary/output.json` | result values |
+| `runs/cpue_summary/report.pdf` | report (Quarto PDF) |
+| `runs/cpue_summary/report.html` | result page, made by the [renderer](https://github.com/kyuhank/fisheries-workflow-cpue-demo/blob/491444079d404f1829896b5b73dd239031f0d539/R/render.R) |
+| `runs/cpue_summary/record.json` | run record: inputs and the jobs that made them, settings, code and software |
 
 **Used by:** [CPUE report (`cpue_report`)](../cpue_report/README.md).
 
