@@ -94,7 +94,16 @@ with hosted_docs() as url, sync_playwright() as playwright:
                     if (b.left < viewControl.right && b.right > viewControl.left &&
                         b.top < viewControl.bottom && b.bottom > viewControl.top)
                         problems.push(node.key + ': state text overlaps output control');
+                    for (const other of group.querySelectorAll('.node-origin, .node-title tspan')) {
+                        const o = other.getBoundingClientRect();
+                        if (o.width && b.left < o.right && b.right > o.left &&
+                            b.top < o.bottom - 1 && b.bottom > o.top + 1)
+                            problems.push(node.key + ': state text overlaps ' + other.textContent);
+                    }
                 }
+                const run = group.querySelector('.node-run');
+                if (run && run.dataset.run !== records[node.key]?.run_id)
+                    problems.push(node.key + ': run label differs from the record');
                 const title = group.querySelector('.node-title');
                 const renderedTitleSize = parseFloat(getComputedStyle(title).fontSize) *
                     Math.hypot(matrix.a, matrix.b);
@@ -222,6 +231,13 @@ with hosted_docs() as url, sync_playwright() as playwright:
                             problems.push(key + ': text outside box: ' + line.textContent);
                         if (line.closest('.node-status') && overlap(b, view))
                             problems.push(key + ': status overlaps View: ' + line.textContent);
+                        if (line.closest('.node-status'))
+                            for (const other of group.querySelectorAll('.node-origin, .node-title tspan')) {
+                                const o = other.getBoundingClientRect();
+                                if (o.width && b.left < o.right && b.right > o.left &&
+                                    b.top < o.bottom - 1 && b.bottom > o.top + 1)
+                                    problems.push(key + ': status overlaps ' + other.textContent);
+                            }
                     }
                 }
                 if (document.documentElement.scrollWidth > innerWidth + 1)

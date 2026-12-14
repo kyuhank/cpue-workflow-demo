@@ -328,6 +328,16 @@ function jobRunButton(key) {
   return button;
 }
 
+// Width of a line of node text in diagram units, so labels can be fitted before drawing.
+let measureContext = null;
+function textWidth(text, size, weight = 400) {
+  measureContext ??= document.createElement("canvas").getContext("2d");
+  if (!measureContext) return text.length * size * .6;
+  const family = getComputedStyle(document.body).fontFamily || "sans-serif";
+  measureContext.font = `${weight} ${size}px ${family}`;
+  return measureContext.measureText(text).width;
+}
+
 function jobNode(node, colour, path) {
   const key = node.key, job = byKey[key], state = stageStatus(key);
   const inPath = mode === "saved" || path?.run.includes(key), database = key === "database";
@@ -389,7 +399,7 @@ function jobNode(node, colour, path) {
     assessment_report: ["Assessment", "report"],
   };
   const lines = titles[key] || [node.title];
-  const titleY = database ? 44 : 26;
+  const titleY = database ? 42 : 26;
   const title = svgElement("text", { x: 14, y: titleY, class: "node-title" });
   for (const [index, line] of lines.entries()) {
     const part = svgElement("tspan", { x: 14, y: titleY + index * 24 });
@@ -398,14 +408,22 @@ function jobNode(node, colour, path) {
   }
   card.append(title);
   const statusLabelText = statusLabel(key) || state;
-  const statusLines = statusLabelText.split(" ");
-  const multilineStatus = statusLines.length > 1;
+  // A long status wraps where the node has room below it, and otherwise shrinks
+  // to one line, so it never reaches the run label and View on the bottom line.
+  const statusRoom = w - 14 - 18 - 12, statusWeight = state === "running" ? 650 : 400;
+  const wraps = lines.length === 1 && titleY + 42 <= h - 23 &&
+    statusLabelText.includes(" ") && textWidth(statusLabelText, 17, statusWeight) > statusRoom;
+  const statusLines = wraps ? statusLabelText.split(" ") : [statusLabelText];
+  const multilineStatus = wraps || textWidth(statusLabelText, 17, statusWeight) > statusRoom;
+  const statusSize = wraps ? null : Math.max(11, Math.min(17,
+    Math.floor(statusRoom / textWidth(statusLabelText, 17, statusWeight) * 17 * 2) / 2));
   const statusY = titleY + (lines.length - 1) * 24 + (multilineStatus ? 21 : 23);
   const status = svgElement("g", {
     class: "node-status" + (multilineStatus ? " multiline" : ""),
     transform: `translate(14 ${statusY - 12})`,
     "aria-label": statusLabelText,
   });
+  if (statusSize && statusSize < 17) status.style.fontSize = statusSize + "px";
   if (state === "running") {
     const spinner = svgElement("circle", {
       cx: 7,
@@ -458,24 +476,25 @@ function jobNode(node, colour, path) {
     card.append(subtitle);
   }
 
+  // The run label sits on the bottom line of every node, left of View, in one short
+  // form (Run 05 · r1); the full label stays in data-run and the node's name.
+  const originX = database ? 18 : 14;
   const origin = svgElement("text", {
-    x: database ? w / 2 : 14,
-    y: database ? 17 : h - 11,
-    "text-anchor": database ? "middle" : "start",
+    x: originX,
+    y: h - 11,
     class: "node-origin" + (runLabel ? " node-run" : ""),
     "data-run": runLabel,
   });
-  const labelParts = runLabel.match(/^(Run \d+) \((round \d+)\)$/);
-  const roomForLabel = database ? w - 24 : w - 14 - ((key === "qc" || key === "extract") ? 30 : 54);
-  if (labelParts && runLabel.length * 7.4 > roomForLabel) {
-    // Narrow nodes put the round on a second line above the View control.
-    for (const [index, line] of [labelParts[1], labelParts[2]].entries()) {
-      const part = svgElement("tspan", { x: 14, y: h - 26 + index * 15 });
-      part.textContent = line;
-      origin.append(part);
-    }
+  const labelRoom = w - originX - ((key === "qc" || key === "extract") ? 30 : 54) - 4;
+  const labelParts = runLabel.match(/^(Run \d+) \(round (\d+)\)$/);
+  let shownLabel = labelParts ? labelParts[1] + " · r" + labelParts[2] : runLabel;
+  if (labelParts && textWidth(shownLabel, 12.5, 600) > labelRoom) shownLabel = labelParts[1];
+  if (runLabel) {
+    origin.textContent = shownLabel;
+    card.setAttribute("aria-label", job.title + ", " + runLabel + ": " +
+      (statusLabel(key) || state) + ". Select starting job.");
   } else {
-    origin.textContent = runLabel || (summary ? "" : node.subtitle || "");
+    origin.textContent = summary ? "" : node.subtitle || "";
   }
   card.append(origin);
 
