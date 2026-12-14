@@ -14,7 +14,7 @@ checks run at 1.15.1 are in `../checks-1.15.1-20261214/SUMMARY.md`.
 - the archive checksum was checked again afterwards and was unchanged;
 - jobs ran with `--network none --pull never`; R, Make, Docker and the images were already installed.
 
-Full log: `reproduce.log`.
+Full log: `reproduce.txt`.
 
 ## Live baseline
 

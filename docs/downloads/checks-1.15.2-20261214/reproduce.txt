@@ -1,0 +1,151 @@
+Registered S3 method overwritten by 'bit64':
+  method          from 
+  print.bitstring tools
+{
+  "retained": [],
+  "run": [
+    "submission",
+    "qc",
+    "database",
+    "extract",
+    "cpue_a",
+    "cpue_b",
+    "cpue_summary",
+    "cpue_report",
+    "prepare_a",
+    "prepare_b",
+    "assessment_a1",
+    "assessment_a2",
+    "assessment_b1",
+    "assessment_b2",
+    "assessment_summary",
+    "assessment_report",
+    "mse_prepare",
+    "mse_constant",
+    "mse_index",
+    "mse_buffered",
+    "mse_summary",
+    "mse_report"
+  ],
+  "run_id": "Round 2"
+}  
+Registered S3 method overwritten by 'bit64':
+  method          from 
+  print.bitstring tools
+submission activity Checking the assigned software image. 
+submission running Submit catch and effort records for checking. 
+submission activity Running this job's R code in its software image. 
+submission activity Saving the results and the run record. 
+submission complete Data submission complete. 
+qc activity Checking the assigned software image. 
+qc running Check the records and return any with invalid effort to the provider. 
+qc activity Running this job's R code in its software image. 
+qc failed Zero effort found. Return the record to the data provider. 
+submission returned Returned for correction: one record has zero hooks. 
+submission running The provider resubmits the corrected records. 
+submission complete Data submission complete. 
+qc running Check the corrected submission. 
+qc activity Saving the results and the run record. 
+qc complete Quality check complete. 
+database activity Checking the assigned software image. 
+database running Store the accepted records in a fixed database snapshot. 
+database activity Running this job's R code in its software image. 
+database activity Saving the results and the run record. 
+database complete Prepare and load complete. 
+extract activity Checking the assigned software image. 
+extract running Use saved SQL to select observations and annual catches. 
+extract activity Running this job's R code in its software image. 
+extract activity Saving the results and the run record. 
+extract complete Extract data complete. 
+cpue_a activity Checking the assigned software image. 
+cpue_a running Fit a CPUE index with year and cell–quarter effects. 
+cpue_a activity Running this job's R code in its software image. 
+cpue_b activity Checking the assigned software image. 
+cpue_b running Fit an alternative index with year and quarter effects. 
+cpue_b activity Running this job's R code in its software image. 
+cpue_a activity Saving the results and the run record. 
+cpue_b activity Saving the results and the run record. 
+cpue_a complete CPUE analysis A complete. 
+cpue_b complete CPUE analysis B complete. 
+prepare_a activity Checking the assigned software image. 
+prepare_a running Join index A to annual catches and check the model inputs. 
+prepare_a activity Running this job's R code in its software image. 
+prepare_b activity Checking the assigned software image. 
+prepare_b running Join index B to annual catches and check the model inputs. 
+prepare_b activity Running this job's R code in its software image. 
+prepare_a activity Saving the results and the run record. 
+prepare_b activity Saving the results and the run record. 
+prepare_a complete Prepare inputs A complete. 
+cpue_summary activity Checking the assigned software image. 
+cpue_summary running Compare both indices in a plot and table. 
+cpue_summary activity Running this job's R code in its software image. 
+prepare_b complete Prepare inputs B complete. 
+assessment_a1 activity Checking the assigned software image. 
+assessment_a1 running Fit the teaching model to index A with the growth rate fixed at 0.25. 
+assessment_a1 activity Running this job's R code in its software image. 
+cpue_summary activity Saving the results and the run record. 
+assessment_a1 activity Saving the results and the run record. 
+cpue_summary complete Compare CPUE results complete. 
+assessment_a2 activity Checking the assigned software image. 
+assessment_a2 running Fit the teaching model to index A with the selected growth rate (default 0.30). 
+assessment_a2 activity Running this job's R code in its software image. 
+assessment_a1 complete Assessment A1 complete. 
+assessment_b1 activity Checking the assigned software image. 
+assessment_b1 running Fit the teaching model to index B with the growth rate fixed at 0.25. 
+assessment_b1 activity Running this job's R code in its software image. 
+assessment_a2 activity Saving the results and the run record. 
+assessment_b1 activity Saving the results and the run record. 
+assessment_a2 complete Assessment A2 complete. 
+assessment_b2 activity Checking the assigned software image. 
+assessment_b2 running Fit the teaching model to index B with the selected growth rate (default 0.30). 
+assessment_b2 activity Running this job's R code in its software image. 
+assessment_b1 complete Assessment B1 complete. 
+cpue_report activity Checking the assigned software image. 
+cpue_report running Write a short account of the CPUE methods and results. 
+cpue_report activity Running this job's R code in its software image. 
+assessment_b2 activity Saving the results and the run record. 
+cpue_report activity Saving the results and the run record. 
+assessment_b2 complete Assessment B2 complete. 
+assessment_summary activity Checking the assigned software image. 
+assessment_summary running Compare the four fitted cases in plots and tables. 
+assessment_summary activity Running this job's R code in its software image. 
+cpue_report complete CPUE report complete. 
+assessment_summary activity Saving the results and the run record. 
+mse_prepare activity Checking the assigned software image. 
+mse_prepare running Use the four assessment cases to prepare stocks for simulated management trials. 
+mse_prepare activity Running this job's R code in its software image. 
+mse_prepare activity Saving the results and the run record. 
+assessment_summary complete Compare assessments complete. 
+assessment_report activity Checking the assigned software image. 
+assessment_report running Write a short account of the assessment methods and results. 
+assessment_report activity Running this job's R code in its software image. 
+assessment_report activity Saving the results and the run record. 
+mse_prepare complete Prepare MSE complete. 
+mse_constant activity Checking the assigned software image. 
+mse_constant running Test a fixed annual catch under the same simulated future conditions. 
+mse_constant activity Running this job's R code in its software image. 
+mse_constant activity Saving the results and the run record. 
+assessment_report complete Assessment report complete. 
+mse_index activity Checking the assigned software image. 
+mse_index running Update annual catch using a simulated abundance index. 
+mse_index activity Running this job's R code in its software image. 
+mse_index activity Saving the results and the run record. 
+mse_constant complete Constant catch complete. 
+mse_buffered activity Checking the assigned software image. 
+mse_buffered running Set catch from index thresholds and the selected buffer; limit annual advice changes to 15%. 
+mse_buffered activity Running this job's R code in its software image. 
+mse_buffered activity Saving the results and the run record. 
+mse_index complete Index rule complete. 
+mse_buffered complete Buffered rule complete. 
+mse_summary activity Checking the assigned software image. 
+mse_summary running Compare catch, stock levels and catch stability across the management trials. 
+mse_summary activity Running this job's R code in its software image. 
+mse_summary activity Saving the results and the run record. 
+mse_summary complete MSE results summary complete. 
+mse_report activity Checking the assigned software image. 
+mse_report running Report the tested procedures, their trade-offs and the limits of the example. 
+mse_report activity Running this job's R code in its software image. 
+mse_report activity Saving the results and the run record. 
+mse_report complete MSE report complete.  
+22 numerical outputs agree (relative 1e-8; absolute 1e-9; recorded diagnostic exceptions).
+wall 111.52 s
