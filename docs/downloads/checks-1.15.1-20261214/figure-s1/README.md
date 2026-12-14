@@ -1,0 +1,3 @@
+Saved public-data example, version 1.15.1.
+
+Captured on 2026-12-14 from the docs/ folder of coordinator 289e5110acdf9b9e764e2487a29fdef7864368d6, served locally (python3 -m http.server on 127.0.0.1) and opened as offline.html in Chromium at 1280 × 720 CSS pixels and device scale factor 3.4, the settings of scripts/capture-publication.py. Over HTTP the page starts in Live run mode, so the script selects "View example" (saved). The one request to the hosted paper API was blocked; the page then shows its "live service is unavailable" notice above the workspace, outside the cropped panels. PNG files are unchanged browser captures. JSON files record document bounds; Record uses viewport coordinates. Verification records file hashes.
