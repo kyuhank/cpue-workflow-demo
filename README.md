@@ -1,64 +1,95 @@
-# Fisheries workflow demonstration
+# CPUE Trace
 
-[Open the demo](https://kyuhank.github.io/fisheries-workflow-demo/) · [Offline download](https://kyuhank.github.io/fisheries-workflow-demo/downloads/fisheries-workflow-offline-1.16.0.zip) · [1.13.0, cited in the paper](https://kyuhank.github.io/fisheries-workflow-demo/downloads/fisheries-workflow-offline-1.13.0.zip)
+[Open the demo](https://kyuhank.github.io/fisheries-workflow-demo/) · [Offline copy, version 1.16.0](https://kyuhank.github.io/fisheries-workflow-demo/downloads/fisheries-workflow-offline-1.16.0.zip)
 
-Follow public catch and effort data through CPUE standardisation, assessment and
-management strategy evaluation. R coordinates the jobs; each analysis repository
-owns its Makefile and R calculations. Jobs can use different immutable Docker
-images. Changing one input, setting or job image reruns its dependent branch;
-retained results keep their original producing records.
+CPUE Trace follows public longline catch and effort data through CPUE
+standardisation, stock assessment and management strategy evaluation (MSE). It
+shows how each result can be traced back to the data, code and software that
+produced it.
 
-With R (`jsonlite`, `digest`, `DBI`, `RSQLite`), Make, Docker, Git and a POSIX shell:
+The example has 22 jobs, from data submission to the MSE report. Each job runs
+from a fixed commit inside a fixed software image, and writes a run record
+(`record.json`) naming the commit, the image and the checksum of every input.
+When one input, setting or image changes, only the jobs that depend on it are
+rerun; the others keep their results and records.
+
+The models are deliberately simple. They show the workflow and give no stock
+advice.
+
+## Run it
+
+You need R (with `jsonlite`, `digest`, `DBI` and `RSQLite`), Make, Docker, Git
+and a POSIX shell.
 
 ```sh
-make run                    # all jobs; results in runs/
-make job JOB=cpue_a          # one job and required inputs
-make check                  # declared source and interface checks
+make run                # run all jobs; results go to runs/
+make job JOB=cpue_a     # run one job and the jobs it needs
+make check              # check sources and interfaces
 ```
 
-From an extracted saved-run download, after restoring its images:
+From an extracted offline copy, after loading its images:
 
 ```sh
-make reproduce              # repeat its saved scope and compare numerical outputs
+make reproduce          # rerun the saved jobs and compare the outputs
 ```
 
-| Read | Location |
+## What is where
+
+| To see | Go to |
 | --- | --- |
-| Job graph and input connections | [22 job guides](jobs/README.md), [declarations](workflow/jobs.json) |
-| R calculations and their own Make commands | [CPUE](https://github.com/kyuhank/fisheries-workflow-cpue-demo), [assessment](https://github.com/kyuhank/fisheries-workflow-assessment-demo), [MSE](https://github.com/kyuhank/fisheries-workflow-mse-demo) |
-| Saved results and producing records | [result browser](https://kyuhank.github.io/fisheries-workflow-demo/example/); locally `runs/<job>/output.json`, `record.json` |
+| Jobs and how they connect | [job guides](jobs/README.md), [job list](workflow/jobs.json) |
+| The R analyses | [CPUE](https://github.com/kyuhank/fisheries-workflow-cpue-demo), [assessment](https://github.com/kyuhank/fisheries-workflow-assessment-demo), [MSE](https://github.com/kyuhank/fisheries-workflow-mse-demo) |
+| Saved results and run records | [result browser](https://kyuhank.github.io/fisheries-workflow-demo/example/); locally `runs/<job>/output.json` and `record.json` |
 | Reports | [CPUE](https://kyuhank.github.io/fisheries-workflow-demo/example/cpue_report/report.pdf), [assessment](https://kyuhank.github.io/fisheries-workflow-demo/example/assessment_report/report.pdf), [MSE](https://kyuhank.github.io/fisheries-workflow-demo/example/mse_report/report.pdf) |
-| Adapt or preserve a run | [ADAPT.md](ADAPT.md), [OFFLINE.md](OFFLINE.md) |
+| Using it for another workflow | [ADAPT.md](ADAPT.md) |
+| Keeping or sharing a run offline | [OFFLINE.md](OFFLINE.md) |
 
-A full run shows the data check at work: the submitted copy has one record with
-zero hooks, QC returns it to Data submission, the provider resubmits the
-supplied row, QC passes and the database loads. Results do not change.
+The coordinator in this repository runs the jobs in order. The three analysis
+repositories each hold their own R code and Makefile.
 
-If the live service does not answer within 5 seconds, the page opens the saved
-example with a plain notice and the offline archive link. Replay run steps
-through the recorded event log of that saved run in about a minute; nothing is
-recalculated and every result is the saved file with its recorded checksum.
-The submission, QC, database and extract jobs open a read-only data view of the
-saved database snapshot in the browser (sql.js, bundled, no network).
+## What a run shows
 
-`health.yml` requests the paper API weekly, read-only, so the free hosted
-project does not pause; a failure shows in GitHub Actions. `online.yml` runs the
-hosted workflow on request. `docs/live-status.json` records the last hosted
-check by hand, and the page shows it as "Live run last checked".
+A full run includes a data check. The submitted data have one record with zero
+hooks, so quality checking returns it to the data provider. The provider
+resubmits the row, the check passes and the database loads. The results do not
+change.
 
-The browser opens saved Quarto PDFs. Live requests use the configured GitHub
-Actions service; manual handovers pause receiving jobs while other ready jobs
-continue. Download a completed run to retain its source, inputs, software
-identities, outputs and records. Preserve the separate image archives too.
-`make portable ARCHIVE=release.zip OUTPUT=portable-workflow PACKAGE_SOURCES=/path/to/R-sources`
-collects a completed release, its local images and matching host R package sources
-for independent storage or sharing. See [offline preparation](OFFLINE.md#prepare-an-offline-share).
+The data jobs (submission, quality check, database and extract) open a
+read-only view of the saved database in the browser. It uses the bundled sql.js
+library and needs no network.
 
-The example uses released WCPFC/SPC Fiji fleet–quarter–5° cell aggregates,
-2000–2022. Rows are not individual sets; vessel IDs are unavailable. Hooks are
-`HHOOKS × 100`, catch numbers are `ALB_N`, and annual South Pacific stock catch
-is a separate series in tonnes. Masked cells are excluded; their zeros are not
-observed zero catches. CPUE uses six fixed cell–quarter strata; this small fleet
-index is not validated as stock-wide abundance. Fixed-growth Schaefer cases and
-seeded management trials illustrate the workflow and provide no stock advice.
-Keep the [data notices](data/public/README.md) and [software licences](THIRD_PARTY.md).
+## The web page
+
+The page runs jobs live through GitHub Actions. If the live service does not
+answer within 5 seconds, the page opens the saved example instead and says so.
+"Replay run" steps through the saved run's event log in about a minute; nothing
+is recalculated, and each result shown is the saved file with its checksum.
+
+`health.yml` sends a read-only request to the service each week so that the free
+hosted project does not pause. `online.yml` runs the hosted workflow on request.
+`docs/live-status.json` holds the date of the last manual check, shown on the
+page as "Live run last checked".
+
+To keep a run, download it from the page: the download holds its sources,
+inputs, software versions, outputs and records. Keep the image archives as
+well. To collect a release, its images and the R package sources it needs in
+one folder:
+
+```sh
+make portable ARCHIVE=release.zip OUTPUT=portable-workflow PACKAGE_SOURCES=/path/to/R-sources
+```
+
+See [OFFLINE.md](OFFLINE.md#prepare-an-offline-share) for details.
+
+## Data
+
+The data are released WCPFC/SPC aggregates for the Fiji longline fleet by
+quarter and 5° cell, 2000–2022. Rows are not individual sets, and vessels are
+not identified. Hooks are `HHOOKS × 100` and catch is albacore in numbers
+(`ALB_N`). Annual South Pacific albacore catch, in tonnes, is a separate series.
+Masked cells are left out; their zeros are not observed zero catches. CPUE uses
+six fixed cell–quarter strata, so the index is not a validated measure of
+stock-wide abundance.
+
+Please keep the [data notices](data/public/README.md) and
+[software licences](THIRD_PARTY.md) with any copy.
