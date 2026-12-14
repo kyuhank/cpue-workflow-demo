@@ -18,7 +18,7 @@ From the repository root, run this job and prepare any required inputs:
 make job JOB=submission
 ```
 
-[run.R](https://github.com/kyuhank/fisheries-workflow-cpue-demo/blob/679d4ad0011fcff65f33354e63a713fbb107b97a/jobs/submission/run.R) is the entry point. It receives the coordinator’s named
+[run.R](https://github.com/kyuhank/fisheries-workflow-cpue-demo/blob/f14bf2829e6e917804d56bc37517e827b5317dcd/jobs/submission/run.R) is the entry point. It receives the coordinator’s named
 `context` and uses the recorded shared libraries; a copied script is not standalone.
 See the [job guide](../README.md) for container and output options.
 
@@ -26,7 +26,7 @@ See the [job guide](../README.md) for container and output options.
 | --- | --- |
 | `runs/submission/output.json` | saved calculation result |
 | `runs/submission/report.pdf` | compiled Quarto result PDF |
-| `runs/submission/report.html` | result page from [component renderer](https://github.com/kyuhank/fisheries-workflow-cpue-demo/blob/679d4ad0011fcff65f33354e63a713fbb107b97a/R/render.R) |
+| `runs/submission/report.html` | result page from [component renderer](https://github.com/kyuhank/fisheries-workflow-cpue-demo/blob/f14bf2829e6e917804d56bc37517e827b5317dcd/R/render.R) |
 | `runs/submission/record.json` | producing inputs, settings, exact code and software |
 
 **Used by:** [Quality check (`qc`)](../qc/README.md).
