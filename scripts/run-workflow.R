@@ -10,30 +10,41 @@ source(file.path(root, "R/workflow.R"))
 if (file.exists(file.path(root, "R/runtime.R"))) source(file.path(root, "R/runtime.R"))
 command <- if (length(args) && !startsWith(args[[1L]], "--")) args[[1L]] else "run"
 if (length(args) && identical(args[[1L]], command)) args <- args[-1L]
-options_cli <- list(output = "runs", start = "submission", scope = "workflow", source_lock = "source-lock.json",
-                    settings = NULL, bundle = NULL, reference = "reference", offline = FALSE, local_root = NULL,
-                    max_workers = 4L, tolerance = 1e-8, local = FALSE)
+options_cli <- list(
+  output = "runs", start = "submission", scope = "workflow", source_lock = "source-lock.json",
+  settings = NULL, bundle = NULL, reference = "reference", offline = FALSE, local_root = NULL,
+  max_workers = 4L, tolerance = 1e-8, local = FALSE
+)
 while (length(args)) {
   flag <- args[[1L]]
   name <- gsub("-", "_", sub("^--", "", flag))
   if (!startsWith(flag, "--") || !name %in% names(options_cli)) stop("Unknown option: ", flag)
-  if (name %in% c("offline", "local")) { options_cli[[name]] <- TRUE; args <- args[-1L]; next }
+  if (name %in% c("offline", "local")) {
+    options_cli[[name]] <- TRUE
+    args <- args[-1L]
+    next
+  }
   if (length(args) < 2L) stop("Missing value: ", flag)
-  options_cli[name] <- list(args[[2L]]); args <- args[-c(1L, 2L)]
+  options_cli[name] <- list(args[[2L]])
+  args <- args[-c(1L, 2L)]
 }
 if (command == "hydrate") {
-  hydrate_sources(root, lock = if (options_cli$source_lock == "source-lock.json") "source-lock.template.json" else options_cli$source_lock,
-                  local_root = options_cli$local_root)
+  hydrate_sources(root,
+    lock = if (options_cli$source_lock == "source-lock.json") "source-lock.template.json" else options_cli$source_lock,
+    local_root = options_cli$local_root
+  )
   quit(status = 0L)
 }
 if (!command %in% c("run", "plan", "bundle", "compare")) stop("Choose run, plan, bundle, compare or hydrate")
 settings <- if (is.null(options_cli$settings)) list() else json_read(options_cli$settings)
 if (isTRUE(options_cli$offline)) Sys.setenv(PAPER_OFFLINE = "1")
 execution <- list(max_workers = as.integer(options_cli$max_workers), offline = isTRUE(options_cli$offline), local = isTRUE(options_cli$local))
-workflow <- new_workflow(options_cli$output, settings = settings, source_lock = options_cli$source_lock, execution = execution,
+workflow <- new_workflow(options_cli$output,
+  settings = settings, source_lock = options_cli$source_lock, execution = execution,
   notify = function(event, state, output = NULL) {
     if (!is.null(event$job)) cat(event$job, event$state, event$message, "\n", file = stderr())
-  }, handover = NULL)
+  }, handover = NULL
+)
 if (command == "plan") {
   cat(json_encode(workflow_plan(workflow, options_cli$start, options_cli$scope), pretty = TRUE), "\n")
 } else if (command == "run") {

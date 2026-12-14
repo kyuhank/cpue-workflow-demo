@@ -26,8 +26,10 @@ workflow_runtime_info <- function() {
   }
   versions <- lapply(required, function(package) as.character(utils::packageVersion(package)))
   names(versions) <- required
-  c(list(r = as.character(getRversion()), r_platform = R.version$platform,
-         quarto = version), versions)
+  c(list(
+    r = as.character(getRversion()), r_platform = R.version$platform,
+    quarto = version
+  ), versions)
 }
 
 # Named lists are JSON objects, unnamed lists are arrays. Scalar named fields
@@ -48,13 +50,17 @@ workflow_json_value <- function(value, object_field = FALSE) {
     value <- as.vector(value)
   }
   if (is.numeric(value) && any(!is.finite(value))) stop("Non-finite R output")
-  if (object_field && length(value) == 1L && !array) return(jsonlite::unbox(value))
+  if (object_field && length(value) == 1L && !array) {
+    return(jsonlite::unbox(value))
+  }
   value
 }
 
 workflow_encode <- function(value) {
-  as.character(jsonlite::toJSON(workflow_json_value(value), auto_unbox = FALSE,
-                               digits = NA, null = "null", na = "null"))
+  as.character(jsonlite::toJSON(workflow_json_value(value),
+    auto_unbox = FALSE,
+    digits = NA, null = "null", na = "null"
+  ))
 }
 
 workflow_execute_json <- function(input_json, root = getwd()) {
@@ -67,14 +73,16 @@ workflow_execute_json <- function(input_json, root = getwd()) {
   sources <- context$sources
   if (is.null(sources)) {
     job <- file.path(root, "jobs", key, "run.R")
-    shared <- c(file.path(root, "workflow", "r", "common.R"),
-                file.path(root, "workflow", "r", "models.R"),
-                file.path(root, "workflow", "r", "mse.R"))
+    shared <- c(
+      file.path(root, "workflow", "r", "common.R"),
+      file.path(root, "workflow", "r", "models.R"),
+      file.path(root, "workflow", "r", "mse.R")
+    )
   } else {
     job <- sources$job
     shared <- unlist(sources$libraries, use.names = FALSE)
     if (!is.character(job) || length(job) != 1L || !length(shared) ||
-        normalizePath(shared[1], mustWork = TRUE) !=
+      normalizePath(shared[1], mustWork = TRUE) !=
         normalizePath(file.path(root, "workflow", "r", "common.R"), mustWork = TRUE)) {
       stop("Invalid resolved source contract")
     }

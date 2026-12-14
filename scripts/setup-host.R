@@ -9,8 +9,9 @@ if (length(missing)) {
   repos <- getOption("repos")
   rspm <- Sys.getenv("RSPM")
   if (nzchar(rspm)) repos <- c(CRAN = rspm)
-  if (nzchar(rspm) && grepl("/__linux__/", rspm, fixed = TRUE))
+  if (nzchar(rspm) && grepl("/__linux__/", rspm, fixed = TRUE)) {
     options(HTTPUserAgent = sprintf("R/%s R (%s)", getRversion(), paste(getRversion(), R.version$platform, R.version$arch, R.version$os)))
+  }
   if (!length(repos)) repos <- c(CRAN = "https://cloud.r-project.org")
   repos[repos == "@CRAN@"] <- "https://cloud.r-project.org"
   install.packages(missing, repos = repos, Ncpus = 2L)
