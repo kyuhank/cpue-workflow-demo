@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "operation": "interface-refresh",
-  "interface_source_commit": "7c80d1014b3839aa482813e6ea08d2694fb71c5c",
+  "interface_source_commit": "e7c581fca1207b1a45a73f968695f2f921be1f6c",
   "analysis_reexecuted": false,
   "saved_analysis_execution": {
     "producing_runs": [
@@ -28,7 +28,7 @@
       "Run 02 (round 1)",
       "Run 01 (round 1)"
     ],
-    "saved_state_sha256": "5697d490bae26696e5e5dbf8757bfc26a23f75018774e223a79549b3b0ddb39e",
+    "saved_state_sha256": "63de4d0c3adde7c3f5a3ddd6dc0b187e362e746d0d45effd79956f7300a9113f",
     "jobs": [
       "submission",
       "qc",
@@ -54,21 +54,21 @@
       "mse_report"
     ]
   },
-  "saved_build_record_sha256": "4a44cd7e9afddebd1ac52c083ee4b6ec66b33fead4dfee919e134c17a5b78452",
-  "saved_payload_sha256": "e50b661dcd0eefcdd0bc37113522f114b1ec2b949b7172be08731017f7d5c92c",
+  "saved_build_record_sha256": "fcc29db7420316d482624bb7f438b4ae2e9991ca418fc90a18fabec69b160fdf",
+  "saved_payload_sha256": "898104e703736e24964a59db747bdb73eb326d1fbf79ee302da75a4a40a7f7c2",
   "interface_input_sha256": {
-    "app/index.html": "2aa798b66b5163c2b8db61c740a965cf60b0a093a103780678af0e2de4a0a9a3",
-    "app/style.css": "0b7d8b8c5eb1c3a9269de5c921cc8fdf7ce7a7c13c88a3a5b13e40109cd094bf",
+    "app/index.html": "b5fec0a08ff918f048d96067bef740b9246681be249dc5d3336ed163e6c71352",
+    "app/style.css": "c40810c3a760771710d4b9e3d8d52f1d82a0f5df5a72e39b8a86898cf311e9ca",
     "app/vendor/sql-wasm-inline.js": "b2e4d04078fbf750e1d8d4b5b1a6e8e704aa770b88ff2a9a424838ba4ae95259",
     "app/cloud.js": "f253bc315b4624b52a9c5a57c691f7d9d445a1e0ebcc96bbdfc2e2a52fa4c414",
     "app/lineage.js": "12b5b17cc3d9ff6c17e9d29d7ba79b398613d89cb651ed192b70e33dc22cbba1",
-    "app/app.js": "f33083eaf23b5b074bd806dec1df7f3ddf780d4bfc8da4463457032510302a0c",
-    "app/record.js": "091ed62b872659c81c3395444eef904c91a51372630b777f3f2716212801ab9d",
+    "app/app.js": "444b85c5a231cc6895911e48dcd5fd77c020ff7e8d127cbf19f040448fef5196",
+    "app/record.js": "58736311132615f9f4ec4760a8a42eb31f31e7690486bebc7b1e485c17c52d92",
     "app/dataview.js": "6e4fff07b94872ef45d7dfc99a2a0a3da5ce889bd044da5c4998a84d3df87521",
     "scripts/refresh-interface.py": "1643ad198d4a0e88a271479dedfc117e1902c7984b0afe06023187e8e371fdba"
   },
   "output_sha256": {
-    "docs/index.html": "beac6fd6fbe317a0e4456abc4e818cd62badff046fe71e1867df62969aa2627b",
-    "docs/offline.html": "beac6fd6fbe317a0e4456abc4e818cd62badff046fe71e1867df62969aa2627b"
+    "docs/index.html": "1c697369b2eb0034f4700fe4219103ca3e3c6677d028f2bdb777f1e9fa7dd458",
+    "docs/offline.html": "1c697369b2eb0034f4700fe4219103ca3e3c6677d028f2bdb777f1e9fa7dd458"
   }
 }
