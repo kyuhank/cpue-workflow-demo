@@ -1,5 +1,5 @@
---- /home/kyuhank/Desktop/kyuhank/cpue-workflow-paper-worktrees/revise/scripts/build-orchestration-figure.R	2026-12-14 07:16:23.447647915 +1100
-+++ /tmp/claude-1000/-home-kyuhank--claude-spares-spare-fI6BWR/b2104ce2-59c1-41a7-a509-de28377a83e1/scratchpad/fig/scripts/build-orchestration-figure.R	2026-12-14 15:13:11.604296678 +1100
+--- a/scripts/build-orchestration-figure.R	2026-12-14 07:16:23.447647915 +1100
++++ b/scripts/build-orchestration-figure.R	2026-12-14 15:13:11.604296678 +1100
 @@ -1,4 +1,4 @@
 -# Panels from the saved public-data example, version 1.11.5.
 +# Panels from the saved public-data example, version 1.15.1.

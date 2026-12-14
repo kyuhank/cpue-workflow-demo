@@ -10,12 +10,12 @@ below are copied from the saved files named in each section (`results.json`,
 | Coordinator commit | `289e5110acdf9b9e764e2487a29fdef7864368d6` (main, "archive 1.15.1"; `build-info.json` version 1.15.1) |
 | Component pins (`source-lock.json` after hydration) | cpue `599453aa5e446f430c9d2c6d2d080d6a62d92ca7`, assessment `a5a79eb94bb7e9d7f0651b6e049835d7028e8863`, mse `07d19c614437eaf56ca923ab075da1a82080551f` |
 | Image | `ghcr.io/pacificcommunity/fisheries-workflow@sha256:9dea950a713b87daad728517138bcb664a151f0f5b44a1d5370623734a5bca9d` (local image ID `sha256:3f2b5d1eccea99114d3e089f281bdd531cbd2f1cfd8405d4f3b68722136c0158`) |
-| Host R | 4.6.2, `R_LIBS=/home/kyuhank/R/library`, `R_PROFILE_USER=/dev/null` |
+| Host R | 4.6.2, `R_LIBS=<R library>`, `R_PROFILE_USER=/dev/null` |
 | Worktree | `fisheries-workflow-demo-worktrees/repin-1.15.1` (detached at 289e511) |
 
 ## Commands
 
-From the worktree, with `R_LIBS=/home/kyuhank/R/library R_PROFILE_USER=/dev/null`.
+From the worktree, with `R_LIBS=<R library> R_PROFILE_USER=/dev/null`.
 `OUT` was a scratch folder outside the worktree. All exit codes were 0.
 
 ```sh
@@ -85,7 +85,9 @@ of the 2021 baseline folder, as the interface would. Round 2: 22 jobs rerun
 assessment jobs; MSE projections 2023-2037; qc and mse_prepare outputs carry no
 year field.
 
-## 3. Supplement Figure S1 at 1.15.1
+## 3. Supplement Figure S1 at 1.15.1 (superseded)
+
+The paper now uses a recapture at version 1.15.2, which shows "Software image" and no "Job NN" labels; see `../checks-1.15.2-20261214/README.md`.
 
 Captured from `docs/offline.html` of 289e511 served by `python3 -m http.server`
 on 127.0.0.1, at 1280 x 720 CSS px, device scale 3.4 (settings of

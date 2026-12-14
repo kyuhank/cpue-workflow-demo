@@ -5,6 +5,8 @@ locally served 1.15.1 docs/ site, with the settings of scripts/capture-publicati
 import hashlib, json, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+import os
+CHROME = os.environ.get("CHROME")  # path to a Chromium binary; None uses Playwright's own
 
 url, source, destination = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
 destination.mkdir(parents=True, exist_ok=False)
@@ -13,7 +15,7 @@ BOUNDS = """const bounds = el => { const r = el.getBoundingClientRect();
   return {x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height}; };"""
 requests = []
 with sync_playwright() as playwright:
-    browser = playwright.chromium.launch(headless=True, executable_path='/home/kyuhank/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome')
+    browser = playwright.chromium.launch(headless=True, executable_path=CHROME)
     page = browser.new_page(viewport={'width': 1280, 'height': 720}, device_scale_factor=scale)
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
