@@ -18,7 +18,7 @@ From the repository root, run this job and prepare any required inputs:
 make job JOB=assessment_summary
 ```
 
-[run.R](https://github.com/kyuhank/fisheries-workflow-assessment-demo/blob/4fa8316ac14cca8cb6a570e30cb0c6192d358714/jobs/assessment_summary/run.R) is the entry point. It receives the coordinator’s named
+[run.R](https://github.com/kyuhank/fisheries-workflow-assessment-demo/blob/9c37cabc3b5a6c95c69fc3f600ad4db738fb38d0/jobs/assessment_summary/run.R) is the entry point. It receives the coordinator’s named
 `context` and uses the recorded shared libraries; a copied script is not standalone.
 See the [job guide](../README.md) for container and output options.
 
@@ -26,7 +26,7 @@ See the [job guide](../README.md) for container and output options.
 | --- | --- |
 | `runs/assessment_summary/output.json` | saved calculation result |
 | `runs/assessment_summary/report.pdf` | compiled Quarto result PDF |
-| `runs/assessment_summary/report.html` | result page from [component renderer](https://github.com/kyuhank/fisheries-workflow-assessment-demo/blob/4fa8316ac14cca8cb6a570e30cb0c6192d358714/R/render.R) |
+| `runs/assessment_summary/report.html` | result page from [component renderer](https://github.com/kyuhank/fisheries-workflow-assessment-demo/blob/9c37cabc3b5a6c95c69fc3f600ad4db738fb38d0/R/render.R) |
 | `runs/assessment_summary/record.json` | producing inputs, settings, exact code and software |
 
 **Used by:** [Assessment report (`assessment_report`)](../assessment_report/README.md).
