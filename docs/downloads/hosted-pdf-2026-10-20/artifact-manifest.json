@@ -3041,7 +3041,7 @@
       "status": "HALTED_NO_REPLAY",
       "error": "GET /bundle HTTP 503; code=none.",
       "seconds": 1005.3426251169294,
-      "receipt_sha256": "6dfe45fd1b019ea9700c7759d855b4027533044483de0f659dea0fbd801f9936",
+      "receipt_sha256": "7172e69fe3dbfa480058b74dfe44b4b7fea2744e21b72a7c32e7ba74a42712b9",
       "halted_acceptance_sha256": "2090a9d25c563fdc399f9c0674c755fe3112eb72936bf8033d128204a2ee527f"
     },
     "capture_resume": {
@@ -3102,7 +3102,7 @@
     {
       "path": "acceptance.json",
       "bytes": 18353,
-      "sha256": "a32955ed030d54e28086920f075e135986907931a9fbe8907d5b1ef4e8f42da8"
+      "sha256": "525bb644959d478363865c2c3a78397a80296176fbe860c7c67c74e50f8784ea"
     },
     {
       "path": "original-halted-browser-acceptance.json",
@@ -3132,22 +3132,22 @@
     {
       "path": "original-driver-receipt.json",
       "bytes": 1828,
-      "sha256": "6dfe45fd1b019ea9700c7759d855b4027533044483de0f659dea0fbd801f9936"
+      "sha256": "7172e69fe3dbfa480058b74dfe44b4b7fea2744e21b72a7c32e7ba74a42712b9"
     },
     {
       "path": "capture-resume-receipt.json",
       "bytes": 1743,
-      "sha256": "1ee9e46ddec5b2b54744936d88e7440af8f7cc0134b9aa5f572d2ad62b8fccec"
+      "sha256": "55648f3f49d17f5a96197715dd7cfbea2ef37cae7b84010deedb119c4372d195"
     },
     {
       "path": "failed-read-only-verification-receipt.json",
       "bytes": 555,
-      "sha256": "39470e94e123dec7456c49660e96f83e067cc55fbd06f387be711e4a5f35daca"
+      "sha256": "a470f13e8e2df4eda33545cc1300b6223e0f116a2c250c081845589ff558d976"
     },
     {
       "path": "failed-browser-only-receipt.json",
       "bytes": 499,
-      "sha256": "139c7a32088864ebf27c9f71af263895f8ea0b6d62ca7cebbde5b57bbd3f6383"
+      "sha256": "1106cf07ebde16ca5c4cc29c7017dbb4b961fb62423694c7a4378d28d2c2ca9a"
     },
     {
       "path": "historical-reader-equivalence.json",

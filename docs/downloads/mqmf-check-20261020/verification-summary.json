@@ -90,7 +90,7 @@
       "passed": true
     }
   ],
-  "verification_scope": "Mechanical checks by the Codex execution worker. The raw mapping exactness comes from the preserved runtime preflight; separate host checks verify CSV/JSON values and source/output hashes. No independent human evaluation or scientific approval occurred.",
+  "verification_scope": "Mechanical checks by the execution worker. The raw mapping exactness comes from the preserved runtime preflight; separate host checks verify CSV/JSON values and source/output hashes. No independent human evaluation or scientific approval occurred.",
   "logical_steps": 9,
   "external_function_calls": 5,
   "baseline_predictions": {

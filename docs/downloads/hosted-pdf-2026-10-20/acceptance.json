@@ -354,7 +354,7 @@
       "status": "HALTED_NO_REPLAY",
       "error": "GET /bundle HTTP 503; code=none.",
       "seconds": 1005.3426251169294,
-      "receipt_sha256": "6dfe45fd1b019ea9700c7759d855b4027533044483de0f659dea0fbd801f9936",
+      "receipt_sha256": "7172e69fe3dbfa480058b74dfe44b4b7fea2744e21b72a7c32e7ba74a42712b9",
       "halted_acceptance_sha256": "2090a9d25c563fdc399f9c0674c755fe3112eb72936bf8033d128204a2ee527f"
     },
     "capture_resume": {

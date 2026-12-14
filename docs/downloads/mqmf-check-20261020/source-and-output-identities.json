@@ -21,7 +21,7 @@
   "runtime_source_digest": "ghcr.io/pacificcommunity/fisheries-workflow@sha256:9dea950a713b87daad728517138bcb664a151f0f5b44a1d5370623734a5bca9d",
   "platform": "linux/amd64",
   "execution_id": "9fa5e105-733b-4bc2-bb24-f64cbf9ccdbc",
-  "actual_client": "codex",
+  "actual_client": "local",
   "execution_start_utc": "2026-10-20T02:09:06.658741+00:00",
   "execution_end_utc": "2026-10-20T02:09:09.731238+00:00",
   "exit_code": 0,
