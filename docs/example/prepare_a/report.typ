@@ -408,7 +408,7 @@ Assessments A1 and A2 read this file.
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/fisheries-workflow-assessment-demo/commit/a5a79eb94bb7e9d7f0651b6e049835d7028e8863")[Code a5a79eb9] · #link("https://github.com/kyuhank/fisheries-workflow-demo/commit/69b8fda5a075b0280dd1b8b47de1b51b9a11f0ec")[Workflow 69b8fda5] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/fisheries-workflow-assessment-demo/commit/7d532c7c4327a8bc601ad36cd6f812540bf57d7f")[Code 7d532c7c] · #link("https://github.com/kyuhank/fisheries-workflow-demo/commit/900b809ea18d2787847eb5feb446dc50647a259e")[Workflow 900b809e] · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[Source 1] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[Source 2].
 

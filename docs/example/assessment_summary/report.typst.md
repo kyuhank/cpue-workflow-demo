@@ -91,15 +91,15 @@ Compare the four assessment fits: two CPUE indices (A and B), each with two fixe
 
 ![](report_files/figure-typst/unnamed-chunk-1-1.svg)
 
-|Case          | Fixed r (/y)| Capacity K (t)| Final B/K|
-|:-------------|------------:|--------------:|---------:|
-|Assessment A1 |         0.25|      1,029,000|     0.501|
-|Assessment A2 |         0.30|        890,200|     0.495|
-|Assessment B1 |         0.25|      1,012,000|     0.484|
-|Assessment B2 |         0.30|        877,700|     0.479|
+|Case |Index | r (/y)|     K (t)| B/K 2021| MSY (t)| K vs A1 (%)| B/K vs A1 (%)| MSY vs A1 (%)|
+|:----|:-----|------:|---------:|--------:|-------:|-----------:|-------------:|-------------:|
+|A1   |A     |   0.25| 1,030,000|    0.501|  64,300|         0.0|           0.0|           0.0|
+|A2   |A     |   0.30|   890,000|    0.495|  66,800|       -13.5|          -1.2|           3.8|
+|B1   |B     |   0.25|   939,000|    0.398|  58,700|        -8.7|         -20.5|          -8.7|
+|B2   |B     |   0.30|   823,000|    0.394|  61,700|       -20.1|         -21.3|          -4.1|
 
 
-Estimated K ranges from 878,000 t to 1,030,000 t. Biomass at the start of 2021 is between 0.48 and 0.50 of K.
+MSY is rK/4 for the Schaefer model. Percent columns compare each case with A1; the right-hand panel shows the B/K comparison year by year. With r = 0.25, index B gives a K 8.7% lower than index A and a 2021 B/K of 0.40 against 0.50. Raising r from 0.25 to 0.3 lowers K by 13.5% but changes 2021 B/K by only 0.01.
 
 
 ## Checks
@@ -118,7 +118,7 @@ All four fits go to the management trials. The assessment report sets out the me
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
 ```
 
-Saved files: report-data.json · record.json · [Code a5a79eb9](https://github.com/kyuhank/fisheries-workflow-assessment-demo/commit/a5a79eb94bb7e9d7f0651b6e049835d7028e8863) · [Workflow 69b8fda5](https://github.com/kyuhank/fisheries-workflow-demo/commit/69b8fda5a075b0280dd1b8b47de1b51b9a11f0ec) · Image 9dea950a713b.
+Saved files: report-data.json · record.json · [Code 7d532c7c](https://github.com/kyuhank/fisheries-workflow-assessment-demo/commit/7d532c7c4327a8bc601ad36cd6f812540bf57d7f) · [Workflow 900b809e](https://github.com/kyuhank/fisheries-workflow-demo/commit/900b809ea18d2787847eb5feb446dc50647a259e) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [Source 1](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [Source 2](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

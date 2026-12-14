@@ -83,7 +83,7 @@ th { font-weight: 600; color: #243649; border-bottom: 1px solid #8e9ba5; }
 
 ## Purpose
 
-Test the buffered rule: apply an index step and 80% catch buffer; limit annual advice changes to 15%.
+Buffered rule multiplies the reference catch (73,600 t) by 0.5, 1 and 1.25 when the index ratio is below 0.8, between 0.8 and 1.1, or above 1.1; it then takes 80% of that target and limits changes in advised catch to 15% a year.
 
 
 ## Method
@@ -93,35 +93,37 @@ Test the buffered rule: apply an index step and 80% catch buffer; limit annual a
 
 ## Results
 
-![](report_files/figure-html/unnamed-chunk-1-1.svg)
+![](report_files/figure-html/unnamed-chunk-1-1.svg)Lines are medians across trials; the shaded band holds the middle 80% of trials. The dotted line is the limit, B/K = 0.2.
+
+
 
 <table>
  <thead>
   <tr>
    <th style="text-align:left;"> Rule </th>
    <th style="text-align:right;"> Mean catch (t/y) </th>
+   <th style="text-align:right;"> Median (t/y) </th>
+   <th style="text-align:right;"> Change (%) </th>
+   <th style="text-align:right;"> Above limit (%) </th>
    <th style="text-align:right;"> Final B/K </th>
-   <th style="text-align:right;"> Below 0.2 (%) </th>
-   <th style="text-align:right;"> Catch change (%) </th>
-   <th style="text-align:right;"> Capped trials </th>
   </tr>
  </thead>
 <tbody>
   <tr>
    <td style="text-align:left;"> Buffered rule </td>
-   <td style="text-align:right;"> 57,500 </td>
-   <td style="text-align:right;"> 0.528 </td>
-   <td style="text-align:right;"> 0 </td>
-   <td style="text-align:right;"> 6.39 </td>
-   <td style="text-align:right;"> 0 </td>
+   <td style="text-align:right;"> 53,800 </td>
+   <td style="text-align:right;"> 56,000 </td>
+   <td style="text-align:right;"> 7.5 </td>
+   <td style="text-align:right;"> 100 </td>
+   <td style="text-align:right;"> 0.487 </td>
   </tr>
 </tbody>
 </table>
 
 
-Median B/K in the final year is 0.53. 0% of trials fall below B/K = 0.2 in at least one year. Mean catch is 57,500 t per year.
+Median B/K in the final year is 0.49. B/K stays above 0.2 in every trial. Mean catch is 53,800 t a year.
 
-*Reading the table:* final B/K is the median over trials in the last year. Below 0.2 is the share of trials with B/K under 0.2 in any year. Catch change is the total year-to-year change in catch as a percentage of total catch. Capped trials are those where the catch asked for by the rule was cut by the 40% harvest-rate cap.
+*Reading the table:* mean and median catch are per year, across trials. Change is the total year-to-year change in catch as a percentage of total catch, a measure of catch variability. Above limit is the share of trials in which B/K never fell below the limit reference point of 0.2. Final B/K is the median in the last trial year.
 
 
 ## Checks
@@ -141,7 +143,7 @@ The results go to the MSE summary, which compares the three rules.
 <footer class="report-record">
 ```
 
-[Saved results](report-data.json) · [Run record](record.json) · [Code 07d19c61](https://github.com/kyuhank/fisheries-workflow-mse-demo/commit/07d19c614437eaf56ca923ab075da1a82080551f) · [Workflow 69b8fda5](https://github.com/kyuhank/fisheries-workflow-demo/commit/69b8fda5a075b0280dd1b8b47de1b51b9a11f0ec) · Image 9dea950a713b.
+[Saved results](report-data.json) · [Run record](record.json) · [Code c674419e](https://github.com/kyuhank/fisheries-workflow-mse-demo/commit/c674419e91519bf6051341643cd710d35eb57ffe) · [Workflow 900b809e](https://github.com/kyuhank/fisheries-workflow-demo/commit/900b809ea18d2787847eb5feb446dc50647a259e) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [Source 1](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [Source 2](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

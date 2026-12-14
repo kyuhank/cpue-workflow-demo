@@ -94,7 +94,8 @@ th { font-weight: 600; color: #243649; border-bottom: 1px solid #8e9ba5; }
 ```{=typst}
 #block(width: 100%, breakable: false, inset: (x: 10pt, y: 8pt), radius: 2pt, below: 10pt, fill: rgb("#eef2f7"))[#text(weight: "bold", "Key results")
 + #text("Four cases were fitted: CPUE index A or B, with r fixed at 0.25 and 0.3 per year.")
-+ #text("Estimated K ranges from 878,000 t to 1,030,000 t. Biomass at the start of 2021 is between 0.48 and 0.50 of K.")
++ #text("Estimated K ranges from 823,000 t to 1,030,000 t. Biomass at the start of 2021 is between 0.39 and 0.50 of K.")
++ #text("With r = 0.25, index B gives a K 8.7% lower than index A and a 2021 B/K of 0.40 against 0.50. Raising r from 0.25 to 0.3 lowers K by 13.5% but changes 2021 B/K by only 0.01.")
 + #text("All fits converged and passed the numerical checks.")
 ]
 ```
@@ -107,20 +108,22 @@ Each case uses one CPUE index from the CPUE report and the annual catch series (
 
 ## 2 Methods
 
-Schaefer surplus-production model with annual steps. Biomass starts at carrying capacity K. Only K is estimated, by least squares on the log index; catchability q follows directly from K. The intrinsic growth rate r is fixed in each case.
+Schaefer surplus-production model with annual steps. Biomass starts at carrying capacity K. Only K is estimated, by least squares on the log index; catchability q follows directly from K. The intrinsic growth rate r is fixed in each case. Index B assumes 1% a year effort creep, so it declines faster than index A.
 
 
 ## 3 Results
 
 ![](report_files/figure-typst/unnamed-chunk-1-1.svg)
 
-|Case          | Fixed r (/y)| Capacity K (t)| Final B/K|
-|:-------------|------------:|--------------:|---------:|
-|Assessment A1 |         0.25|      1,029,000|     0.501|
-|Assessment A2 |         0.30|        890,200|     0.495|
-|Assessment B1 |         0.25|      1,012,000|     0.484|
-|Assessment B2 |         0.30|        877,700|     0.479|
+|Case |Index | r (/y)|     K (t)| B/K 2021| MSY (t)| K vs A1 (%)| B/K vs A1 (%)| MSY vs A1 (%)|
+|:----|:-----|------:|---------:|--------:|-------:|-----------:|-------------:|-------------:|
+|A1   |A     |   0.25| 1,030,000|    0.501|  64,300|         0.0|           0.0|           0.0|
+|A2   |A     |   0.30|   890,000|    0.495|  66,800|       -13.5|          -1.2|           3.8|
+|B1   |B     |   0.25|   939,000|    0.398|  58,700|        -8.7|         -20.5|          -8.7|
+|B2   |B     |   0.30|   823,000|    0.394|  61,700|       -20.1|         -21.3|          -4.1|
 
+
+MSY is rK/4. Percent columns compare each case with A1. With r = 0.25, index B gives a K 8.7% lower than index A and a 2021 B/K of 0.40 against 0.50. Raising r from 0.25 to 0.3 lowers K by 13.5% but changes 2021 B/K by only 0.01.
 
 
 ## Checks
@@ -153,7 +156,7 @@ Data: public aggregated WCPFC/SPC statistics; see the record below for sources.
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
 ```
 
-Saved files: report-data.json · record.json · [Code a5a79eb9](https://github.com/kyuhank/fisheries-workflow-assessment-demo/commit/a5a79eb94bb7e9d7f0651b6e049835d7028e8863) · [Workflow 69b8fda5](https://github.com/kyuhank/fisheries-workflow-demo/commit/69b8fda5a075b0280dd1b8b47de1b51b9a11f0ec) · Image 9dea950a713b.
+Saved files: report-data.json · record.json · [Code 7d532c7c](https://github.com/kyuhank/fisheries-workflow-assessment-demo/commit/7d532c7c4327a8bc601ad36cd6f812540bf57d7f) · [Workflow 900b809e](https://github.com/kyuhank/fisheries-workflow-demo/commit/900b809ea18d2787847eb5feb446dc50647a259e) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [Source 1](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [Source 2](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

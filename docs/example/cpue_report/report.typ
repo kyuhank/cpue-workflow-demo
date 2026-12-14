@@ -391,7 +391,7 @@
 #v(4pt)
 #block(width: 100%, breakable: false, inset: (x: 10pt, y: 8pt), radius: 2pt, below: 10pt, fill: rgb("#eef2f7"))[#text(weight: "bold", "Key results")
 + #text("Two standardised CPUE indices (A and B) were estimated from 132 aggregated longline records.")
-+ #text("Both indices equal 1 in their first year. In 2021 index A is 0.56 and index B is 0.61. The largest difference in any year is 0.09 (2004).")
++ #text("Both indices equal 1 in their first year. In 2021 index A is 0.56 and index B is 0.50. The largest difference in any year is 0.08 (2018). Most of the gap comes from the 1% a year effort creep assumed for index B.")
 + #text("Both models converged and passed the numerical checks.")
 ]
 = 1 Data
@@ -401,6 +401,8 @@ Public aggregated longline records: Fiji fleet; six observed cell--quarter strat
 = 2 Methods
 <methods>
 Index A: Quasipoisson GLM with year and cell--quarter stratum effects. Index B: Quasipoisson GLM with year and quarter effects. Both use log(hooks) as an offset. The index for each year is the average predicted catch per 1,000 hooks over the six fixed strata, each given equal weight. Nominal CPUE is shown for comparison (nominal = 1,000 × annual fish / annual hooks). The relative index passed to assessment equals 1 in its first year (2000).
+
+Index B assumes effort creep of 1% a year: each hook is taken to catch 1% more than a hook set a year earlier. The rate is assumed, not estimated; it makes the index fall about 1% a year faster than it would without creep.
 
 No effort filter was applied.
 
@@ -414,7 +416,7 @@ No effort filter was applied.
   table.header([Index], [Records used], [Records dropped], [Dispersion], [Final-year index],),
   table.hline(),
   [A], [132], [0], [1,213], [0.563],
-  [B], [132], [0], [3,011], [0.615],
+  [B], [132], [0], [3,011], [0.499],
 )
 Dispersion (Pearson statistic divided by residual degrees of freedom) is 1,213 and 3,011. Values far above 1 mean much more variation than a Poisson model assumes; the quasipoisson fit allows for this.
 
@@ -424,7 +426,7 @@ Both models converged; largest score residual 4.241e-13 (should be near zero); t
 
 = 4 Limitations
 <limitations>
-The index covers one fleet in a few fixed areas, not the whole stock. The records are aggregated, so vessel effects cannot be estimated. No confidence intervals are given. Data used: Fiji fleet; six observed cell--quarter strata, 2000--2021.
+The index covers one fleet in a few fixed areas, not the whole stock. The records are aggregated, so vessel effects cannot be estimated. No confidence intervals are given. The effort creep rate for index B is a teaching assumption; the true rate for this fleet is unknown. Data used: Fiji fleet; six observed cell--quarter strata, 2000--2021.
 
 = 5 Handover to the assessment team
 <handover-to-the-assessment-team>
@@ -440,7 +442,7 @@ Data: public aggregated WCPFC/SPC statistics; see the record below for sources.
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/fisheries-workflow-cpue-demo/commit/599453aa5e446f430c9d2c6d2d080d6a62d92ca7")[Code 599453aa] · #link("https://github.com/kyuhank/fisheries-workflow-demo/commit/69b8fda5a075b0280dd1b8b47de1b51b9a11f0ec")[Workflow 69b8fda5] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/fisheries-workflow-cpue-demo/commit/491444079d404f1829896b5b73dd239031f0d539")[Code 49144407] · #link("https://github.com/kyuhank/fisheries-workflow-demo/commit/900b809ea18d2787847eb5feb446dc50647a259e")[Workflow 900b809e] · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[Source 1] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[Source 2].
 

@@ -96,12 +96,12 @@ Schaefer model with annual steps. Biomass starts at carrying capacity K in 2000.
 
 ![](report_files/figure-typst/unnamed-chunk-1-1.svg)
 
-| Fixed r (/y)| Capacity K (t)|Catchability q | B/K 2021|
-|------------:|--------------:|:--------------|--------:|
-|         0.25|      1,029,000|8.847e-07      |    0.501|
+| Fixed r (/y)| Capacity K (t)| MSY = rK/4 (t)|Catchability q | B/K 2021|
+|------------:|--------------:|--------------:|:--------------|--------:|
+|         0.25|      1,029,000|         64,330|8.847e-07      |    0.501|
 
 
-Estimated K is about 1,030,000 t. Biomass is 0.50 of K at the start of 2021.
+Assessment A1 uses CPUE index A with r = 0.25 per year: K is about 1,030,000 t, MSY about 64,300 t, and biomass at the start of 2021 is 0.50 of K. The left panel shows how closely the model follows index A.
 
 
 ## Checks
@@ -122,7 +122,7 @@ This fit goes to the assessment comparison and to the management trials.
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
 ```
 
-Saved files: report-data.json · record.json · [Code a5a79eb9](https://github.com/kyuhank/fisheries-workflow-assessment-demo/commit/a5a79eb94bb7e9d7f0651b6e049835d7028e8863) · [Workflow 69b8fda5](https://github.com/kyuhank/fisheries-workflow-demo/commit/69b8fda5a075b0280dd1b8b47de1b51b9a11f0ec) · Image 9dea950a713b.
+Saved files: report-data.json · record.json · [Code 7d532c7c](https://github.com/kyuhank/fisheries-workflow-assessment-demo/commit/7d532c7c4327a8bc601ad36cd6f812540bf57d7f) · [Workflow 900b809e](https://github.com/kyuhank/fisheries-workflow-demo/commit/900b809ea18d2787847eb5feb446dc50647a259e) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [Source 1](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [Source 2](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

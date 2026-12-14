@@ -100,6 +100,7 @@ Schaefer model with annual steps. Biomass starts at carrying capacity K in 2000.
   <tr>
    <th style="text-align:right;"> Fixed r (/y) </th>
    <th style="text-align:right;"> Capacity K (t) </th>
+   <th style="text-align:right;"> MSY = rK/4 (t) </th>
    <th style="text-align:left;"> Catchability q </th>
    <th style="text-align:right;"> B/K 2021 </th>
   </tr>
@@ -107,20 +108,21 @@ Schaefer model with annual steps. Biomass starts at carrying capacity K in 2000.
 <tbody>
   <tr>
    <td style="text-align:right;"> 0.25 </td>
-   <td style="text-align:right;"> 1,012,000 </td>
-   <td style="text-align:left;"> 9.509e-07 </td>
-   <td style="text-align:right;"> 0.484 </td>
+   <td style="text-align:right;"> 939,300 </td>
+   <td style="text-align:right;"> 58,710 </td>
+   <td style="text-align:left;"> 9.871e-07 </td>
+   <td style="text-align:right;"> 0.398 </td>
   </tr>
 </tbody>
 </table>
 
 
-Estimated K is about 1,010,000 t. Biomass is 0.48 of K at the start of 2021.
+Assessment B1 uses CPUE index B with r = 0.25 per year: K is about 939,000 t, MSY about 58,700 t, and biomass at the start of 2021 is 0.40 of K. The left panel shows how closely the model follows index B.
 
 
 ## Checks
 
-The fit converged and the numerical checks passed; catch balance residual 5.821e-11 t (limit 9.45e-04 t); projected gradient -2.515e-10 (limit 1e-04); the calculation finished without errors.
+The fit converged and the numerical checks passed; catch balance residual 5.821e-11 t (limit 9.45e-04 t); projected gradient -4.657e-10 (limit 1e-04); the calculation finished without errors.
 
 This is a teaching model: no confidence intervals are given, and stock-wide catches are paired with one fleet's CPUE only to illustrate the workflow.
 
@@ -135,7 +137,7 @@ This fit goes to the assessment comparison and to the management trials.
 <footer class="report-record">
 ```
 
-[Saved results](report-data.json) · [Run record](record.json) · [Code a5a79eb9](https://github.com/kyuhank/fisheries-workflow-assessment-demo/commit/a5a79eb94bb7e9d7f0651b6e049835d7028e8863) · [Workflow 69b8fda5](https://github.com/kyuhank/fisheries-workflow-demo/commit/69b8fda5a075b0280dd1b8b47de1b51b9a11f0ec) · Image 9dea950a713b.
+[Saved results](report-data.json) · [Run record](record.json) · [Code 7d532c7c](https://github.com/kyuhank/fisheries-workflow-assessment-demo/commit/7d532c7c4327a8bc601ad36cd6f812540bf57d7f) · [Workflow 900b809e](https://github.com/kyuhank/fisheries-workflow-demo/commit/900b809ea18d2787847eb5feb446dc50647a259e) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [Source 1](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [Source 2](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

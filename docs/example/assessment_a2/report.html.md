@@ -100,6 +100,7 @@ Schaefer model with annual steps. Biomass starts at carrying capacity K in 2000.
   <tr>
    <th style="text-align:right;"> Fixed r (/y) </th>
    <th style="text-align:right;"> Capacity K (t) </th>
+   <th style="text-align:right;"> MSY = rK/4 (t) </th>
    <th style="text-align:left;"> Catchability q </th>
    <th style="text-align:right;"> B/K 2021 </th>
   </tr>
@@ -108,6 +109,7 @@ Schaefer model with annual steps. Biomass starts at carrying capacity K in 2000.
   <tr>
    <td style="text-align:right;"> 0.3 </td>
    <td style="text-align:right;"> 890,200 </td>
+   <td style="text-align:right;"> 66,770 </td>
    <td style="text-align:left;"> 1.039e-06 </td>
    <td style="text-align:right;"> 0.495 </td>
   </tr>
@@ -115,7 +117,7 @@ Schaefer model with annual steps. Biomass starts at carrying capacity K in 2000.
 </table>
 
 
-Estimated K is about 890,000 t. Biomass is 0.49 of K at the start of 2021.
+Assessment A2 uses CPUE index A with r = 0.3 per year: K is about 890,000 t, MSY about 66,800 t, and biomass at the start of 2021 is 0.49 of K. The left panel shows how closely the model follows index A.
 
 
 ## Checks
@@ -135,7 +137,7 @@ This fit goes to the assessment comparison and to the management trials.
 <footer class="report-record">
 ```
 
-[Saved results](report-data.json) · [Run record](record.json) · [Code a5a79eb9](https://github.com/kyuhank/fisheries-workflow-assessment-demo/commit/a5a79eb94bb7e9d7f0651b6e049835d7028e8863) · [Workflow 69b8fda5](https://github.com/kyuhank/fisheries-workflow-demo/commit/69b8fda5a075b0280dd1b8b47de1b51b9a11f0ec) · Image 9dea950a713b.
+[Saved results](report-data.json) · [Run record](record.json) · [Code 7d532c7c](https://github.com/kyuhank/fisheries-workflow-assessment-demo/commit/7d532c7c4327a8bc601ad36cd6f812540bf57d7f) · [Workflow 900b809e](https://github.com/kyuhank/fisheries-workflow-demo/commit/900b809ea18d2787847eb5feb446dc50647a259e) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [Source 1](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [Source 2](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

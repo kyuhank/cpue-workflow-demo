@@ -94,10 +94,10 @@ Compare CPUE indices A and B before they go to the assessment.
 |Index | Records used| Records dropped| Dispersion| Final-year index|
 |:-----|------------:|---------------:|----------:|----------------:|
 |A     |          132|               0|      1,213|            0.563|
-|B     |          132|               0|      3,011|            0.615|
+|B     |          132|               0|      3,011|            0.499|
 
 
-Both indices equal 1 in their first year. In 2021 index A is 0.56 and index B is 0.61. The largest difference in any year is 0.09 (2004).
+Both indices equal 1 in their first year. In 2021 index A is 0.56 and index B is 0.50. The largest difference in any year is 0.08 (2018). Most of the gap comes from the 1% a year effort creep assumed for index B.
 
 
 ## Checks
@@ -118,7 +118,7 @@ Both indices go to the assessment team. The CPUE report sets out the methods and
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
 ```
 
-Saved files: report-data.json · record.json · [Code 599453aa](https://github.com/kyuhank/fisheries-workflow-cpue-demo/commit/599453aa5e446f430c9d2c6d2d080d6a62d92ca7) · [Workflow 69b8fda5](https://github.com/kyuhank/fisheries-workflow-demo/commit/69b8fda5a075b0280dd1b8b47de1b51b9a11f0ec) · Image 9dea950a713b.
+Saved files: report-data.json · record.json · [Code 49144407](https://github.com/kyuhank/fisheries-workflow-cpue-demo/commit/491444079d404f1829896b5b73dd239031f0d539) · [Workflow 900b809e](https://github.com/kyuhank/fisheries-workflow-demo/commit/900b809ea18d2787847eb5feb446dc50647a259e) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [Source 1](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [Source 2](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

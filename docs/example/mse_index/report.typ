@@ -381,7 +381,7 @@
 #block(width: 100%, below: 12pt, inset: (left: 9pt, y: 4pt), stroke: (left: 3pt + rgb("#17688a")))[#text(size: 7.5pt, weight: "bold", tracking: 0.9pt, fill: rgb("#17688a"), "ANALYSIS NOTE · WORKING DOCUMENT") \ #text(size: 15pt, weight: "bold", "Index rule") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "MSE analyst · Run 19 (round 1) · Trial years 2022–2036")]
 = Purpose
 <purpose>
-Test the index rule: scale catch by the three-year mean observed index.
+Index rule scales the reference catch (73,600 t) by the mean observed index over the last three years divided by its reference level, up to 2 times the reference catch.
 
 = Method
 <method>
@@ -389,18 +389,18 @@ Test the index rule: scale catch by the three-year mean observed index.
 
 = Results
 <results>
-#box(image("report_files/figure-typst/unnamed-chunk-1-1.svg"))
+#box(image("report_files/figure-typst/unnamed-chunk-1-1.svg"))Lines are medians across trials; the shaded band holds the middle 80% of trials. The dotted line is the limit, B/K = 0.2.
 
 #table(
-  columns: (13.25%, 20.48%, 12.05%, 16.87%, 20.48%, 16.87%),
+  columns: (14.1%, 21.79%, 16.67%, 14.1%, 20.51%, 12.82%),
   align: (left,right,right,right,right,right,),
-  table.header([Rule], [Mean catch (t/y)], [Final B/K], [Below 0.2 (%)], [Catch change (%)], [Capped trials],),
+  table.header([Rule], [Mean catch (t/y)], [Median (t/y)], [Change (%)], [Above limit (%)], [Final B/K],),
   table.hline(),
-  [Index rule], [62,660], [0.424], [0], [6.71], [0],
+  [Index rule], [58,000], [58,600], [7.23], [93.1], [0.359],
 )
-Median B/K in the final year is 0.42. 0% of trials fall below B/K = 0.2 in at least one year. Mean catch is 62,700 t per year.
+Median B/K in the final year is 0.36. In 7% of trials B/K falls below 0.2 in at least one year. Mean catch is 58,000 t a year.
 
-#emph[Reading the table:] final B/K is the median over trials in the last year. Below 0.2 is the share of trials with B/K under 0.2 in any year. Catch change is the total year-to-year change in catch as a percentage of total catch. Capped trials are those where the catch asked for by the rule was cut by the 40% harvest-rate cap.
+#emph[Reading the table:] mean and median catch are per year, across trials. Change is the total year-to-year change in catch as a percentage of total catch, a measure of catch variability. Above limit is the share of trials in which B/K never fell below the limit reference point of 0.2. Final B/K is the median in the last trial year.
 
 = Checks
 <checks>
@@ -416,7 +416,7 @@ The results go to the MSE summary, which compares the three rules.
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/fisheries-workflow-mse-demo/commit/07d19c614437eaf56ca923ab075da1a82080551f")[Code 07d19c61] · #link("https://github.com/kyuhank/fisheries-workflow-demo/commit/69b8fda5a075b0280dd1b8b47de1b51b9a11f0ec")[Workflow 69b8fda5] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/fisheries-workflow-mse-demo/commit/c674419e91519bf6051341643cd710d35eb57ffe")[Code c674419e] · #link("https://github.com/kyuhank/fisheries-workflow-demo/commit/900b809ea18d2787847eb5feb446dc50647a259e")[Workflow 900b809e] · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[Source 1] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[Source 2].
 

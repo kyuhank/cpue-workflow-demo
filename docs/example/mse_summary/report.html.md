@@ -88,51 +88,53 @@ Compare the three harvest rules on the same simulated futures.
 
 ## Results
 
-![](report_files/figure-html/unnamed-chunk-1-1.svg)
+![](report_files/figure-html/unnamed-chunk-1-1.svg)Lines are medians across trials. The dotted line is the limit, B/K = 0.2.
+
+
 
 <table>
  <thead>
   <tr>
    <th style="text-align:left;"> Rule </th>
    <th style="text-align:right;"> Mean catch (t/y) </th>
+   <th style="text-align:right;"> Median (t/y) </th>
+   <th style="text-align:right;"> Change (%) </th>
+   <th style="text-align:right;"> Above limit (%) </th>
    <th style="text-align:right;"> Final B/K </th>
-   <th style="text-align:right;"> Below 0.2 (%) </th>
-   <th style="text-align:right;"> Catch change (%) </th>
-   <th style="text-align:right;"> Capped trials </th>
   </tr>
  </thead>
 <tbody>
   <tr>
    <td style="text-align:left;"> Constant catch </td>
-   <td style="text-align:right;"> 69,870 </td>
-   <td style="text-align:right;"> 0.155 </td>
-   <td style="text-align:right;"> 57.5 </td>
-   <td style="text-align:right;"> 1.77 </td>
-   <td style="text-align:right;"> 79 </td>
+   <td style="text-align:right;"> 60,500 </td>
+   <td style="text-align:right;"> 62,100 </td>
+   <td style="text-align:right;"> 4.56 </td>
+   <td style="text-align:right;"> 23 </td>
+   <td style="text-align:right;"> 0.074 </td>
   </tr>
   <tr>
    <td style="text-align:left;"> Index rule </td>
-   <td style="text-align:right;"> 62,660 </td>
-   <td style="text-align:right;"> 0.424 </td>
-   <td style="text-align:right;"> 0.0 </td>
-   <td style="text-align:right;"> 6.71 </td>
-   <td style="text-align:right;"> 0 </td>
+   <td style="text-align:right;"> 58,000 </td>
+   <td style="text-align:right;"> 58,600 </td>
+   <td style="text-align:right;"> 7.23 </td>
+   <td style="text-align:right;"> 93 </td>
+   <td style="text-align:right;"> 0.359 </td>
   </tr>
   <tr>
    <td style="text-align:left;"> Buffered rule </td>
-   <td style="text-align:right;"> 57,500 </td>
-   <td style="text-align:right;"> 0.528 </td>
-   <td style="text-align:right;"> 0.0 </td>
-   <td style="text-align:right;"> 6.39 </td>
-   <td style="text-align:right;"> 0 </td>
+   <td style="text-align:right;"> 53,800 </td>
+   <td style="text-align:right;"> 56,000 </td>
+   <td style="text-align:right;"> 7.50 </td>
+   <td style="text-align:right;"> 100 </td>
+   <td style="text-align:right;"> 0.487 </td>
   </tr>
 </tbody>
 </table>
 
 
-Constant catch gives the highest mean catch (69,900 t per year). Buffered rule leaves the stock highest (median final B/K 0.53). Constant catch has the most trials below the threshold (57.5%).
+Constant catch gives the most catch (mean 60,500 t a year) but leaves the stock lowest (final B/K 0.07). Buffered rule leaves the stock highest (final B/K 0.49) for 11% less catch. Constant catch also has the steadiest catches, but in 77% of trials B/K falls below 0.2 at least once.
 
-*Reading the table:* final B/K is the median over trials in the last year. Below 0.2 is the share of trials with B/K under 0.2 in any year. Catch change is the total year-to-year change in catch as a percentage of total catch. Capped trials are those where the catch asked for by the rule was cut by the 40% harvest-rate cap.
+*Reading the table:* mean and median catch are per year, across trials. Change is the total year-to-year change in catch as a percentage of total catch, a measure of catch variability. Above limit is the share of trials in which B/K never fell below the limit reference point of 0.2. Final B/K is the median in the last trial year.
 
 
 ## Checks
@@ -150,7 +152,7 @@ The MSE report sets out these results for discussion.
 <footer class="report-record">
 ```
 
-[Saved results](report-data.json) · [Run record](record.json) · [Code 07d19c61](https://github.com/kyuhank/fisheries-workflow-mse-demo/commit/07d19c614437eaf56ca923ab075da1a82080551f) · [Workflow 69b8fda5](https://github.com/kyuhank/fisheries-workflow-demo/commit/69b8fda5a075b0280dd1b8b47de1b51b9a11f0ec) · Image 9dea950a713b.
+[Saved results](report-data.json) · [Run record](record.json) · [Code c674419e](https://github.com/kyuhank/fisheries-workflow-mse-demo/commit/c674419e91519bf6051341643cd710d35eb57ffe) · [Workflow 900b809e](https://github.com/kyuhank/fisheries-workflow-demo/commit/900b809ea18d2787847eb5feb446dc50647a259e) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [Source 1](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [Source 2](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

@@ -381,11 +381,13 @@
 #block(width: 100%, below: 12pt, inset: (left: 9pt, y: 4pt), stroke: (left: 3pt + rgb("#17688a")))[#text(size: 7.5pt, weight: "bold", tracking: 0.9pt, fill: rgb("#17688a"), "ANALYSIS NOTE · WORKING DOCUMENT") \ #text(size: 15pt, weight: "bold", "CPUE analysis B") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "CPUE analyst · Run 06 (round 1) · Data 2000–2021")]
 = Purpose
 <purpose>
-Estimate an alternative catch-rate index with a simpler model, to show how much the index depends on the model choice.
+Estimate an alternative catch-rate index with a simpler model and an assumed rise in fishing power (effort creep of 1% a year), to show how much the index depends on these choices.
 
 = Method
 <method>
 Quasipoisson GLM with year and quarter effects, with log(hooks) as an offset. The index for each year is the average predicted catch per 1,000 hooks over the six fixed strata, each given equal weight. Nominal CPUE is shown for comparison (nominal = 1,000 × annual fish / annual hooks). The relative index passed to assessment equals 1 in its first year (2000).
+
+This index assumes effort creep of 1% a year: each hook is taken to catch 1% more than a hook set a year earlier, so a hook in 2021 counts as 1.23 hooks of 2000. Its standardised CPUE is per 1,000 hooks of 2000 fishing power. The rate is assumed, not estimated; it makes the index fall about 1% a year faster than it would without creep.
 
 No effort filter was applied.
 
@@ -398,13 +400,13 @@ No effort filter was applied.
   align: (right,right,right,right,),
   table.header([Records used], [Records dropped], [Index 2021 (first year = 1)], [Dispersion],),
   table.hline(),
-  [132], [0], [0.615], [3,011],
+  [132], [0], [0.499], [3,011],
 )
-The standardised index falls from 1.00 in 2000 to 0.61 in 2021. Dispersion (Pearson statistic divided by residual degrees of freedom) is 3,011. Values far above 1 mean much more variation than a Poisson model assumes; the quasipoisson fit allows for this.
+The standardised index falls from 1.00 in 2000 to 0.50 in 2021. Dispersion (Pearson statistic divided by residual degrees of freedom) is 3,011. Values far above 1 mean much more variation than a Poisson model assumes; the quasipoisson fit allows for this.
 
 = Checks
 <checks>
-The model converged; largest score residual 1.332e-15 (should be near zero); the calculation finished without errors.
+The model converged; largest score residual 9.992e-16 (should be near zero); the calculation finished without errors.
 
 Data used: Fiji fleet; six observed cell--quarter strata, 2000--2021. These are aggregated public records, so the model has no vessel effects, and no confidence intervals are given.
 
@@ -416,7 +418,7 @@ Index B goes to the assessment team (Prepare inputs B) and to the CPUE compariso
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/fisheries-workflow-cpue-demo/commit/599453aa5e446f430c9d2c6d2d080d6a62d92ca7")[Code 599453aa] · #link("https://github.com/kyuhank/fisheries-workflow-demo/commit/69b8fda5a075b0280dd1b8b47de1b51b9a11f0ec")[Workflow 69b8fda5] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/fisheries-workflow-cpue-demo/commit/491444079d404f1829896b5b73dd239031f0d539")[Code 49144407] · #link("https://github.com/kyuhank/fisheries-workflow-demo/commit/900b809ea18d2787847eb5feb446dc50647a259e")[Workflow 900b809e] · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[Source 1] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[Source 2].
 

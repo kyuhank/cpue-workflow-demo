@@ -392,17 +392,17 @@ Schaefer model with annual steps. Biomass starts at carrying capacity K in 2000.
 #box(image("report_files/figure-typst/unnamed-chunk-1-1.svg"))
 
 #table(
-  columns: 4,
-  align: (right,right,left,right,),
-  table.header([Fixed r (/y)], [Capacity K (t)], [Catchability q], [B/K 2021],),
+  columns: (19.4%, 22.39%, 22.39%, 22.39%, 13.43%),
+  align: (right,right,right,left,right,),
+  table.header([Fixed r (/y)], [Capacity K (t)], [MSY = rK/4 (t)], [Catchability q], [B/K 2021],),
   table.hline(),
-  [0.3], [877,700], [1.113e-06], [0.479],
+  [0.3], [822,700], [61,710], [1.142e-06], [0.394],
 )
-Estimated K is about 878,000 t. Biomass is 0.48 of K at the start of 2021.
+Assessment B2 uses CPUE index B with r = 0.3 per year: K is about 823,000 t, MSY about 61,700 t, and biomass at the start of 2021 is 0.39 of K. The left panel shows how closely the model follows index B.
 
 = Checks
 <checks>
-The fit converged and the numerical checks passed; catch balance residual 5.821e-11 t (limit 9.45e-04 t); projected gradient 8.413e-09 (limit 1e-04); the calculation finished without errors.
+The fit converged and the numerical checks passed; catch balance residual 5.093e-11 t (limit 9.45e-04 t); projected gradient 8.327e-08 (limit 1e-04); the calculation finished without errors.
 
 This is a teaching model: no confidence intervals are given, and stock-wide catches are paired with one fleet's CPUE only to illustrate the workflow.
 
@@ -414,7 +414,7 @@ This fit goes to the assessment comparison and to the management trials.
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/fisheries-workflow-assessment-demo/commit/a5a79eb94bb7e9d7f0651b6e049835d7028e8863")[Code a5a79eb9] · #link("https://github.com/kyuhank/fisheries-workflow-demo/commit/69b8fda5a075b0280dd1b8b47de1b51b9a11f0ec")[Workflow 69b8fda5] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/fisheries-workflow-assessment-demo/commit/7d532c7c4327a8bc601ad36cd6f812540bf57d7f")[Code 7d532c7c] · #link("https://github.com/kyuhank/fisheries-workflow-demo/commit/900b809ea18d2787847eb5feb446dc50647a259e")[Workflow 900b809e] · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[Source 1] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[Source 2].
 

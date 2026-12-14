@@ -94,41 +94,66 @@ Compare the four assessment fits: two CPUE indices (A and B), each with two fixe
  <thead>
   <tr>
    <th style="text-align:left;"> Case </th>
-   <th style="text-align:right;"> Fixed r (/y) </th>
-   <th style="text-align:right;"> Capacity K (t) </th>
-   <th style="text-align:right;"> Final B/K </th>
+   <th style="text-align:left;"> Index </th>
+   <th style="text-align:right;"> r (/y) </th>
+   <th style="text-align:right;"> K (t) </th>
+   <th style="text-align:right;"> B/K 2021 </th>
+   <th style="text-align:right;"> MSY (t) </th>
+   <th style="text-align:right;"> K vs A1 (%) </th>
+   <th style="text-align:right;"> B/K vs A1 (%) </th>
+   <th style="text-align:right;"> MSY vs A1 (%) </th>
   </tr>
  </thead>
 <tbody>
   <tr>
-   <td style="text-align:left;"> Assessment A1 </td>
+   <td style="text-align:left;"> A1 </td>
+   <td style="text-align:left;"> A </td>
    <td style="text-align:right;"> 0.25 </td>
-   <td style="text-align:right;"> 1,029,000 </td>
+   <td style="text-align:right;"> 1,030,000 </td>
    <td style="text-align:right;"> 0.501 </td>
+   <td style="text-align:right;"> 64,300 </td>
+   <td style="text-align:right;"> 0.0 </td>
+   <td style="text-align:right;"> 0.0 </td>
+   <td style="text-align:right;"> 0.0 </td>
   </tr>
   <tr>
-   <td style="text-align:left;"> Assessment A2 </td>
+   <td style="text-align:left;"> A2 </td>
+   <td style="text-align:left;"> A </td>
    <td style="text-align:right;"> 0.30 </td>
-   <td style="text-align:right;"> 890,200 </td>
+   <td style="text-align:right;"> 890,000 </td>
    <td style="text-align:right;"> 0.495 </td>
+   <td style="text-align:right;"> 66,800 </td>
+   <td style="text-align:right;"> -13.5 </td>
+   <td style="text-align:right;"> -1.2 </td>
+   <td style="text-align:right;"> 3.8 </td>
   </tr>
   <tr>
-   <td style="text-align:left;"> Assessment B1 </td>
+   <td style="text-align:left;"> B1 </td>
+   <td style="text-align:left;"> B </td>
    <td style="text-align:right;"> 0.25 </td>
-   <td style="text-align:right;"> 1,012,000 </td>
-   <td style="text-align:right;"> 0.484 </td>
+   <td style="text-align:right;"> 939,000 </td>
+   <td style="text-align:right;"> 0.398 </td>
+   <td style="text-align:right;"> 58,700 </td>
+   <td style="text-align:right;"> -8.7 </td>
+   <td style="text-align:right;"> -20.5 </td>
+   <td style="text-align:right;"> -8.7 </td>
   </tr>
   <tr>
-   <td style="text-align:left;"> Assessment B2 </td>
+   <td style="text-align:left;"> B2 </td>
+   <td style="text-align:left;"> B </td>
    <td style="text-align:right;"> 0.30 </td>
-   <td style="text-align:right;"> 877,700 </td>
-   <td style="text-align:right;"> 0.479 </td>
+   <td style="text-align:right;"> 823,000 </td>
+   <td style="text-align:right;"> 0.394 </td>
+   <td style="text-align:right;"> 61,700 </td>
+   <td style="text-align:right;"> -20.1 </td>
+   <td style="text-align:right;"> -21.3 </td>
+   <td style="text-align:right;"> -4.1 </td>
   </tr>
 </tbody>
 </table>
 
 
-Estimated K ranges from 878,000 t to 1,030,000 t. Biomass at the start of 2021 is between 0.48 and 0.50 of K.
+MSY is rK/4 for the Schaefer model. Percent columns compare each case with A1; the right-hand panel shows the B/K comparison year by year. With r = 0.25, index B gives a K 8.7% lower than index A and a 2021 B/K of 0.40 against 0.50. Raising r from 0.25 to 0.3 lowers K by 13.5% but changes 2021 B/K by only 0.01.
 
 
 ## Checks
@@ -146,7 +171,7 @@ All four fits go to the management trials. The assessment report sets out the me
 <footer class="report-record">
 ```
 
-[Saved results](report-data.json) · [Run record](record.json) · [Code a5a79eb9](https://github.com/kyuhank/fisheries-workflow-assessment-demo/commit/a5a79eb94bb7e9d7f0651b6e049835d7028e8863) · [Workflow 69b8fda5](https://github.com/kyuhank/fisheries-workflow-demo/commit/69b8fda5a075b0280dd1b8b47de1b51b9a11f0ec) · Image 9dea950a713b.
+[Saved results](report-data.json) · [Run record](record.json) · [Code 7d532c7c](https://github.com/kyuhank/fisheries-workflow-assessment-demo/commit/7d532c7c4327a8bc601ad36cd6f812540bf57d7f) · [Workflow 900b809e](https://github.com/kyuhank/fisheries-workflow-demo/commit/900b809ea18d2787847eb5feb446dc50647a259e) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [Source 1](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [Source 2](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

@@ -83,52 +83,64 @@ th { font-weight: 600; color: #243649; border-bottom: 1px solid #8e9ba5; }
 
 ## Purpose
 
-Set up the management trials. The four fitted assessment cases become simulated stocks, and the random errors are fixed so every harvest rule faces the same futures.
+Set up the operating models for the management trials, so that every harvest rule is tested on the same simulated stocks and the same random errors.
 
 
-## Trial design
+## Operating models
+
+The operating models are the four fitted assessments. Each keeps its own K, r and q and starts in 2022 from the biomass its assessment projects after the last catch. Each year, random errors change stock growth (CV 20%) and the index seen by the rule (CV 15%). The errors are drawn once from seed 20260915 and reused for every rule.
 
 
 
 <table>
  <thead>
   <tr>
-   <th style="text-align:left;"> Case </th>
-   <th style="text-align:right;"> First future year </th>
-   <th style="text-align:right;"> Starting B/K </th>
+   <th style="text-align:left;"> Model </th>
+   <th style="text-align:left;"> Index </th>
+   <th style="text-align:right;"> r (/y) </th>
+   <th style="text-align:right;"> K (t) </th>
+   <th style="text-align:right;"> Starting B/K (2022) </th>
    <th style="text-align:right;"> Reference catch (t/y) </th>
   </tr>
  </thead>
 <tbody>
   <tr>
-   <td style="text-align:left;"> Assessment A1 </td>
-   <td style="text-align:right;"> 2022 </td>
+   <td style="text-align:left;"> A1 </td>
+   <td style="text-align:left;"> A </td>
+   <td style="text-align:right;"> 0.25 </td>
+   <td style="text-align:right;"> 1,030,000 </td>
    <td style="text-align:right;"> 0.495 </td>
-   <td style="text-align:right;"> 73,590 </td>
+   <td style="text-align:right;"> 73,600 </td>
   </tr>
   <tr>
-   <td style="text-align:left;"> Assessment A2 </td>
-   <td style="text-align:right;"> 2022 </td>
+   <td style="text-align:left;"> A2 </td>
+   <td style="text-align:left;"> A </td>
+   <td style="text-align:right;"> 0.30 </td>
+   <td style="text-align:right;"> 890,000 </td>
    <td style="text-align:right;"> 0.491 </td>
-   <td style="text-align:right;"> 73,590 </td>
+   <td style="text-align:right;"> 73,600 </td>
   </tr>
   <tr>
-   <td style="text-align:left;"> Assessment B1 </td>
-   <td style="text-align:right;"> 2022 </td>
-   <td style="text-align:right;"> 0.477 </td>
-   <td style="text-align:right;"> 73,590 </td>
+   <td style="text-align:left;"> B1 </td>
+   <td style="text-align:left;"> B </td>
+   <td style="text-align:right;"> 0.25 </td>
+   <td style="text-align:right;"> 939,000 </td>
+   <td style="text-align:right;"> 0.383 </td>
+   <td style="text-align:right;"> 73,600 </td>
   </tr>
   <tr>
-   <td style="text-align:left;"> Assessment B2 </td>
-   <td style="text-align:right;"> 2022 </td>
-   <td style="text-align:right;"> 0.474 </td>
-   <td style="text-align:right;"> 73,590 </td>
+   <td style="text-align:left;"> B2 </td>
+   <td style="text-align:left;"> B </td>
+   <td style="text-align:right;"> 0.30 </td>
+   <td style="text-align:right;"> 823,000 </td>
+   <td style="text-align:right;"> 0.380 </td>
+   <td style="text-align:right;"> 73,600 </td>
   </tr>
 </tbody>
 </table>
 
 
-Each rule is tested on 4 cases × 2 growth scenarios (Baseline growth and Growth dip and recovery) × 20 trials = 160 trials, over 15 future years. Growth error CV 0.2; index observation error CV 0.15. Random seed 20260915.
+Each rule is tested on 4 models × 2 growth scenarios (Baseline growth and Growth dip and recovery) × 20 replicates = 160 trials, each 15 years long. The reference catch is the mean catch of the last three assessment years.
 
 
 ## Checks
@@ -146,7 +158,7 @@ The constant catch, index and buffered rules run on these same trials.
 <footer class="report-record">
 ```
 
-[Saved results](report-data.json) · [Run record](record.json) · [Code 07d19c61](https://github.com/kyuhank/fisheries-workflow-mse-demo/commit/07d19c614437eaf56ca923ab075da1a82080551f) · [Workflow 69b8fda5](https://github.com/kyuhank/fisheries-workflow-demo/commit/69b8fda5a075b0280dd1b8b47de1b51b9a11f0ec) · Image 9dea950a713b.
+[Saved results](report-data.json) · [Run record](record.json) · [Code c674419e](https://github.com/kyuhank/fisheries-workflow-mse-demo/commit/c674419e91519bf6051341643cd710d35eb57ffe) · [Workflow 900b809e](https://github.com/kyuhank/fisheries-workflow-demo/commit/900b809ea18d2787847eb5feb446dc50647a259e) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [Source 1](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [Source 2](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

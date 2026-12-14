@@ -84,22 +84,24 @@ th { font-weight: 600; color: #243649; border-bottom: 1px solid #8e9ba5; }
 
 ## Purpose
 
-Set up the management trials. The four fitted assessment cases become simulated stocks, and the random errors are fixed so every harvest rule faces the same futures.
+Set up the operating models for the management trials, so that every harvest rule is tested on the same simulated stocks and the same random errors.
 
 
-## Trial design
+## Operating models
+
+The operating models are the four fitted assessments. Each keeps its own K, r and q and starts in 2022 from the biomass its assessment projects after the last catch. Each year, random errors change stock growth (CV 20%) and the index seen by the rule (CV 15%). The errors are drawn once from seed 20260915 and reused for every rule.
 
 
 
-|Case          | First future year| Starting B/K| Reference catch (t/y)|
-|:-------------|-----------------:|------------:|---------------------:|
-|Assessment A1 |              2022|        0.495|                73,590|
-|Assessment A2 |              2022|        0.491|                73,590|
-|Assessment B1 |              2022|        0.477|                73,590|
-|Assessment B2 |              2022|        0.474|                73,590|
+|Model |Index | r (/y)|     K (t)| Starting B/K (2022)| Reference catch (t/y)|
+|:-----|:-----|------:|---------:|-------------------:|---------------------:|
+|A1    |A     |   0.25| 1,030,000|               0.495|                73,600|
+|A2    |A     |   0.30|   890,000|               0.491|                73,600|
+|B1    |B     |   0.25|   939,000|               0.383|                73,600|
+|B2    |B     |   0.30|   823,000|               0.380|                73,600|
 
 
-Each rule is tested on 4 cases × 2 growth scenarios (Baseline growth and Growth dip and recovery) × 20 trials = 160 trials, over 15 future years. Growth error CV 0.2; index observation error CV 0.15. Random seed 20260915.
+Each rule is tested on 4 models × 2 growth scenarios (Baseline growth and Growth dip and recovery) × 20 replicates = 160 trials, each 15 years long. The reference catch is the mean catch of the last three assessment years.
 
 
 ## Checks
@@ -118,7 +120,7 @@ The constant catch, index and buffered rules run on these same trials.
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
 ```
 
-Saved files: report-data.json · record.json · [Code 07d19c61](https://github.com/kyuhank/fisheries-workflow-mse-demo/commit/07d19c614437eaf56ca923ab075da1a82080551f) · [Workflow 69b8fda5](https://github.com/kyuhank/fisheries-workflow-demo/commit/69b8fda5a075b0280dd1b8b47de1b51b9a11f0ec) · Image 9dea950a713b.
+Saved files: report-data.json · record.json · [Code c674419e](https://github.com/kyuhank/fisheries-workflow-mse-demo/commit/c674419e91519bf6051341643cd710d35eb57ffe) · [Workflow 900b809e](https://github.com/kyuhank/fisheries-workflow-demo/commit/900b809ea18d2787847eb5feb446dc50647a259e) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [Source 1](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [Source 2](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 
