@@ -93,7 +93,7 @@ new_workflow <- function(output, settings = list(), notify = function(event, sta
   if (!identical(Sys.getenv("PAPER_DATA_MODE"), "synthetic")) workflow$settings$last_year <- 2021L
   workflow$notify <- notify; workflow$handover <- handover; workflow$execution <- execution
   workflow$runtime_backend <- runtime_backend %||% list(); workflow$runtimes <- list()
-  workflow$records <- json_object(); workflow$events <- list(); workflow$run_number <- 0L
+  workflow$records <- json_object(); workflow$events <- list(); workflow$run_number <- 0L; workflow$job_runs <- 0L
   workflow$last_plan <- NULL; workflow$running <- FALSE; workflow$handover_state <- NULL
   saved <- file.path(workflow$output, "state.json")
   if (file.exists(saved)) {
@@ -101,6 +101,8 @@ new_workflow <- function(output, settings = list(), notify = function(event, sta
     if (!identical(previous$schema_version, 2L)) stop("This checkpoint predates the R workflow schema. Preserve its bundle and use a new output directory.")
     workflow$settings <- utils::modifyList(workflow$settings, previous$settings)
     workflow$records <- previous$records; workflow$run_number <- previous$run_number
+    # Checkpoints before 1.15.0 numbered whole rounds only; continue after their records.
+    workflow$job_runs <- as.integer(previous$job_runs %||% length(previous$records))
     workflow$last_plan <- previous$last_plan; workflow$handover_state <- previous$handover_state
   }
   workflow_configure(workflow, settings)
@@ -149,7 +151,7 @@ workflow_plan <- function(workflow, start = "submission", scope = "workflow") {
        changed = as.list(changed), start = start, scope = scope)
 }
 workflow_state <- function(workflow) {
-  list(schema_version = 2L, settings = workflow$settings, records = workflow$records, run_number = workflow$run_number,
+  list(schema_version = 2L, settings = workflow$settings, records = workflow$records, run_number = workflow$run_number, job_runs = workflow$job_runs,
        last_plan = workflow$last_plan, jobs = unname(workflow_jobs(workflow)), events = workflow$events,
        handover_state = workflow$handover_state)
 }
@@ -168,13 +170,17 @@ workflow_output <- function(workflow, key) {
   if (!identical(file_sha256(path), workflow$records[[key]]$outputs[["output.json"]])) stop("Transfer input checksum mismatch: ", key)
   json_read(path)
 }
-workflow_context <- function(workflow, key, run_id) {
+# Each job execution gets the next number across the workflow's life, so
+# labels show the order jobs started; the round counts first run and updates.
+workflow_round_label <- function(round) sprintf("Round %d", round)
+workflow_job_label <- function(number, round) sprintf("Run %02d (round %d)", number, round)
+workflow_context <- function(workflow, key, run_id, round = NULL) {
   parents <- unlist(workflow$config$jobs[[key]]$parents)
   values <- lapply(parents, function(parent) workflow_output(workflow, parent)); names(values) <- parents
   if (key == "database") values$submission <- workflow_output(workflow, "submission")
   input_transfer(key, values, workflow$records, workflow$settings)
   context <- list(key = key, settings = workflow$settings, job_settings = workflow_job_settings(workflow, key),
-                  run_id = run_id, parents = if (length(values)) values else json_object())
+                  run_id = run_id, round = round, parents = if (length(values)) values else json_object())
   if (key %in% c("submission", "qc")) context$source <- input_source(workflow)
   # The provider's copy carries one teaching error; QC corrects it from the supplied rows.
   if (key == "submission") context$source <- input_teaching_error(context$source, workflow$settings$last_year)
@@ -253,7 +259,8 @@ workflow_effects <- function(workflow, key, response, run_id) {
   workflow_event(workflow, "submission", "running", "The provider resubmits the corrected records.", activity = "resubmit")
   runtime <- workflow_runtime(workflow, "submission"); folder <- file.path(workflow$output, "submission")
   result <- response$effects$resubmit_submission
-  record <- workflow_record(workflow, "submission", result, run_id, folder, runtime)
+  # The corrected copy replaces the provider's submission; it keeps that job's label.
+  record <- workflow_record(workflow, "submission", result, workflow$records$submission$run_id %||% run_id, folder, runtime)
   rendering <- workflow_backend(workflow, "render", workflow$config$jobs$submission, result, record, folder, runtime, workflow$sources)
   workflow_finish_record(workflow, "submission", record, rendering, folder)
   workflow_event(workflow, "qc", "running", "Check the corrected submission.")
@@ -286,7 +293,7 @@ workflow_run <- function(workflow, start = "submission", scope = "workflow") {
   }, add = TRUE)
   workflow$events <- list(); workflow$runtimes <- list()
   plan <- workflow_plan(workflow, start, scope); workflow$last_plan <- plan
-  workflow$run_number <- workflow$run_number + 1L; run_id <- sprintf("Run %03d", workflow$run_number)
+  workflow$run_number <- workflow$run_number + 1L; run_id <- workflow_round_label(workflow$run_number)
   workflow$notify(c(list(state = "plan", run_id = run_id), plan), workflow_state(workflow), workflow$output)
   selected <- unlist(plan$run, use.names = FALSE)
   stages <- lapply(workflow$config$stages, function(stage) intersect(unlist(stage), selected)); stages <- Filter(length, stages)
@@ -316,15 +323,15 @@ workflow_run <- function(workflow, start = "submission", scope = "workflow") {
       if (worker$phase == "calculate") {
         response <- value$value
         prepared <- tryCatch({
-          workflow_effects(workflow, key, response, run_id)
+          workflow_effects(workflow, key, response, worker$label)
           if (key == "database") input_snapshot(workflow, worker$context$parents$submission, worker$folder)
-          record <- workflow_record(workflow, key, response$result, run_id, worker$folder, worker$runtime)
+          record <- workflow_record(workflow, key, response$result, worker$label, worker$folder, worker$runtime)
           list(record = record, result = response$result)
         }, error = identity)
         if (inherits(prepared, "condition")) { fail(key, prepared); next }
         workflow_event(workflow, key, "activity", "Saving the results and the run record.", activity = "rendering", title = "Saving results")
         process <- spawn(function() workflow_backend(workflow, "render", jobs[[key]], prepared$result, prepared$record, worker$folder, worker$runtime, workflow$sources))
-        workers[[key]] <- c(worker[c("folder", "runtime")], list(process = process, phase = "render", record = prepared$record))
+        workers[[key]] <- c(worker[c("folder", "runtime", "label")], list(process = process, phase = "render", record = prepared$record))
       } else {
         done <- tryCatch(workflow_finish_record(workflow, key, worker$record, value$value, worker$folder), error = identity)
         if (inherits(done, "condition")) fail(key, done) else completed <- c(completed, key)
@@ -374,13 +381,15 @@ workflow_run <- function(workflow, start = "submission", scope = "workflow") {
       key <- pending[[1L]]; pending <- pending[-1L]
       worker <- tryCatch({
         source_verify(workflow$sources)
-        runtime <- workflow_runtime(workflow, key); context <- workflow_context(workflow, key, run_id)
+        runtime <- workflow_runtime(workflow, key)
+        workflow$job_runs <- workflow$job_runs + 1L; label <- workflow_job_label(workflow$job_runs, workflow$run_number)
+        context <- workflow_context(workflow, key, label, run_id)
         folder <- file.path(workflow$output, key); dir.create(folder, recursive = TRUE, showWarnings = FALSE)
         workflow$records[[key]] <- NULL; workflow_persist(workflow)
         workflow_event(workflow, key, "running", jobs[[key]]$description, group = as.list(stages[[stage_for[[key]]]]))
         workflow_event(workflow, key, "activity", "Running this job's R code in its container.", activity = "calculating", title = "Calculating")
         process <- spawn(function() workflow_backend(workflow, "calculate", jobs[[key]], context, folder, runtime))
-        list(process = process, phase = "calculate", runtime = runtime, context = context, folder = folder)
+        list(process = process, phase = "calculate", runtime = runtime, context = context, folder = folder, label = label)
       }, error = identity)
       if (inherits(worker, "condition")) fail(key, worker) else workers[[key]] <- worker
     }

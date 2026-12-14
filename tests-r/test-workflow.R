@@ -43,24 +43,24 @@ backend <- list(
   },
   calculate = function(job, context, folder, runtime) {
     key <- job$key
-    json_write(list(start = as.numeric(Sys.time()), run_id = context$run_id, pid = Sys.getpid()), file.path(folder, "test-start.json"))
+    json_write(list(start = as.numeric(Sys.time()), run_id = context$round, pid = Sys.getpid()), file.path(folder, "test-start.json"))
     # Neither calculation may finish before its ready peer starts, even on one CPU.
-    # Match the run ID so a previous run's marker cannot release this barrier.
+    # Match the round so a previous round's marker cannot release this barrier.
     if (dirname(folder) == output && key %in% c("cpue_a", "cpue_b")) {
       peer <- setdiff(c("cpue_a", "cpue_b"), key)
       marker <- file.path(output, peer, "test-start.json")
       deadline <- proc.time()[["elapsed"]] + 15
       repeat {
         ready <- tryCatch(json_read(marker), error = function(error) NULL)
-        if (identical(ready$run_id, context$run_id)) break
-        if (proc.time()[["elapsed"]] >= deadline) stop("Concurrent peer did not start: ", peer, " in ", context$run_id)
+        if (identical(ready$run_id, context$round)) break
+        if (proc.time()[["elapsed"]] >= deadline) stop("Concurrent peer did not start: ", peer, " in ", context$round)
         Sys.sleep(0.01)
       }
     }
     annual <- lapply(2021:2023, function(year) list(year = year, index = 1, catch_t = 100, observed_index = 1))
     result <- if (key == "submission") list(sets = rows, catch = catches) else if (key == "extract") context$extracted else
       if (key %in% c("cpue_a", "cpue_b")) list(series = annual) else if (key %in% c("assessment_a1", "assessment_a2", "assessment_b1", "assessment_b2")) list(K = 10000, r = 0.25, q = 0.01, next_biomass_t = 5000, series = annual) else list(job = key)
-    json_write(list(end = as.numeric(Sys.time()), run_id = context$run_id), file.path(folder, "test-end.json"))
+    json_write(list(end = as.numeric(Sys.time()), run_id = context$round), file.path(folder, "test-end.json"))
     list(result = result, effects = json_object())
   },
   render = function(job, result, record, folder, runtime, sources) {
@@ -77,6 +77,13 @@ workflow <- new_workflow(output, runtime_backend = backend, handover = NULL, exe
 stopifnot(length(workflow_plan(workflow)$run) == 22L)
 run <- workflow_run(workflow)
 stopifnot(length(run$run) == 22L, length(workflow$records) == 22L)
+# Each job execution is numbered in start order; the round names the update.
+labels <- vapply(workflow$records, function(record) record$run_id, character(1))
+numbers <- as.integer(sub("^Run ([0-9]+) \\(round 1\\)$", "\\1", labels))
+names(numbers) <- names(labels)
+stopifnot(identical(run$run_id, "Round 1"), !anyNA(numbers), identical(sort(unname(numbers)), 1:22),
+          identical(unname(numbers[c("submission", "qc", "database", "extract")]), 1:4),
+          setequal(numbers[c("cpue_a", "cpue_b")], 5:6), identical(labels[["mse_report"]], "Run 22 (round 1)"))
 stopifnot(identical(workflow$records$cpue_a$inputs$extract$owner, workflow$records$extract$owner),
           identical(workflow$records$cpue_a$inputs$extract$title, workflow$config$jobs$extract$title),
           identical(workflow$records$cpue_a$inputs$extract$run_id, workflow$records$extract$run_id))
@@ -104,6 +111,8 @@ workflow$handover <- function(boundary, group) {
   list(connected = FALSE, counter = (workflow$handover_state$counter %||% 0L) + 1L)
 }
 manual <- workflow_run(workflow)
+stopifnot(identical(manual$run_id, "Round 2"), identical(workflow$job_runs, 44L),
+          setequal(vapply(workflow$records, function(record) record$run_id, character(1)), sprintf("Run %02d (round 2)", 23:44)))
 stopifnot(workflow$handover_state$counter == 3L)
 stopifnot(sum(vapply(workflow$events, function(event) event$state == "handover", logical(1))) == 3L)
 report_event <- which(vapply(workflow$events, function(event) identical(event$job, "cpue_report") && event$state == "complete", logical(1)))
@@ -121,6 +130,12 @@ stopifnot(all(vapply(list(start_a, start_b, end_a, end_b), function(marker) iden
 # Restore a new-schema checkpoint without replacing its producer records.
 restored <- new_workflow(output, runtime_backend = backend, handover = NULL)
 stopifnot(identical(json_encode(restored$records), json_encode(workflow$records)))
+stopifnot(identical(restored$job_runs, 44L))
+# A checkpoint from before per-job labels continues numbering after its records.
+legacy <- json_read(file.path(output, "state.json")); legacy$job_runs <- NULL
+legacy_output <- file.path(fixture, "legacy-state"); dir.create(legacy_output)
+json_write(legacy, file.path(legacy_output, "state.json"))
+stopifnot(identical(new_workflow(legacy_output, runtime_backend = backend, handover = NULL)$job_runs, 22L))
 archive <- file.path(fixture, "bundle.zip")
 workflow_bundle(workflow, archive)
 contents <- utils::unzip(archive, list = TRUE)$Name

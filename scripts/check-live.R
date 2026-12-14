@@ -313,7 +313,8 @@ live_execute <- function(gate, case, previous) {
       live_assert(identical(live_github(gate, "commits/main")$sha, gate$commit), "Public main changed during this check")
       for (key in unlist(case$retained)) live_assert(live_equal(value$records[[key]], previous$records[[key]]), paste("Retained producing record changed:", key))
       for (key in names(value$records)) {
-        if (key %in% unlist(case$run)) live_assert(identical(value$records[[key]]$run_id, value$run_id), "Current analysis run identity differs")
+        # A rerun job is labelled "Run NN (round R)" for the result's "Round R".
+        if (key %in% unlist(case$run)) live_assert(identical(sub("^Run [0-9]+ \\(round ([0-9]+)\\)$", "Round \\1", value$records[[key]]$run_id %||% ""), value$run_id), "Current analysis run identity differs")
         live_record(gate, key, value$records[[key]], value$records)
       }
       live_save(gate, events, "events.json"); live_save(gate, value, "result.json")
