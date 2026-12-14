@@ -162,7 +162,7 @@ with tempfile.TemporaryDirectory() as directory, sync_playwright() as playwright
     page.locator('tr[data-job="cpue_a"] .open-job-record').click()
     page.locator('#output-record:visible').wait_for()
     assert page.locator('#output-record').is_visible()
-    assert page.locator('#output-record .record-heading h3').inner_text() == 'Job 05 · CPUE analysis A · Run 001'
+    assert page.locator('#output-record .record-heading h3').inner_text() == 'Job 05 · CPUE analysis A · ' + page.evaluate('records.cpue_a.run_id')
     assert page.locator('#output-record .record-input').count() == 1
     page.locator('#output-close').click()
     page.locator('tr[data-job="cpue_report"] [data-input-job="cpue_summary"]').click()
@@ -176,7 +176,7 @@ with tempfile.TemporaryDirectory() as directory, sync_playwright() as playwright
     card = page.locator('[data-group="current"] .dependency-card')
     assert card.locator('.job-number').inner_text() == 'Job 17'
     assert card.locator('.dependency-owner').inner_text() == 'MSE analyst'
-    assert card.locator('.run-label').inner_text() == 'Run 001'
+    assert card.locator('.run-label').inner_text() == page.evaluate('records.mse_prepare.run_id')
     assert card.locator('.state').inner_text() == 'Complete'
     assert 'exact input versions' in page.locator('.dependency-record-note').inner_text()
     before = run_selection(page)

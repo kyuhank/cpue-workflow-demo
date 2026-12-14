@@ -463,6 +463,7 @@ function jobNode(node, colour, path) {
     y: database ? 17 : h - 11,
     "text-anchor": database ? "middle" : "start",
     class: "node-origin" + (runLabel ? " node-run" : ""),
+    "data-run": runLabel,
   });
   const labelParts = runLabel.match(/^(Run \d+) \((round \d+)\)$/);
   const roomForLabel = database ? w - 24 : w - 14 - ((key === "qc" || key === "extract") ? 30 : 54);

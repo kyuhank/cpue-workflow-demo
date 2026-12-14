@@ -92,6 +92,12 @@ with sync_playwright() as playwright:
     checksums = page.evaluate("""() => Object.values(payload.saved.records).every((record) =>
         Object.values(record.outputs || {}).every((value) => /^[0-9a-f]{64}$/.test(value)))""")
     assert checksums, 'A saved result has no recorded SHA-256 checksum'
+    # Each saved job execution has its own label, numbered in start order within its round.
+    labels = page.evaluate("() => Object.values(payload.saved.records).map((record) => record.run_id)")
+    assert len(set(labels)) == len(labels), f'Saved job labels repeat: {labels}'
+    assert all(re.fullmatch(r'Run \d{2} \(round \d+\)', label) for label in labels), labels
+    shown = page.evaluate("() => [...document.querySelectorAll('.workflow-node .node-run')].map((text) => text.dataset.run)")
+    assert sorted(shown) == sorted(labels), 'Diagram nodes do not show the saved job labels'
     assert not errors, f'Page errors: {errors}'
     assert all('functions/v1' in url or url.endswith('live-status.json') for url in remote), \
         f'Unexpected network requests: {sorted(set(remote))}'
