@@ -1,5 +1,15 @@
 # fisheries-workflow-demo NEWS
 
+## 1.17.0 (2026-12-15)
+
+- The demo is now called CPUE Trace. Repository names and links are unchanged.
+- README, ADAPT.md, the job guides and the live-run notes are rewritten in
+  plainer words. The README links the current offline copy.
+- The R code is laid out in the standard tidyverse style, and the old
+  in-repository model code (`workflow/r/`), unused since the calculations moved
+  to the three analysis repositories, is removed.
+- Results are unchanged: every job's `output.json` is the same as in 1.16.0.
+
 ## 1.16.0 (2026-12-14)
 
 - CPUE index B now assumes 1% a year effort creep: each hook counts as 1%

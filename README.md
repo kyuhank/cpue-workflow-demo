@@ -1,6 +1,6 @@
 # CPUE Trace
 
-[Open the demo](https://kyuhank.github.io/fisheries-workflow-demo/) · [Offline copy, version 1.16.0](https://kyuhank.github.io/fisheries-workflow-demo/downloads/fisheries-workflow-offline-1.16.0.zip)
+[Open the demo](https://kyuhank.github.io/fisheries-workflow-demo/) · [Offline copy, version 1.17.0](https://kyuhank.github.io/fisheries-workflow-demo/downloads/fisheries-workflow-offline-1.17.0.zip)
 
 CPUE Trace follows public longline catch and effort data through CPUE
 standardisation, stock assessment and management strategy evaluation (MSE). It
