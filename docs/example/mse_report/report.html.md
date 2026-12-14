@@ -168,7 +168,7 @@ Data: public aggregated WCPFC/SPC statistics; see the record below for sources.
 <footer class="report-record">
 ```
 
-[Saved results](report-data.json) · [Run record](record.json) · [Code c674419e](https://github.com/kyuhank/fisheries-workflow-mse-demo/commit/c674419e91519bf6051341643cd710d35eb57ffe) · [Workflow 900b809e](https://github.com/kyuhank/fisheries-workflow-demo/commit/900b809ea18d2787847eb5feb446dc50647a259e) · Image 9dea950a713b.
+[Saved results](report-data.json) · [Run record](record.json) · [Code c674419e](https://github.com/kyuhank/fisheries-workflow-mse-demo/commit/c674419e91519bf6051341643cd710d35eb57ffe) · [Workflow 4f4b2116](https://github.com/kyuhank/fisheries-workflow-demo/commit/4f4b211633a1c86332d36e1ecfd6c693bae8b232) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [Source 1](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [Source 2](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 
