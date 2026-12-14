@@ -10,7 +10,7 @@ Select the requested years from the supplied public catch and effort records.
 
 **Settings:** `last_year` (default: 2021).
 
-The public input preserves released values. The invalid-effort correction cycle is retained only for synthetic fixtures.
+The public input preserves released values. To show the return step, the provider's copy sets the hooks of its first record to zero; quality checking returns that record and the released rows are resubmitted (see [`qc`](../qc/README.md)).
 
 From the repository root, run this job and prepare any required inputs:
 
