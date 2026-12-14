@@ -124,7 +124,7 @@ The results go to the MSE summary, which compares the three rules.
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
 ```
 
-Saved files: report-data.json · record.json · [Code 07d19c61](https://github.com/kyuhank/fisheries-workflow-mse-demo/commit/07d19c614437eaf56ca923ab075da1a82080551f) · [Workflow 90167267](https://github.com/kyuhank/fisheries-workflow-demo/commit/901672671156e3f5f0fe71fba1c02cc7cc0a1724) · Image 9dea950a713b.
+Saved files: report-data.json · record.json · [Code 07d19c61](https://github.com/kyuhank/fisheries-workflow-mse-demo/commit/07d19c614437eaf56ca923ab075da1a82080551f) · [Workflow 7c80d101](https://github.com/kyuhank/fisheries-workflow-demo/commit/7c80d1014b3839aa482813e6ea08d2694fb71c5c) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [Source 1](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [Source 2](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

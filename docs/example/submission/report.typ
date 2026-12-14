@@ -406,7 +406,7 @@ The records go to the data curator for quality checks.
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/fisheries-workflow-cpue-demo/commit/599453aa5e446f430c9d2c6d2d080d6a62d92ca7")[Code 599453aa] · #link("https://github.com/kyuhank/fisheries-workflow-demo/commit/901672671156e3f5f0fe71fba1c02cc7cc0a1724")[Workflow 90167267] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/fisheries-workflow-cpue-demo/commit/599453aa5e446f430c9d2c6d2d080d6a62d92ca7")[Code 599453aa] · #link("https://github.com/kyuhank/fisheries-workflow-demo/commit/7c80d1014b3839aa482813e6ea08d2694fb71c5c")[Workflow 7c80d101] · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[Source 1] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[Source 2].
 
