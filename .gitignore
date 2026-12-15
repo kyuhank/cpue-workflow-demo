@@ -4,6 +4,8 @@ runs/
 dist/
 .test-output/
 *.log
+# Run records hash these report logs; the saved example must include them.
+!docs/example/*/*.log
 .DS_Store
 .state/
 supabase/.temp/
