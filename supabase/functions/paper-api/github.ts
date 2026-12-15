@@ -1,5 +1,5 @@
 /** Repository-scoped installation tokens; no GitHub credential reaches the browser. */
-export const REPOSITORY = "kyuhank/fisheries-workflow-demo";
+export const REPOSITORY = "kyuhank/cpue-workflow-demo";
 export const REPOSITORY_ID = 1367765865;
 export const OWNER_ID = 51262923;
 export const WORKFLOW = ".github/workflows/live.yml";
@@ -80,7 +80,7 @@ export async function githubApi(
     Accept: "application/vnd.github+json",
     "X-GitHub-Api-Version": "2022-11-28",
     "Content-Type": "application/json",
-    "User-Agent": "fisheries-workflow-demo",
+    "User-Agent": "cpue-workflow-demo",
   };
   if (token) headers.Authorization = "Bearer " + token;
   const response = await fetch("https://api.github.com/" + path, {

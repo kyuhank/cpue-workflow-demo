@@ -469,7 +469,7 @@ live_main <- function(args = commandArgs(TRUE)) {
   gate$repository <- config$repository
   gate$config <- workflow_spec(root)
   gate$sources <- new_sources(root)
-  live_assert(identical(config$repository, "kyuhank/fisheries-workflow-demo") && startsWith(gate$api, "https://"), "Unexpected hosted service")
+  live_assert(identical(config$repository, "kyuhank/cpue-workflow-demo") && startsWith(gate$api, "https://"), "Unexpected hosted service")
   report <- list(schema_version = 1L, status = "failed", mode = options$mode, case = options$case, expected_commit = gate$commit)
   on.exit(live_save(gate, report, "report.json"), add = TRUE)
   tryCatch(

@@ -1,4 +1,14 @@
-# fisheries-workflow-demo NEWS
+# cpue-workflow-demo NEWS
+
+## 1.18.0 (2026-12-16)
+
+- The demo is now called Traceable CPUE Workflow. The repositories are renamed
+  to `cpue-workflow-demo`, `cpue-workflow-cpue`, `cpue-workflow-assessment` and
+  `cpue-workflow-mse`, and the site moves to
+  <https://kyuhank.github.io/cpue-workflow-demo/>. Old GitHub links redirect;
+  old site links do not.
+- The source pins name the renamed analysis repositories.
+- Results are unchanged: every job's `output.json` is the same as in 1.17.0.
 
 ## 1.17.0 (2026-12-15)
 

@@ -602,7 +602,7 @@ cloud_run <- function(client, directory = file.path(tempdir(), "paper-results"),
     NULL
   }
   execution <- list(
-    hosted = TRUE, provider = "GitHub Actions", repository = "kyuhank/fisheries-workflow-demo",
+    hosted = TRUE, provider = "GitHub Actions", repository = "kyuhank/cpue-workflow-demo",
     commit = context$commit_sha, github_run = context$github_run, coordinator = cloud_host_software(),
     data_source = if (input_public(hosted_data)) "Preserved WCPFC public albacore tables" else "Supabase PostgreSQL: fixed synthetic records",
     data_checksum = value_sha256(hosted_data), max_workers = 4L

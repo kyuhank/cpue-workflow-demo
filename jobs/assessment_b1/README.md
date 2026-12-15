@@ -18,7 +18,7 @@ To run this job, and any jobs it needs, from the repository root:
 make job JOB=assessment_b1
 ```
 
-The code is in [run.R](https://github.com/kyuhank/fisheries-workflow-assessment-demo/blob/7d532c7c4327a8bc601ad36cd6f812540bf57d7f/jobs/assessment_b1/run.R). It takes the `context` passed by the coordinator and uses
+The code is in [run.R](https://github.com/kyuhank/cpue-workflow-assessment/blob/7d532c7c4327a8bc601ad36cd6f812540bf57d7f/jobs/assessment_b1/run.R). It takes the `context` passed by the coordinator and uses
 the repository's shared libraries, so a copied `run.R` does not run on its own.
 See the [job guide](../README.md) for output options.
 
@@ -26,9 +26,9 @@ See the [job guide](../README.md) for output options.
 | --- | --- |
 | `runs/assessment_b1/output.json` | result values |
 | `runs/assessment_b1/report.pdf` | report (Quarto PDF) |
-| `runs/assessment_b1/report.html` | result page, made by the [renderer](https://github.com/kyuhank/fisheries-workflow-assessment-demo/blob/7d532c7c4327a8bc601ad36cd6f812540bf57d7f/R/render.R) |
+| `runs/assessment_b1/report.html` | result page, made by the [renderer](https://github.com/kyuhank/cpue-workflow-assessment/blob/7d532c7c4327a8bc601ad36cd6f812540bf57d7f/R/render.R) |
 | `runs/assessment_b1/record.json` | run record: inputs and the jobs that made them, settings, code and software |
 
 **Used by:** [Compare assessments (`assessment_summary`)](../assessment_summary/README.md), [Prepare MSE (`mse_prepare`)](../mse_prepare/README.md).
 
-[Saved report (PDF)](https://kyuhank.github.io/fisheries-workflow-demo/example/assessment_b1/report.pdf) · [HTML](https://kyuhank.github.io/fisheries-workflow-demo/example/assessment_b1/report.html) · [Run record](https://kyuhank.github.io/fisheries-workflow-demo/example/assessment_b1/record.json)
+[Saved report (PDF)](https://kyuhank.github.io/cpue-workflow-demo/example/assessment_b1/report.pdf) · [HTML](https://kyuhank.github.io/cpue-workflow-demo/example/assessment_b1/report.html) · [Run record](https://kyuhank.github.io/cpue-workflow-demo/example/assessment_b1/record.json)

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "repositories": {
     "cpue": {
-      "repository": "https://github.com/kyuhank/fisheries-workflow-cpue-demo",
-      "commit": "491444079d404f1829896b5b73dd239031f0d539",
+      "repository": "https://github.com/kyuhank/cpue-workflow-cpue",
+      "commit": "4009d908f69b7e8fdd4a775c7ca936acd2566a77",
       "checkout": "components/cpue",
       "jobs": [
         "submission",
@@ -17,8 +17,8 @@
       ]
     },
     "assessment": {
-      "repository": "https://github.com/kyuhank/fisheries-workflow-assessment-demo",
-      "commit": "7d532c7c4327a8bc601ad36cd6f812540bf57d7f",
+      "repository": "https://github.com/kyuhank/cpue-workflow-assessment",
+      "commit": "f878209606680a10b701a0d6d734a15866deb199",
       "checkout": "components/assessment",
       "jobs": [
         "prepare_a",
@@ -32,8 +32,8 @@
       ]
     },
     "mse": {
-      "repository": "https://github.com/kyuhank/fisheries-workflow-mse-demo",
-      "commit": "c674419e91519bf6051341643cd710d35eb57ffe",
+      "repository": "https://github.com/kyuhank/cpue-workflow-mse",
+      "commit": "c4e21b4e51358b1bfa717d8b218f26c8c0fcffce",
       "checkout": "components/mse",
       "jobs": [
         "mse_prepare",

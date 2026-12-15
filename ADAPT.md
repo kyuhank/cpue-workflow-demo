@@ -20,9 +20,9 @@ data.
 ## Change an analysis
 
 The calculations live in three repositories:
-[CPUE](https://github.com/kyuhank/fisheries-workflow-cpue-demo),
-[assessment](https://github.com/kyuhank/fisheries-workflow-assessment-demo) and
-[MSE](https://github.com/kyuhank/fisheries-workflow-mse-demo). The source lock
+[CPUE](https://github.com/kyuhank/cpue-workflow-cpue),
+[assessment](https://github.com/kyuhank/cpue-workflow-assessment) and
+[MSE](https://github.com/kyuhank/cpue-workflow-mse). The source lock
 names the exact commit of each, and `make hydrate-sources` checks them and
 copies them into `components/`.
 

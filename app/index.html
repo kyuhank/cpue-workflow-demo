@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>CPUE Trace</title>
+    <title>Traceable CPUE Workflow</title>
     <style>
     /*__CSS__*/
     </style>
@@ -12,12 +12,12 @@
     <main>
       <header class="masthead">
         <div>
-          <h1>CPUE Trace</h1>
+          <h1>Traceable CPUE Workflow</h1>
           <p
             class="intro">Catch and effort data → CPUE → stock assessment → management strategy evaluation (MSE).</p>
         </div>
         <div
-          class="header-links"><button id="cpue-results" class="quiet">CPUE results</button><button id="example" class="quiet">Assessment report</button><a href="data.html">Data &amp; SQL</a><a id="offline-download" href="offline.html" download="fisheries-workflow-example.html">Saved example</a><a id="source-code" href="https://github.com/kyuhank/fisheries-workflow-demo" target="_blank" rel="noopener">Source code</a></div>
+          class="header-links"><button id="cpue-results" class="quiet">CPUE results</button><button id="example" class="quiet">Assessment report</button><a href="data.html">Data &amp; SQL</a><a id="offline-download" href="offline.html" download="fisheries-workflow-example.html">Saved example</a><a id="source-code" href="https://github.com/kyuhank/cpue-workflow-demo" target="_blank" rel="noopener">Source code</a></div>
       </header>
       <section class="explain" aria-labelledby="explain-title">
         <h2 id="explain-title">Try</h2>
@@ -41,8 +41,8 @@
         <label>MSE catch buffer<select id="mse-buffer" aria-describedby="mse-buffer-help"><option value="0.6">60% of target</option><option value="0.8" selected>80% of target</option><option value="1">100% of target</option></select><small id="mse-buffer-help" class="tip">Scales the Buffered rule's catch target.</small></label>
         </fieldset>
       </section>
-      <aside id="mode-notice" class="mode-notice" role="status" hidden><div><strong>Showing the saved example</strong><p id="mode-notice-message"></p><p><a id="mode-notice-offline" href="https://kyuhank.github.io/fisheries-workflow-demo/downloads/">Offline archive</a> · runs on your own computer with Docker.</p></div><button id="dismiss-mode-notice" class="quiet" aria-label="Dismiss mode notice">Dismiss ×</button></aside>
-      <aside id="local-run-help" class="local-run-help" hidden><div><strong>Run on this computer</strong><p>Download and extract the runnable example, restore its software images with Docker, then start the local service:</p><code>sh scripts/local.sh --port 8765</code><p>Open <a href="http://127.0.0.1:8765/" target="_blank" rel="noopener">127.0.0.1:8765</a> to run its R/Make jobs in software images offline. An HTML file alone displays saved results.</p></div><div class="local-run-actions"><button id="local-run-download" class="quiet">Download runnable example</button><a id="local-run-instructions" href="https://github.com/kyuhank/fisheries-workflow-demo/blob/main/OFFLINE.md#local-run" target="_blank" rel="noopener">Setup &amp; offline images ↗</a></div></aside>
+      <aside id="mode-notice" class="mode-notice" role="status" hidden><div><strong>Showing the saved example</strong><p id="mode-notice-message"></p><p><a id="mode-notice-offline" href="https://kyuhank.github.io/cpue-workflow-demo/downloads/">Offline archive</a> · runs on your own computer with Docker.</p></div><button id="dismiss-mode-notice" class="quiet" aria-label="Dismiss mode notice">Dismiss ×</button></aside>
+      <aside id="local-run-help" class="local-run-help" hidden><div><strong>Run on this computer</strong><p>Download and extract the runnable example, restore its software images with Docker, then start the local service:</p><code>sh scripts/local.sh --port 8765</code><p>Open <a href="http://127.0.0.1:8765/" target="_blank" rel="noopener">127.0.0.1:8765</a> to run its R/Make jobs in software images offline. An HTML file alone displays saved results.</p></div><div class="local-run-actions"><button id="local-run-download" class="quiet">Download runnable example</button><a id="local-run-instructions" href="https://github.com/kyuhank/cpue-workflow-demo/blob/main/OFFLINE.md#local-run" target="_blank" rel="noopener">Setup &amp; offline images ↗</a></div></aside>
       <section class="status" id="status"
         aria-live="polite"><span class="status-icon spinner" id="status-icon"></span><div><strong id="status-title">Loading the demonstration</strong><p id="status-message">The live connection starts when the page is ready.</p><p id="run-progress" class="run-progress" hidden><span id="run-phase"></span><span id="run-completed"></span><span id="run-elapsed"></span></p></div><span id="run-id"></span><button id="retry-connection" class="quiet" hidden>Retry connection</button><button id="saved-fallback" class="quiet" hidden>View saved example</button><a id="github-run" hidden target="_blank" rel="noopener">Execution ↗</a></section>
       <section id="replay-bar" class="replay-bar" hidden aria-live="polite"><div><strong id="replay-title">Replay of a saved run</strong><p id="replay-label"></p></div><div class="run-actions"><button id="replay-run" class="primary">Replay run</button><button id="replay-stop" class="quiet" hidden>Stop replay</button></div></section>
@@ -113,7 +113,7 @@
         <div><strong>Execution record</strong><button id="record-close" class="quiet">Hide record</button></div>
         <pre id="execution-log">No execution yet.</pre>
       </section>
-      <footer><p class="footer-note">Public aggregated data · teaching models · not stock advice</p><p id="execution-note">Online results expire after 10 minutes.</p><p id="live-checked" hidden></p><nav class="footer-links" aria-label="About"><button id="licences" class="link-button">Sources &amp; licences</button><a href="https://github.com/kyuhank/fisheries-workflow-demo/releases" target="_blank" rel="noopener">Versions ↗</a></nav></footer>
+      <footer><p class="footer-note">Public aggregated data · teaching models · not stock advice</p><p id="execution-note">Online results expire after 10 minutes.</p><p id="live-checked" hidden></p><nav class="footer-links" aria-label="About"><button id="licences" class="link-button">Sources &amp; licences</button><a href="https://github.com/kyuhank/cpue-workflow-demo/releases" target="_blank" rel="noopener">Versions ↗</a></nav></footer>
     </main>
     <dialog id="output-dialog">
       <header><div><span class="eyebrow" id="output-kind">Job output</span><h2 id="output-title"></h2></div><div class="output-actions"><button id="output-run" class="primary" hidden>Run this job</button><button id="output-close" class="quiet" aria-label="Close output">Close ×</button></div></header>

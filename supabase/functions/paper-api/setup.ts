@@ -1,7 +1,7 @@
 /** Single-use owner registration. Reviewers never enter this flow. */
 import { githubApi, OWNER_ID, PERMISSIONS, REPOSITORY } from "./github.ts";
 
-const SITE = "https://kyuhank.github.io/fisheries-workflow-demo/";
+const SITE = "https://kyuhank.github.io/cpue-workflow-demo/";
 const hash = async (value: string) =>
   Array.from(
     new Uint8Array(

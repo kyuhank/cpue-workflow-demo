@@ -32,7 +32,7 @@
     "source-data.json": "6be298067960bd00151dab1e15f9e3d2fac735b292a3accdc15539a13a389d29"
   },
   "source": {
-    "repository": "https://github.com/kyuhank/fisheries-workflow-demo",
+    "repository": "https://github.com/kyuhank/cpue-workflow-demo",
     "commit": "a158aa51fdc93a7535728c1e882b13bedf4dd181"
   },
   "execution": {

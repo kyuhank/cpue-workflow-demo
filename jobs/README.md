@@ -39,9 +39,9 @@ and the software used. `runs/state.json` holds the state of the whole workflow.
 
 | Repository | Jobs | R library |
 | --- | --- | --- |
-| [CPUE](https://github.com/kyuhank/fisheries-workflow-cpue-demo) | submission to CPUE report (8) | `R/cpue.R` |
-| [Assessment](https://github.com/kyuhank/fisheries-workflow-assessment-demo) | preparation to assessment report (8) | `R/assessment.R` |
-| [MSE](https://github.com/kyuhank/fisheries-workflow-mse-demo) | preparation to MSE report (6) | `R/mse.R` |
+| [CPUE](https://github.com/kyuhank/cpue-workflow-cpue) | submission to CPUE report (8) | `R/cpue.R` |
+| [Assessment](https://github.com/kyuhank/cpue-workflow-assessment) | preparation to assessment report (8) | `R/assessment.R` |
+| [MSE](https://github.com/kyuhank/cpue-workflow-mse) | preparation to MSE report (6) | `R/mse.R` |
 
 Each repository's README shows how to run its Makefile with a given context. A
 job's `jobs/<job>/run.R` defines `calculate(context)`, and the repository's R

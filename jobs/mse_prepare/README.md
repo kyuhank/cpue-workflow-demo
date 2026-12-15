@@ -18,7 +18,7 @@ To run this job, and any jobs it needs, from the repository root:
 make job JOB=mse_prepare
 ```
 
-The code is in [run.R](https://github.com/kyuhank/fisheries-workflow-mse-demo/blob/c674419e91519bf6051341643cd710d35eb57ffe/jobs/mse_prepare/run.R). It takes the `context` passed by the coordinator and uses
+The code is in [run.R](https://github.com/kyuhank/cpue-workflow-mse/blob/c674419e91519bf6051341643cd710d35eb57ffe/jobs/mse_prepare/run.R). It takes the `context` passed by the coordinator and uses
 the repository's shared libraries, so a copied `run.R` does not run on its own.
 See the [job guide](../README.md) for output options.
 
@@ -26,9 +26,9 @@ See the [job guide](../README.md) for output options.
 | --- | --- |
 | `runs/mse_prepare/output.json` | result values |
 | `runs/mse_prepare/report.pdf` | report (Quarto PDF) |
-| `runs/mse_prepare/report.html` | result page, made by the [renderer](https://github.com/kyuhank/fisheries-workflow-mse-demo/blob/c674419e91519bf6051341643cd710d35eb57ffe/R/render.R) |
+| `runs/mse_prepare/report.html` | result page, made by the [renderer](https://github.com/kyuhank/cpue-workflow-mse/blob/c674419e91519bf6051341643cd710d35eb57ffe/R/render.R) |
 | `runs/mse_prepare/record.json` | run record: inputs and the jobs that made them, settings, code and software |
 
 **Used by:** [Constant catch (`mse_constant`)](../mse_constant/README.md), [Index rule (`mse_index`)](../mse_index/README.md), [Buffered rule (`mse_buffered`)](../mse_buffered/README.md).
 
-[Saved report (PDF)](https://kyuhank.github.io/fisheries-workflow-demo/example/mse_prepare/report.pdf) · [HTML](https://kyuhank.github.io/fisheries-workflow-demo/example/mse_prepare/report.html) · [Run record](https://kyuhank.github.io/fisheries-workflow-demo/example/mse_prepare/record.json)
+[Saved report (PDF)](https://kyuhank.github.io/cpue-workflow-demo/example/mse_prepare/report.pdf) · [HTML](https://kyuhank.github.io/cpue-workflow-demo/example/mse_prepare/report.html) · [Run record](https://kyuhank.github.io/cpue-workflow-demo/example/mse_prepare/record.json)

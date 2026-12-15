@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   analysis:
-    if: github.repository == 'kyuhank/fisheries-workflow-demo' && github.ref == 'refs/heads/main'
+    if: github.repository == 'kyuhank/cpue-workflow-demo' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     env:

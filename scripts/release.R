@@ -110,7 +110,7 @@ release_interface <- function(root, state, values = NULL, bundle = NULL, snapsho
       stop("Interface PDF checksum differs: ", key)
     }
   }
-  cloud <- list(url = "", repository = "kyuhank/fisheries-workflow-demo")
+  cloud <- list(url = "", repository = "kyuhank/cpue-workflow-demo")
   configuration <- file.path(root, "cloud/config.json")
   if (file.exists(configuration)) {
     cloud <- json_read(configuration)

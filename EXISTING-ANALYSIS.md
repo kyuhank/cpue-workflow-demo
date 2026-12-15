@@ -23,16 +23,16 @@ saved run, validate a stock assessment or provide management advice.
 
 ## Read the results
 
-Open the [comparison](https://kyuhank.github.io/fisheries-workflow-demo/mqmf/cpue_summary/view.html),
-then the [active prediction](https://kyuhank.github.io/fisheries-workflow-demo/mqmf/cpue_a/view.html)
-and [native reference](https://kyuhank.github.io/fisheries-workflow-demo/mqmf/cpue_b/view.html).
+Open the [comparison](https://kyuhank.github.io/cpue-workflow-demo/mqmf/cpue_summary/view.html),
+then the [active prediction](https://kyuhank.github.io/cpue-workflow-demo/mqmf/cpue_a/view.html)
+and [native reference](https://kyuhank.github.io/cpue-workflow-demo/mqmf/cpue_b/view.html).
 Each report starts with the input → calculation → result and keeps detailed
 settings and records below it.
 
 ## Checked execution
 
-The [current results archive](https://kyuhank.github.io/fisheries-workflow-demo/downloads/fisheries-workflow-mqmf-1.10.0.zip)
-and its [checksum](https://kyuhank.github.io/fisheries-workflow-demo/downloads/fisheries-workflow-mqmf-1.10.0.zip.sha256)
+The [current results archive](https://kyuhank.github.io/cpue-workflow-demo/downloads/fisheries-workflow-mqmf-1.10.0.zip)
+and its [checksum](https://kyuhank.github.io/cpue-workflow-demo/downloads/fisheries-workflow-mqmf-1.10.0.zip.sha256)
 preserve these checks:
 
 | Check | Recorded result |
@@ -62,9 +62,9 @@ and `cpue_b/` folders preserve their inputs, settings and source closure.
 and `checkpoints/baseline/` keeps the original result before the update.
 Each accepted execution also provides `study-bundle.zip` and checksums.
 
-The [earlier MQMF release](https://github.com/kyuhank/fisheries-workflow-demo/releases/tag/mqmf-adaptation-v1.0) remains unchanged.
+The [earlier MQMF release](https://github.com/kyuhank/cpue-workflow-demo/releases/tag/mqmf-adaptation-v1.0) remains unchanged.
 Keep the source and results archives with the separate runtime image from
-[v1.9.1](https://github.com/kyuhank/fisheries-workflow-demo/releases/tag/v1.9.1).
+[v1.9.1](https://github.com/kyuhank/cpue-workflow-demo/releases/tag/v1.9.1).
 Follow the source README to restore the image and run the study using Docker and
 a POSIX shell. The calculations then need neither a network connection nor the
 original repositories. Restoration on a new computer was not tested.

@@ -19,7 +19,7 @@ with sync_playwright() as playwright, tempfile.TemporaryDirectory() as directory
     page = context.new_page()
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
-    page.goto('https://kyuhank.github.io/fisheries-workflow-demo/' if args.online
+    page.goto('https://kyuhank.github.io/cpue-workflow-demo/' if args.online
               else (ROOT / 'docs/offline.html').as_uri())
     if args.online:
         page.locator('#run:enabled').wait_for(timeout=90000)

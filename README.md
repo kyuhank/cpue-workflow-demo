@@ -1,8 +1,8 @@
-# CPUE Trace
+# Traceable CPUE Workflow
 
-[Open the demo](https://kyuhank.github.io/fisheries-workflow-demo/) · [Offline copy, version 1.17.0](https://kyuhank.github.io/fisheries-workflow-demo/downloads/fisheries-workflow-offline-1.17.0.zip)
+[Open the demo](https://kyuhank.github.io/cpue-workflow-demo/) · [Offline copy, version 1.18.0](https://kyuhank.github.io/cpue-workflow-demo/downloads/fisheries-workflow-offline-1.18.0.zip)
 
-CPUE Trace follows public longline catch and effort data through CPUE
+This demo follows public longline catch and effort data through CPUE
 standardisation, stock assessment and management strategy evaluation (MSE). It
 shows how each result can be traced back to the data, code and software that
 produced it.
@@ -38,9 +38,9 @@ make reproduce          # rerun the saved jobs and compare the outputs
 | To see | Go to |
 | --- | --- |
 | Jobs and how they connect | [job guides](jobs/README.md), [job list](workflow/jobs.json) |
-| The R analyses | [CPUE](https://github.com/kyuhank/fisheries-workflow-cpue-demo), [assessment](https://github.com/kyuhank/fisheries-workflow-assessment-demo), [MSE](https://github.com/kyuhank/fisheries-workflow-mse-demo) |
-| Saved results and run records | [result browser](https://kyuhank.github.io/fisheries-workflow-demo/example/); locally `runs/<job>/output.json` and `record.json` |
-| Reports | [CPUE](https://kyuhank.github.io/fisheries-workflow-demo/example/cpue_report/report.pdf), [assessment](https://kyuhank.github.io/fisheries-workflow-demo/example/assessment_report/report.pdf), [MSE](https://kyuhank.github.io/fisheries-workflow-demo/example/mse_report/report.pdf) |
+| The R analyses | [CPUE](https://github.com/kyuhank/cpue-workflow-cpue), [assessment](https://github.com/kyuhank/cpue-workflow-assessment), [MSE](https://github.com/kyuhank/cpue-workflow-mse) |
+| Saved results and run records | [result browser](https://kyuhank.github.io/cpue-workflow-demo/example/); locally `runs/<job>/output.json` and `record.json` |
+| Reports | [CPUE](https://kyuhank.github.io/cpue-workflow-demo/example/cpue_report/report.pdf), [assessment](https://kyuhank.github.io/cpue-workflow-demo/example/assessment_report/report.pdf), [MSE](https://kyuhank.github.io/cpue-workflow-demo/example/mse_report/report.pdf) |
 | Using it for another workflow | [ADAPT.md](ADAPT.md) |
 | Keeping or sharing a run offline | [OFFLINE.md](OFFLINE.md) |
 

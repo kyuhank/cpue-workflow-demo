@@ -93,11 +93,11 @@ source_git <- function(root, args, raw = FALSE) {
 source_coordinator <- function(sources) {
   path <- file.path(sources$root, "coordinator-origin.json")
   if (!file.exists(path)) {
-    return(list(repository = "https://github.com/kyuhank/fisheries-workflow-demo", commit = NULL))
+    return(list(repository = "https://github.com/kyuhank/cpue-workflow-demo", commit = NULL))
   }
   origin <- json_read(path)
   if (!identical(origin$schema_version, 1L) || !grepl("^[a-f0-9]{40}$", origin$commit %||% "") ||
-    !identical(origin$repository, "https://github.com/kyuhank/fisheries-workflow-demo") || !length(origin$files)) {
+    !identical(origin$repository, "https://github.com/kyuhank/cpue-workflow-demo") || !length(origin$files)) {
     stop("Invalid coordinator source identity")
   }
   for (name in names(origin$files)) {
@@ -123,7 +123,7 @@ source_pin_coordinator <- function(root) {
     expected
   })
   json_write(
-    list(schema_version = 1L, repository = "https://github.com/kyuhank/fisheries-workflow-demo", commit = commit, files = hashes),
+    list(schema_version = 1L, repository = "https://github.com/kyuhank/cpue-workflow-demo", commit = commit, files = hashes),
     file.path(root, "coordinator-origin.json")
   )
   invisible(commit)
@@ -151,7 +151,7 @@ new_sources <- function(root, source_lock = "source-lock.json") {
   sources$manifest_hash <- if (sources$snapshot) file_sha256(source_path(dirname(lock_path), lock$snapshot_manifest)) else NULL
   for (group in names(source_groups)) {
     spec <- lock$repositories[[group]]
-    expected <- paste0("https://github.com/kyuhank/fisheries-workflow-", group, "-demo")
+    expected <- paste0("https://github.com/kyuhank/cpue-workflow-", group)
     if (!setequal(names(spec), c("repository", "commit", "checkout", "jobs")) ||
       !identical(spec$repository, expected) || !grepl("^[a-f0-9]{40}$", spec$commit %||% "") ||
       !identical(unlist(spec$jobs, use.names = FALSE), source_groups[[group]]) ||
@@ -297,7 +297,7 @@ hydrate_sources <- function(root = getwd(), lock = "source-lock.template.json", 
     spec <- template$repositories[[group]]
     pin <- expected[[group]]
     if (!identical(pin$repository, spec$repository) || !identical(pin$commit, spec$commit) || !length(pin$files) ||
-      !identical(spec$repository, paste0("https://github.com/kyuhank/fisheries-workflow-", group, "-demo")) ||
+      !identical(spec$repository, paste0("https://github.com/kyuhank/cpue-workflow-", group)) ||
       !grepl("^[a-f0-9]{40}$", spec$commit %||% "")) {
       stop("Source manifest does not match lock: ", group)
     }
@@ -305,11 +305,11 @@ hydrate_sources <- function(root = getwd(), lock = "source-lock.template.json", 
     dir.create(target, recursive = TRUE)
     if (is.null(local_root)) {
       archive <- file.path(stage, paste0(group, ".tar.gz"))
-      url <- paste0("https://codeload.github.com/kyuhank/fisheries-workflow-", group, "-demo/tar.gz/", spec$commit)
+      url <- paste0("https://codeload.github.com/kyuhank/cpue-workflow-", group, "/tar.gz/", spec$commit)
       status <- utils::download.file(url, archive, mode = "wb", quiet = TRUE, method = "libcurl")
       if (status != 0L || file.info(archive)$size > 4 * 1024^2) stop("Source download failed or exceeds limit")
       entries <- utils::untar(archive, list = TRUE)
-      prefix <- paste0("fisheries-workflow-", group, "-demo-", spec$commit, "/")
+      prefix <- paste0("cpue-workflow-", group, "-", spec$commit, "/")
       if (length(entries) > 2048L || anyDuplicated(entries) || any(!startsWith(entries, prefix))) stop("Invalid source archive layout")
       # Extract only registered files to stdout; archive links are never materialised.
       for (name in names(pin$files)) {

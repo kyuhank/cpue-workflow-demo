@@ -1,5 +1,5 @@
 {
-  "title": "Fisheries workflow: a portable example from data to management trials",
+  "title": "Traceable CPUE Workflow: from longline data to stock assessment and MSE",
   "description": "A teaching workflow that follows public aggregated WCPFC catch and effort data through data checks, CPUE standardisation, stock assessment and management strategy evaluation. An R coordinator runs 22 jobs from pinned analysis repositories in fixed Docker images and keeps a run record for every result. The archive holds the saved example, which opens offline, and the runnable sources. Teaching models only; not stock advice.",
   "upload_type": "software",
   "license": "MIT",
@@ -19,7 +19,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/kyuhank/fisheries-workflow-demo",
+      "identifier": "https://github.com/kyuhank/cpue-workflow-demo",
       "relation": "isSupplementTo",
       "scheme": "url"
     }

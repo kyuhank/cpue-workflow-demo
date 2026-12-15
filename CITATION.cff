@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "Cite the version used in your analysis."
 type: software
-title: "CPUE Trace: a portable fisheries workflow from data to management trials"
-version: 1.13.0
-date-released: 2026-10-22
+title: "Traceable CPUE Workflow: from longline data to stock assessment and MSE"
+version: 1.18.0
+date-released: 2026-12-16
 authors:
   - family-names: Kim
     given-names: Kyuhan
-repository-code: "https://github.com/kyuhank/fisheries-workflow-demo"
-url: "https://kyuhank.github.io/fisheries-workflow-demo/"
+repository-code: "https://github.com/kyuhank/cpue-workflow-demo"
+url: "https://kyuhank.github.io/cpue-workflow-demo/"
 license: MIT

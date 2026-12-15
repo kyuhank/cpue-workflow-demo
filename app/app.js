@@ -2183,7 +2183,7 @@ async function showLiveCheck() {
     const link = (check, text) => {
       const anchor = document.createElement("a");
       anchor.href = /^\d+$/.test(String(check.run_id || "")) ?
-        `https://github.com/${payload.cloud?.repository || "kyuhank/fisheries-workflow-demo"}/actions/runs/${check.run_id}` : "#";
+        `https://github.com/${payload.cloud?.repository || "kyuhank/cpue-workflow-demo"}/actions/runs/${check.run_id}` : "#";
       anchor.target = "_blank";
       anchor.rel = "noopener";
       anchor.textContent = text;
@@ -2200,10 +2200,10 @@ async function showLiveCheck() {
 }
 function offlineArchiveLink() {
   const version = payload.version;
-  const base = location.protocol === "file:" ? "https://kyuhank.github.io/fisheries-workflow-demo/" : "";
+  const base = location.protocol === "file:" ? "https://kyuhank.github.io/cpue-workflow-demo/" : "";
   $("mode-notice-offline").href = version
     ? `${base}downloads/fisheries-workflow-offline-${version}.zip`
-    : "https://github.com/kyuhank/fisheries-workflow-demo/blob/main/OFFLINE.md";
+    : "https://github.com/kyuhank/cpue-workflow-demo/blob/main/OFFLINE.md";
 }
 offlineArchiveLink();
 showLiveCheck();

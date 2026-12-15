@@ -119,12 +119,12 @@ function renderRecord() {
   }
   panel.append(cards);
   const repository = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(source.repository || "")
-    ? source.repository : "https://github.com/kyuhank/fisheries-workflow-demo";
+    ? source.repository : "https://github.com/kyuhank/cpue-workflow-demo";
   const recordedRevision = /^[a-f0-9]{40}$/.test(source.commit || "") &&
       (record.analysis_source?.sha256 || Object.hasOwn(record.code || {}, `jobs/${key}/run.R`)) ? source.commit : null;
   const jobSource = uiElement("a", "record-source",
     recordedRevision ? "Job code & guide ↗" : "Current job code & guide ↗");
-  const jobRepository = recordedRevision ? repository : "https://github.com/kyuhank/fisheries-workflow-demo";
+  const jobRepository = recordedRevision ? repository : "https://github.com/kyuhank/cpue-workflow-demo";
   jobSource.href = `${jobRepository}/tree/${recordedRevision || "main"}/jobs/${encodeURIComponent(key)}`;
   jobSource.target = "_blank";
   jobSource.rel = "noopener noreferrer";

@@ -8,7 +8,7 @@ permissions:
   actions: write
 jobs:
   clean:
-    if: github.repository == 'kyuhank/fisheries-workflow-demo' && github.ref == 'refs/heads/main'
+    if: github.repository == 'kyuhank/cpue-workflow-demo' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:

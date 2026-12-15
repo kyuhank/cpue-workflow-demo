@@ -4,7 +4,7 @@ import json
 import os
 from urllib.request import Request, urlopen
 
-REPO = 'kyuhank/fisheries-workflow-demo'
+REPO = 'kyuhank/cpue-workflow-demo'
 
 
 def api(path, method='GET'):

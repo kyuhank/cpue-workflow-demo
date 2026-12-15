@@ -18,7 +18,7 @@ To run this job, and any jobs it needs, from the repository root:
 make job JOB=assessment_summary
 ```
 
-The code is in [run.R](https://github.com/kyuhank/fisheries-workflow-assessment-demo/blob/7d532c7c4327a8bc601ad36cd6f812540bf57d7f/jobs/assessment_summary/run.R). It takes the `context` passed by the coordinator and uses
+The code is in [run.R](https://github.com/kyuhank/cpue-workflow-assessment/blob/7d532c7c4327a8bc601ad36cd6f812540bf57d7f/jobs/assessment_summary/run.R). It takes the `context` passed by the coordinator and uses
 the repository's shared libraries, so a copied `run.R` does not run on its own.
 See the [job guide](../README.md) for output options.
 
@@ -26,9 +26,9 @@ See the [job guide](../README.md) for output options.
 | --- | --- |
 | `runs/assessment_summary/output.json` | result values |
 | `runs/assessment_summary/report.pdf` | report (Quarto PDF) |
-| `runs/assessment_summary/report.html` | result page, made by the [renderer](https://github.com/kyuhank/fisheries-workflow-assessment-demo/blob/7d532c7c4327a8bc601ad36cd6f812540bf57d7f/R/render.R) |
+| `runs/assessment_summary/report.html` | result page, made by the [renderer](https://github.com/kyuhank/cpue-workflow-assessment/blob/7d532c7c4327a8bc601ad36cd6f812540bf57d7f/R/render.R) |
 | `runs/assessment_summary/record.json` | run record: inputs and the jobs that made them, settings, code and software |
 
 **Used by:** [Assessment report (`assessment_report`)](../assessment_report/README.md).
 
-[Saved report (PDF)](https://kyuhank.github.io/fisheries-workflow-demo/example/assessment_summary/report.pdf) · [HTML](https://kyuhank.github.io/fisheries-workflow-demo/example/assessment_summary/report.html) · [Run record](https://kyuhank.github.io/fisheries-workflow-demo/example/assessment_summary/record.json)
+[Saved report (PDF)](https://kyuhank.github.io/cpue-workflow-demo/example/assessment_summary/report.pdf) · [HTML](https://kyuhank.github.io/cpue-workflow-demo/example/assessment_summary/report.html) · [Run record](https://kyuhank.github.io/cpue-workflow-demo/example/assessment_summary/record.json)
