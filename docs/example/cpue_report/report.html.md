@@ -77,7 +77,7 @@ th { font-weight: 600; color: #243649; border-bottom: 1px solid #8e9ba5; }
 
 
 ```{=html}
-<p class="demo-strip">DEMONSTRATION – not for management use</p><header class="report-head kind-report"><p class="kind">STAGE REPORT · CPUE TEAM TO ASSESSMENT TEAM</p><h1>Albacore longline CPUE indices, 2000–2021</h1><p class="subtitle">A short report for the assessment team</p><dl class="report-meta"><div><dt>Prepared by</dt><dd>CPUE analyst</dd></div><div><dt>Job</dt><dd>CPUE report</dd></div><div><dt>Run</dt><dd>Run 14 (round 1)</dd></div><div><dt>Data</dt><dd>2000–2021</dd></div><div><dt>Date</dt><dd>14 December 2026</dd></div></dl></header>
+<p class="demo-strip">DEMONSTRATION – not for management use</p><header class="report-head kind-report"><p class="kind">STAGE REPORT · CPUE TEAM TO ASSESSMENT TEAM</p><h1>Albacore longline CPUE indices, 2000–2021</h1><p class="subtitle">A short report for the assessment team</p><dl class="report-meta"><div><dt>Prepared by</dt><dd>CPUE analyst</dd></div><div><dt>Job</dt><dd>CPUE report</dd></div><div><dt>Run</dt><dd>Run 14 (round 1)</dd></div><div><dt>Data</dt><dd>2000–2021</dd></div><div><dt>Date</dt><dd>15 December 2026</dd></div></dl></header>
 ```
 
 ```{=html}
@@ -159,7 +159,7 @@ Data: public aggregated WCPFC/SPC statistics; see the record below for sources.
 <footer class="report-record">
 ```
 
-[Saved results](report-data.json) · [Run record](record.json) · [Code 49144407](https://github.com/kyuhank/fisheries-workflow-cpue-demo/commit/491444079d404f1829896b5b73dd239031f0d539) · [Workflow 4f4b2116](https://github.com/kyuhank/fisheries-workflow-demo/commit/4f4b211633a1c86332d36e1ecfd6c693bae8b232) · Image 9dea950a713b.
+[Saved results](report-data.json) · [Run record](record.json) · [Code 4009d908](https://github.com/kyuhank/cpue-workflow-cpue/commit/4009d908f69b7e8fdd4a775c7ca936acd2566a77) · [Workflow 2a2a0b45](https://github.com/kyuhank/cpue-workflow-demo/commit/2a2a0b45f05ca56bd045dc38cecdbe6fb4570902) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [Source 1](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [Source 2](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

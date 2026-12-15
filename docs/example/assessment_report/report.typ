@@ -385,7 +385,7 @@
 #v(4pt)
 #line(length: 100%, stroke: 1.5pt + rgb("#1f3a5f"))
 #v(-4pt)
-#grid(columns: (1fr, 1fr, 1fr, 1fr, 1fr), column-gutter: 8pt, [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Prepared by") \ #text(size: 9pt, "Assessment analyst")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Job") \ #text(size: 9pt, "Assessment report")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Run") \ #text(size: 9pt, "Run 17 (round 1)")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Data") \ #text(size: 9pt, "2000–2021")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Date") \ #text(size: 9pt, "14 December 2026")])
+#grid(columns: (1fr, 1fr, 1fr, 1fr, 1fr), column-gutter: 8pt, [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Prepared by") \ #text(size: 9pt, "Assessment analyst")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Job") \ #text(size: 9pt, "Assessment report")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Run") \ #text(size: 9pt, "Run 17 (round 1)")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Data") \ #text(size: 9pt, "2000–2021")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Date") \ #text(size: 9pt, "15 December 2026")])
 #v(-4pt)
 #line(length: 100%, stroke: 0.5pt + rgb("#1f3a5f"))
 #v(4pt)
@@ -441,7 +441,7 @@ Data: public aggregated WCPFC/SPC statistics; see the record below for sources.
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/fisheries-workflow-assessment-demo/commit/7d532c7c4327a8bc601ad36cd6f812540bf57d7f")[Code 7d532c7c] · #link("https://github.com/kyuhank/fisheries-workflow-demo/commit/4f4b211633a1c86332d36e1ecfd6c693bae8b232")[Workflow 4f4b2116] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-assessment/commit/f878209606680a10b701a0d6d734a15866deb199")[Code f8782096] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/2a2a0b45f05ca56bd045dc38cecdbe6fb4570902")[Workflow 2a2a0b45] · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[Source 1] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[Source 2].
 
