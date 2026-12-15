@@ -1,9 +1,9 @@
 name: Check calculations
 on:
   push:
-    paths: ['R/**', 'scripts/**', 'tests-r/**', 'source-lock.template.json', 'source-files.sha256.json', 'runtime-overrides.json', 'Makefile', 'jobs/**', 'workflow/**', 'cloud/**', 'supabase/functions/**', 'data/**', 'tests/**', 'build-info.json', '.github/workflows/check.yml']
+    paths: ['R/**', 'scripts/**', 'tests-r/**', 'source-lock.template.json', 'source-files.sha256.json', 'runtime-overrides.json', 'Makefile', 'jobs/**', 'workflow/**', 'cloud/**', 'supabase/functions/**', 'data/**', 'tests/**', 'docs/example/**', 'build-info.json', '.github/workflows/check.yml']
   pull_request:
-    paths: ['R/**', 'scripts/**', 'tests-r/**', 'source-lock.template.json', 'source-files.sha256.json', 'runtime-overrides.json', 'Makefile', 'jobs/**', 'workflow/**', 'cloud/**', 'supabase/functions/**', 'data/**', 'tests/**', 'build-info.json', '.github/workflows/check.yml']
+    paths: ['R/**', 'scripts/**', 'tests-r/**', 'source-lock.template.json', 'source-files.sha256.json', 'runtime-overrides.json', 'Makefile', 'jobs/**', 'workflow/**', 'cloud/**', 'supabase/functions/**', 'data/**', 'tests/**', 'docs/example/**', 'build-info.json', '.github/workflows/check.yml']
   workflow_dispatch:
 permissions:
   contents: read
