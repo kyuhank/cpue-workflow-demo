@@ -172,9 +172,8 @@ with `run-on-cluster.sh`:
 #!/bin/sh
 set -e
 unzip -q fisheries-workflow-offline.zip -d workflow
-mkdir -p hostlib
-Rscript --vanilla -e 'options(HTTPUserAgent = sprintf("R/%s R (%s)", getRversion(), paste(getRversion(), R.version["platform"], R.version["arch"], R.version["os"])))' \
-  -e 'install.packages(c("DBI", "RSQLite"), lib = "hostlib", repos = Sys.getenv("CRAN"))'
+[ -d hostlib/RSQLite ] || Rscript --vanilla -e 'options(HTTPUserAgent = sprintf("R/%s R (%s)", getRversion(), paste(getRversion(), R.version["platform"], R.version["arch"], R.version["os"])))' \
+  -e 'dir.create("hostlib"); install.packages(c("DBI", "RSQLite"), lib = "hostlib", repos = Sys.getenv("CRAN"))'
 export R_LIBS_USER="$PWD/hostlib" PAPER_OFFLINE_OUTPUT="$PWD/offline-runs"
 status=0
 make -C workflow reproduce || status=$?
@@ -182,7 +181,9 @@ tar czf offline-runs.tar.gz offline-runs
 exit $status
 ```
 
-`CRAN` is set in the image to a dated package snapshot. From a source checkout
+`CRAN` is set in the image to a dated package snapshot. If batch jobs cannot
+reach it, install the two packages once into `hostlib/` inside the same image on
+a computer that can, and transfer that folder with the job. From a source checkout
 with hydrated sources, the equivalent run is
 `Rscript --vanilla scripts/run-workflow.R run --runtime process --output runs`.
 
