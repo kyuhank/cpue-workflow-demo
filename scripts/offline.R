@@ -28,7 +28,12 @@ offline_catalogue <- function(root) {
   }
   value
 }
-offline_image <- function(image) runtime_image(image$image_id, image$platform, pull = "never", preserved = image)
+# In process mode the coordinator already runs inside one image; every preserved
+# image must be the one this batch job declares, and its bytes are not checked here.
+offline_image <- function(image) {
+  if (identical(runtime_mode(), "process")) return(runtime_declared_image(image))
+  runtime_image(image$image_id, image$platform, pull = "never", preserved = image)
+}
 offline_archives <- function(root, directory, mode) {
   catalogue <- offline_catalogue(root)
   dir.create(directory, recursive = TRUE, showWarnings = FALSE)
@@ -198,6 +203,7 @@ offline_main <- function(args = commandArgs(trailingOnly = TRUE)) {
   args <- args[-1L]
   release_manifest(root)
   if (command %in% c("archive-save", "archive-load", "archive-verify")) {
+    if (identical(runtime_mode(), "process")) stop("Image archives require Docker; run them without PAPER_RUNTIME=process")
     if (length(args) != 1L) stop("Supply the runtime archive directory")
     offline_archives(root, args[[1L]], sub("^archive-", "", command))
     return(invisible(NULL))

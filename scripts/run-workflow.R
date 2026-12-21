@@ -13,7 +13,7 @@ if (length(args) && identical(args[[1L]], command)) args <- args[-1L]
 options_cli <- list(
   output = "runs", start = "submission", scope = "workflow", source_lock = "source-lock.json",
   settings = NULL, bundle = NULL, reference = "reference", offline = FALSE, local_root = NULL,
-  max_workers = 4L, tolerance = 1e-8, local = FALSE
+  max_workers = 4L, tolerance = 1e-8, local = FALSE, runtime = NULL
 )
 while (length(args)) {
   flag <- args[[1L]]
@@ -36,6 +36,10 @@ if (command == "hydrate") {
   quit(status = 0L)
 }
 if (!command %in% c("run", "plan", "bundle", "compare")) stop("Choose run, plan, bundle, compare or hydrate")
+# --runtime process runs each job as a child process inside the image this coordinator
+# already runs in (see OFFLINE.md); the default remains one Docker container per job.
+if (!is.null(options_cli$runtime)) Sys.setenv(PAPER_RUNTIME = options_cli$runtime)
+if (exists("runtime_mode", mode = "function")) runtime_mode()
 settings <- if (is.null(options_cli$settings)) list() else json_read(options_cli$settings)
 if (isTRUE(options_cli$offline)) Sys.setenv(PAPER_OFFLINE = "1")
 execution <- list(max_workers = as.integer(options_cli$max_workers), offline = isTRUE(options_cli$offline), local = isTRUE(options_cli$local))

@@ -90,7 +90,123 @@ runtime_binding <- function(job, sources) {
   list(entry = entry, origin = origin)
 }
 
+# PAPER_RUNTIME selects how each job's Make target runs. "docker" (the default)
+# starts one container per target from the recorded image. "process" is for a
+# coordinator that already runs inside that image, for example a batch job on a
+# cluster whose scheduler starts the container: each target then runs as a child
+# process under the same contract, without container isolation.
+runtime_mode <- function() {
+  mode <- Sys.getenv("PAPER_RUNTIME", "docker")
+  if (!mode %in% c("docker", "process")) stop("PAPER_RUNTIME must be docker or process")
+  mode
+}
+
+# The image this batch job declares it runs in. A scheduler's own record of the
+# image, when one is readable (HTCondor's job ad), must agree with it.
+runtime_declared_image <- function(entry) {
+  declared <- Sys.getenv("PAPER_RUNTIME_DECLARED_IMAGE")
+  if (!grepl("^[A-Za-z0-9][A-Za-z0-9._:/-]*@sha256:[a-f0-9]{64}$", declared)) {
+    stop("The process runtime requires PAPER_RUNTIME_DECLARED_IMAGE: the registry digest of the image this job runs in")
+  }
+  if (!identical(declared, entry$image)) {
+    stop("This batch job declares image ", declared, " but the job requires ", entry$image)
+  }
+  if (!identical(entry$platform, "linux/amd64") || !identical(R.version$arch, "x86_64") || !identical(R.version$os, "linux-gnu")) {
+    stop("The supplied workflow images require linux/amd64")
+  }
+  markers <- getOption("workflow.container_markers", c("/.dockerenv", "/run/.containerenv"))
+  if (!any(file.exists(markers))) stop("The process runtime must run inside the declared container image")
+  declared_by <- "environment"
+  ad <- Sys.getenv("_CONDOR_JOB_AD")
+  if (nzchar(ad) && file.exists(ad)) {
+    lines <- readLines(ad, warn = FALSE)
+    found <- sub('^(DockerImage|ContainerImage) *= *"(.*)"$', "\\2", grep('^(DockerImage|ContainerImage) *= *"', lines, value = TRUE))
+    if (length(found)) {
+      if (!all(found == declared)) stop("The scheduler records image ", found[[1L]], " but the batch job declares ", declared)
+      declared_by <- "environment and scheduler job ad"
+    }
+  }
+  list(
+    image = declared, image_kind = "declared", platform = entry$platform, execution = "process",
+    image_verification = "declared-not-verified", declared_by = declared_by
+  )
+}
+
+# Record fields that differ between the two modes; all other fields are shared.
+# Docker identifies the image bytes; a process run records the declared image only.
+runtime_execution_fields <- list(
+  receipt = list(docker = c("container_id", "docker_status", "image_id", "rootfs_diff_ids"), process = c("execution", "image_verification", "declared_by", "timed_out")),
+  runtime = list(docker = c("image_id", "rootfs_diff_ids"), process = c("execution", "image_verification")),
+  software = list(docker = c("image_id", "rootfs_diff_ids"), process = c("execution", "image_verification", "declared_by")),
+  execution = list(docker = "image_id", process = c("runtime", "image_verification")),
+  calculation = list(docker = c("container_id", "image_id"), process = c("execution", "image", "image_verification")),
+  report_rendering = list(docker = "container", process = "process")
+)
+
+# Hashes of every file under a component checkout, to detect writes by a job.
+runtime_tree <- function(root) {
+  names <- sort(list.files(root, recursive = TRUE, all.files = TRUE, no.. = TRUE), method = "radix")
+  stats::setNames(vapply(file.path(root, names), file_sha256, character(1), USE.NAMES = FALSE), names)
+}
+
+runtime_launch_process <- function(root, folder, job, identity, target, timeout) {
+  scratch <- tempfile(paste0("job-", target, "-"))
+  dir.create(scratch, mode = "0700")
+  on.exit(unlink(scratch, recursive = TRUE, force = TRUE), add = TRUE)
+  for (name in c("tmp", "cache", "data", "config", "home")) dir.create(file.path(scratch, name))
+  # Pass a fixed environment, as a container would: no host R library or profile paths.
+  passed <- Sys.getenv(c("PATH", "LANG", "TZ", "R_HOME"), unset = NA)
+  passed <- passed[!is.na(passed)]
+  variables <- c(
+    paste0(names(passed), "=", passed), paste0("HOME=", file.path(scratch, "home")), paste0("TMPDIR=", file.path(scratch, "tmp")),
+    paste0("XDG_CACHE_HOME=", file.path(scratch, "cache")), paste0("XDG_DATA_HOME=", file.path(scratch, "data")),
+    paste0("XDG_CONFIG_HOME=", file.path(scratch, "config")),
+    paste0("PAPER_RUNTIME_IMAGE=", identity$image), paste0("PAPER_RUNTIME_IMAGE_URL=", identity$package_url),
+    "OMP_NUM_THREADS=1"
+  )
+  before <- runtime_tree(root)
+  active <- file.path(folder, paste0("active-process-", target, ".json"))
+  json_write(list(job = job, image = identity$image, output = value_sha256(folder)), active)
+  on.exit(unlink(active), add = TRUE)
+  started <- Sys.time()
+  result <- runtime_process("timeout", c(
+    "--kill-after=10", as.character(timeout), "env", "-i", "-C", root, variables,
+    "make", "--no-print-directory", "--silent", target, paste0("JOB=", job),
+    paste0("CONTEXT=", file.path(folder, "context.json")), paste0("OUT=", folder), paste0("REPORT_DIR=", folder)
+  ), timeout = timeout + 30)
+  stopped <- Sys.time()
+  if (!identical(runtime_tree(root), before)) stop("Job ", job, " changed its read-only source in Make target ", target)
+  receipt <- list(
+    job = job, target = target, execution = "process", image = identity$image,
+    image_kind = identity$image_kind, image_verification = identity$image_verification,
+    declared_by = identity$declared_by, platform = identity$platform,
+    command = c("make", target, paste0("JOB=", job)),
+    started_at = format(started, "%Y-%m-%dT%H:%M:%OS3Z", tz = "UTC"),
+    finished_at = format(stopped, "%Y-%m-%dT%H:%M:%OS3Z", tz = "UTC"),
+    exit_code = result$status, running = FALSE, timed_out = result$status %in% c(124L, 137L)
+  )
+  json_write(receipt, file.path(folder, paste0("process-", target, ".json")))
+  writeLines(result$stdout, file.path(folder, paste0(target, ".stdout")))
+  writeLines(result$stderr, file.path(folder, paste0(target, ".stderr")))
+  if (result$status != 0L) {
+    stop("Job ", job, " failed in Make target ", target, if (receipt$timed_out) " (time limit)", ": ", substr(result$stderr, 1L, 2000L))
+  }
+  list(stdout = result$stdout, receipt = receipt)
+}
+
+# Receipt file of one Make target, as named in result artifacts.
+runtime_receipt <- function(target, identity) {
+  paste0(if (identical(identity$execution, "process")) "process-" else "container-", target, ".json")
+}
+
 runtime_launch <- function(root, folder, job, identity, target, timeout = 180) {
+  if (identical(identity$execution, "process")) {
+    root <- normalizePath(root, mustWork = TRUE)
+    dir.create(folder, recursive = TRUE, showWarnings = FALSE)
+    folder <- normalizePath(folder, mustWork = TRUE)
+    if (!job %in% source_groups[[source_group(job)]] || !target %in% c("inside-job", "render", "info")) stop("Invalid Make target")
+    return(runtime_launch_process(root, folder, job, identity, target, timeout))
+  }
   root <- normalizePath(root, mustWork = TRUE)
   dir.create(folder, recursive = TRUE, showWarnings = FALSE)
   folder <- normalizePath(folder, mustWork = TRUE)
@@ -187,7 +303,8 @@ runtime_prepare <- function(job, sources, output) {
     if (length(matches) != 1L) stop("Runtime catalogue must identify exactly one preserved image")
     preserved <- matches[[1L]]
   }
-  pull <- if (offline) "never" else Sys.getenv("PAPER_DOCKER_PULL", "missing")
+  mode <- runtime_mode()
+  pull <- if (mode == "process") "none" else if (offline) "never" else Sys.getenv("PAPER_DOCKER_PULL", "missing")
   # Only an explicit component-wide inventory can serve another declared job.
   # Image bindings, source pins, probe code and preserved-image checks stay distinct.
   probe_files <- c("Makefile", "R/adapter.R", "scripts/info.R", "SOURCE.json")
@@ -197,14 +314,15 @@ runtime_prepare <- function(job, sources, output) {
     source = origin[c("group", "repository", "commit")],
     files = sources$files[[origin$group]],
     probe = setNames(lapply(probe_files, function(name) file_sha256(file.path(origin$root, name))), probe_files),
-    offline = offline, pull = pull, preserved = preserved
+    offline = offline, pull = pull, preserved = preserved,
+    execution = if (mode == "process") list(mode = mode, declared = Sys.getenv("PAPER_RUNTIME_DECLARED_IMAGE"))
   ))
   if (exists(probe_key, envir = .runtime_cache, inherits = FALSE)) {
     value <- get(probe_key, envir = .runtime_cache, inherits = FALSE)
     value$root <- origin$root
     return(value)
   }
-  identity <- c(runtime_image(
+  identity <- c(if (mode == "process") runtime_declared_image(entry) else runtime_image(
     entry$image, entry$platform,
     pull, preserved
   ), list(package_url = entry$package_url))
@@ -216,10 +334,11 @@ runtime_prepare <- function(job, sources, output) {
     stop("Runtime did not confirm its declared component environment inventory")
   }
   descriptor <- c(identity, list(entrypoint = "Makefile:inside-job", rendering_entrypoint = "Makefile:render"))
-  software <- c(native, list(
+  # A process run has no image config ID or layers; those fields are left out, not null.
+  software <- c(native, Filter(Negate(is.null), list(
     container = identity$image, image_id = identity$image_id,
     image_kind = identity$image_kind, platform = identity$platform, rootfs_diff_ids = identity$rootfs_diff_ids
-  ))
+  )), identity[intersect(c("execution", "image_verification", "declared_by"), names(identity))])
   value <- list(
     descriptor = descriptor, software = software, root = binding$origin$root,
     source = binding$origin[c("repository", "commit")]
@@ -258,14 +377,20 @@ runtime_render <- function(job, result, record, folder, runtime, sources) {
   close(con)
   if (!identical(header, "%PDF-")) stop("Quarto did not produce a PDF: ", job$key)
   rendering$runtime <- runtime$descriptor
-  rendering$container <- launch$receipt
-  rendering$artifacts <- unique(c(unlist(rendering$artifacts, use.names = FALSE), "rendering.json", "container-inside-job.json", "container-render.json"))
+  if (identical(runtime$descriptor$execution, "process")) rendering$process <- launch$receipt else rendering$container <- launch$receipt
+  receipts <- vapply(c("inside-job", "render"), runtime_receipt, character(1), identity = runtime$descriptor, USE.NAMES = FALSE)
+  rendering$artifacts <- unique(c(unlist(rendering$artifacts, use.names = FALSE), "rendering.json", receipts))
   for (name in rendering$artifacts) if (!file.exists(file.path(folder, name))) stop("Missing result artifact: ", name)
   rendering
 }
 
 runtime_cancel <- function(job, folder, runtime) {
   folder <- normalizePath(folder, mustWork = TRUE)
+  # A child process ends with its worker or at its time limit; only the marker is left.
+  if (identical(runtime$descriptor$execution, "process")) {
+    unlink(file.path(folder, paste0("active-process-", c("inside-job", "render"), ".json")))
+    return(invisible(NULL))
+  }
   for (target in c("inside-job", "render")) {
     active <- file.path(folder, paste0("active-container-", target, ".json"))
     if (!file.exists(active)) next

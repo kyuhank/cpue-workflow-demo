@@ -46,7 +46,7 @@ workflow_runtime <- function(workflow, key) {
 }
 workflow_runtime_material <- function(runtime) {
   descriptor <- runtime$descriptor %||% runtime
-  fields <- c("image", "image_id", "platform", "rootfs_diff_ids", "package_url", "entrypoint")
+  fields <- c("image", "image_id", "platform", "rootfs_diff_ids", "package_url", "entrypoint", "execution", "image_verification")
   list(descriptor = descriptor[intersect(fields, names(descriptor))], software = runtime$software)
 }
 workflow_host_software <- function() {
@@ -263,7 +263,7 @@ workflow_record <- function(workflow, key, result, run_id, folder, runtime) {
     owner = workflow$config$jobs[[key]]$owner, run_id = run_id,
     signature = workflow_signature(workflow, key), settings = workflow_job_settings(workflow, key), snapshot = workflow$settings$last_year,
     code = code, code_sources = origins, analysis_source = source_origin(workflow$sources, key),
-    software = runtime$software, coordinator_software = workflow_host_software(), runtime = (runtime$descriptor %||% runtime)[intersect(c("image", "image_id", "platform", "rootfs_diff_ids", "package_url", "repository", "commit", "entrypoint"), names(runtime$descriptor %||% runtime))], outputs = outputs,
+    software = runtime$software, coordinator_software = workflow_host_software(), runtime = (runtime$descriptor %||% runtime)[intersect(c("image", "image_id", "platform", "rootfs_diff_ids", "package_url", "repository", "commit", "entrypoint", "execution", "image_verification"), names(runtime$descriptor %||% runtime))], outputs = outputs,
     log = as.list(c(messages, paste0(workflow$config$jobs[[key]]$title, " complete."))), inputs = inputs,
     data_files = input_files(workflow), source = source_coordinator(workflow$sources)
   )
@@ -273,12 +273,19 @@ workflow_record <- function(workflow, key, result, run_id, folder, runtime) {
     record$execution$container <- runtime$software$container
     record$execution$image_id <- runtime$software$image_id
   }
-  calculation_path <- file.path(folder, "container-inside-job.json")
+  # A process-mode job ran inside the batch job's declared image; its receipt says so.
+  process <- identical(runtime$software$execution, "process")
+  if (process) {
+    record$execution$runtime <- "process"
+    record$execution$image_verification <- runtime$software$image_verification
+  }
+  calculation_path <- file.path(folder, if (process) "process-inside-job.json" else "container-inside-job.json")
   if (file.exists(calculation_path)) {
     calculation <- json_read(calculation_path)
     if (!identical(calculation$job, key) || calculation$exit_code != 0L ||
       !identical(calculation$running, FALSE) ||
-      !identical(calculation$image_id, runtime$software$image_id)) {
+      !identical(calculation$image_id, runtime$software$image_id) ||
+      (process && (!identical(calculation$execution, "process") || !identical(calculation$image, runtime$software$container)))) {
       stop("Calculation receipt differs from the completed job: ", key)
     }
     response_path <- file.path(folder, "response.json")
@@ -286,7 +293,11 @@ workflow_record <- function(workflow, key, result, run_id, folder, runtime) {
     # Its earlier successful receipt does not establish the corrected result.
     if (file.exists(response_path) &&
       identical(json_encode(json_read(response_path)$result), json_encode(result))) {
-      record$execution$calculation <- calculation[c("container_id", "image_id", "exit_code", "started_at", "finished_at")]
+      record$execution$calculation <- calculation[if (process) {
+        c("execution", "image", "image_verification", "exit_code", "started_at", "finished_at")
+      } else {
+        c("container_id", "image_id", "exit_code", "started_at", "finished_at")
+      }]
     }
   }
   source <- input_source(workflow)
