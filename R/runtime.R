@@ -139,17 +139,18 @@ runtime_declared_image <- function(entry) {
 
 # Process mode cannot mount sources read-only. Before and after every target, each
 # component checkout the run uses must hold exactly its pinned files and bytes
-# (Git metadata aside), so a job's write fails every later launch, as in Docker.
+# (Git metadata aside in a Git checkout), so a job's write fails every later launch, as in Docker.
 runtime_pins <- function(sources) {
   lapply(names(sources$repositories), function(group) {
-    list(group = group, root = sources$repositories[[group]]$root, files = sources$files[[group]])
+    list(group = group, root = sources$repositories[[group]]$root, files = sources$files[[group]], git = !isTRUE(sources$snapshot))
   })
 }
-runtime_check_pins <- function(pins, job, target) {
+runtime_check_pins <- function(pins, job, target, phase) {
   problems <- character()
   for (pin in pins) {
     present <- list.files(pin$root, recursive = TRUE, all.files = TRUE, no.. = TRUE)
-    present <- present[!grepl("^\\.git(/|$)", present)]
+    # Only a Git checkout has Git metadata; in a snapshot a .git entry is an added file.
+    if (isTRUE(pin$git)) present <- present[!grepl("^\\.git(/|$)", present)]
     expected <- names(pin$files)
     extra <- setdiff(present, expected)
     missing <- setdiff(expected, present)
@@ -159,7 +160,7 @@ runtime_check_pins <- function(pins, job, target) {
       if (length(changed)) paste0(pin$group, "/", unlist(changed), " (changed)"))
   }
   if (length(problems)) {
-    stop("Component sources differ from their pins ", target, " Make target ", job, ": ", paste(utils::head(problems, 10L), collapse = ", "),
+    stop("Component sources differ from their pins ", phase, " Make target ", target, " of job ", job, ": ", paste(utils::head(problems, 10L), collapse = ", "),
       if (length(problems) > 10L) paste0(" and ", length(problems) - 10L, " more"))
   }
   invisible(TRUE)
@@ -187,7 +188,11 @@ runtime_stop_group <- function(group_file) {
 # Variables a target receives in process mode, besides the fixed ones below. Other
 # image variables (for example MAKEFLAGS, CRAN, PYTHON*) are not passed: inside the
 # coordinator they cannot be told apart from the batch job's or a parent make's.
-runtime_process_passed <- c("PATH", "LANG", "LC_ALL", "TZ", "R_HOME", "R_VERSION", "OPENBLAS_NUM_THREADS")
+# Thread counts are part of the contract, never passed through: a scheduler sets them
+# to the slot's cores (HTCondor's STARTER_NUM_THREADS_ENV_VARS), while each Docker
+# target gets one OpenMP and one OpenBLAS thread and no other thread variables.
+runtime_process_passed <- c("PATH", "LANG", "LC_ALL", "TZ", "R_HOME", "R_VERSION")
+runtime_process_threads <- c("OMP_NUM_THREADS=1", "OPENBLAS_NUM_THREADS=1")
 
 runtime_launch_process <- function(root, folder, job, identity, target, timeout, pins) {
   if (!is.list(pins) || !length(pins)) stop("The process runtime requires the pinned component sources")
@@ -203,13 +208,15 @@ runtime_launch_process <- function(root, folder, job, identity, target, timeout,
     paste0("XDG_CACHE_HOME=", file.path(scratch, "cache")), paste0("XDG_DATA_HOME=", file.path(scratch, "data")),
     paste0("XDG_CONFIG_HOME=", file.path(scratch, "config")),
     paste0("PAPER_RUNTIME_IMAGE=", identity$image), paste0("PAPER_RUNTIME_IMAGE_URL=", identity$package_url),
-    "OMP_NUM_THREADS=1"
+    runtime_process_threads
   )
   # A receipt of the other mode (for example seeded from saved results) does not describe this run.
   unlink(file.path(folder, paste0("container-", target, ".json")))
-  runtime_check_pins(pins, job, paste("before"))
+  runtime_check_pins(pins, job, target, "before")
   active <- file.path(folder, paste0("active-process-", target, ".json"))
   group <- file.path(folder, paste0("active-process-", target, ".pid"))
+  # A group file left by an earlier target that ended without unwinding names no process of this one.
+  unlink(group)
   json_write(list(job = job, image = identity$image, output = value_sha256(folder), group_file = basename(group)), active)
   # Leaving early (an error or a signal to the worker) must not leave the target running.
   on.exit({
@@ -237,7 +244,7 @@ runtime_launch_process <- function(root, folder, job, identity, target, timeout,
   json_write(receipt, file.path(folder, paste0("process-", target, ".json")))
   writeLines(result$stdout, file.path(folder, paste0(target, ".stdout")))
   writeLines(result$stderr, file.path(folder, paste0(target, ".stderr")))
-  runtime_check_pins(pins, job, "after")
+  runtime_check_pins(pins, job, target, "after")
   if (result$status != 0L) {
     stop("Job ", job, " failed in Make target ", target, if (receipt$timed_out) " (time limit)", ": ", substr(result$stderr, 1L, 2000L))
   }

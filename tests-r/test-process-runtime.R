@@ -1,6 +1,10 @@
 #!/usr/bin/env Rscript
 # The process runtime: explicit selection, declared-image checks and the same Make
 # contract as a container. Runs a small fixture component; no Docker execution.
+if (!identical(Sys.info()[["sysname"]], "Linux") || !identical(R.version$arch, "x86_64")) {
+  cat("Process runtime tests skipped: they need a Linux x86_64 host (setsid, /proc, the image platform).\n")
+  quit(status = 0L)
+}
 script <- sub("^--file=", "", commandArgs()[startsWith(commandArgs(), "--file=")][[1L]])
 root <- normalizePath(file.path(dirname(script), ".."), mustWork = TRUE)
 source(file.path(root, "R/sources.R"))
@@ -21,10 +25,11 @@ failure <- function(expression, pattern) {
 image <- function(letter) paste0("example/runtime@sha256:", strrep(letter, 64L))
 declared <- image("a")
 entry <- list(image = declared, platform = "linux/amd64", package_url = "https://example.org/runtime")
-saved_env <- Sys.getenv(c("PAPER_RUNTIME", "PAPER_RUNTIME_DECLARED_IMAGE", "PAPER_OFFLINE", "_CONDOR_JOB_AD", "R_LIBS_USER"), unset = NA)
+threads <- c("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_THREAD_LIMIT")
+saved_env <- Sys.getenv(c("PAPER_RUNTIME", "PAPER_RUNTIME_DECLARED_IMAGE", "PAPER_OFFLINE", "PAPER_DOCKER_PULL", "_CONDOR_JOB_AD", "R_LIBS_USER", threads), unset = NA)
 restore_env <- function() for (name in names(saved_env)) if (is.na(saved_env[[name]])) Sys.unsetenv(name) else do.call(Sys.setenv, as.list(saved_env[name]))
 Sys.setenv(PAPER_OFFLINE = "0")
-Sys.unsetenv(c("PAPER_RUNTIME", "PAPER_RUNTIME_DECLARED_IMAGE", "_CONDOR_JOB_AD"))
+Sys.unsetenv(c("PAPER_RUNTIME", "PAPER_RUNTIME_DECLARED_IMAGE", "PAPER_DOCKER_PULL", "_CONDOR_JOB_AD"))
 
 # Docker mode is unchanged by this runtime: probe key, descriptor, software, the
 # signature material and the rendering record hash as before process mode existed
@@ -171,8 +176,8 @@ stopifnot(identical(prepare()$descriptor$declared_by, "environment and scheduler
 writeLines(c('Cmd = "/bin/sh"', paste0('DockerImage = "', declared, '"')), ad)
 stopifnot(!dir.exists(file.path(fixture, "runs", "cpue_a")))
 
-# Calculation and rendering follow the container contract.
-Sys.setenv(R_LIBS_USER = file.path(fixture, "host-library"))
+# Calculation and rendering follow the container contract, whatever the scheduler sets.
+Sys.setenv(R_LIBS_USER = file.path(fixture, "host-library"), OMP_NUM_THREADS = "4", OPENBLAS_NUM_THREADS = "4", MKL_NUM_THREADS = "4", OMP_THREAD_LIMIT = "4")
 runtime <- prepare()
 stopifnot(
   identical(runtime$descriptor$execution, "process"), identical(runtime$descriptor$image, declared),
@@ -200,11 +205,17 @@ stopifnot(
 # The exact environment of a target: the documented pass-through variables present here,
 # the fixed contract variables, the component's exported Make variables, and what make
 # and the shell add themselves.
-child <- sub("=.*$", "", grep("^[A-Za-z_][A-Za-z0-9_]*=", readLines(file.path(folder, "child-env.txt"), warn = FALSE), value = TRUE))
+lines <- grep("^[A-Za-z_][A-Za-z0-9_]*=", readLines(file.path(folder, "child-env.txt"), warn = FALSE), value = TRUE)
+child <- sub("=.*$", "", lines)
+values <- stats::setNames(sub("^[^=]*=", "", lines), child)
+stopifnot(
+  identical(values[["OMP_NUM_THREADS"]], "1"), identical(values[["OPENBLAS_NUM_THREADS"]], "1"),
+  !any(c("MKL_NUM_THREADS", "OMP_THREAD_LIMIT") %in% child)
+)
 expected <- c(
   intersect(runtime_process_passed, names(Sys.getenv())),
   "HOME", "TMPDIR", "XDG_CACHE_HOME", "XDG_DATA_HOME", "XDG_CONFIG_HOME", "PAPER_RUNTIME_IMAGE", "PAPER_RUNTIME_IMAGE_URL",
-  "OMP_NUM_THREADS", "JOB", "CONTEXT", "OUT", "REPORT_DIR"
+  "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "JOB", "CONTEXT", "OUT", "REPORT_DIR"
 )
 added <- c("MAKEFLAGS", "MAKELEVEL", "MFLAGS", "MAKEOVERRIDES", "MAKE_TERMOUT", "MAKE_TERMERR", "PWD", "OLDPWD", "SHLVL", "_")
 if (!all(expected %in% child) || length(setdiff(child, c(expected, added)))) stop("Unexpected target environment: ", paste(setdiff(child, c(expected, added)), collapse = " "), " missing: ", paste(setdiff(expected, child), collapse = " "))
@@ -249,8 +260,17 @@ json_write(list(key = "cpue_a", x = 1, cache = TRUE), file.path(folder, "context
 failure(runtime_launch(component, folder, "cpue_a", runtime$descriptor, "inside-job", 30, runtime$pins), "cpue/cache.txt (added)")
 stopifnot(file.exists(file.path(folder, "process-inside-job.json")), file.exists(file.path(folder, "inside-job.stderr")))
 json_write(list(key = "cpue_a", x = 1, cache = TRUE), file.path(folder, "context.json"))
-failure(runtime_launch(component, folder, "cpue_a", runtime$descriptor, "inside-job", 30, runtime$pins), "cpue/cache.txt (added)")
+failure(runtime_launch(component, folder, "cpue_a", runtime$descriptor, "inside-job", 30, runtime$pins), "before Make target inside-job of job cpue_a: cpue/cache.txt (added)")
 unlink(file.path(component, "cache.txt"))
+# Git metadata is exempt only in a Git checkout; in a snapshot it is an added file.
+dir.create(file.path(component, ".git"))
+writeLines("ref", file.path(component, ".git", "HEAD"))
+sources$snapshot <- TRUE
+failure(runtime_check_pins(runtime_pins(sources), "cpue_a", "inside-job", "before"), "cpue/.git/HEAD (added)")
+sources$snapshot <- FALSE
+stopifnot(isTRUE(runtime_check_pins(runtime_pins(sources), "cpue_a", "inside-job", "before")))
+unlink(file.path(component, ".git"), recursive = TRUE)
+sources$snapshot <- NULL
 json_write(list(key = "cpue_a", x = 1, write_source = TRUE), file.path(folder, "context.json"))
 failure(runtime_launch(component, folder, "cpue_a", runtime$descriptor, "inside-job", 30, runtime$pins), "cpue/R/adapter.R (changed)")
 writeLines('runtime_info_scope <- "component_environment"', file.path(component, "R/adapter.R"))
@@ -259,6 +279,25 @@ failure(runtime_launch(component, folder, "cpue_a", runtime$descriptor, "inside-
 writeLines("# other component", file.path(other, "R/assessment.R"))
 failure(runtime_launch(component, folder, "cpue_a", runtime$descriptor, "inside-job", 30, NULL), "requires the pinned component sources")
 failure(runtime_launch(component, folder, "cpue_a", runtime$descriptor, "unknown", 30, runtime$pins), "Invalid Make target")
+
+# A stale group file never points a launch at another process group.
+bystander <- file.path(fixture, "bystander.pid")
+system2("setsid", c("sh", "-c", shQuote('echo $$ > "$0" && exec timeout 60 sleep 60'), bystander), wait = FALSE)
+for (i in 1:100) if (file.exists(bystander) && length(readLines(bystander, warn = FALSE))) break else Sys.sleep(0.05)
+other_group <- as.integer(readLines(bystander, warn = FALSE))
+writeLines(as.character(other_group), file.path(folder, "active-process-inside-job.pid"))
+json_write(list(key = "cpue_a", x = 1), file.path(folder, "context.json"))
+invisible(runtime_launch(component, folder, "cpue_a", runtime$descriptor, "inside-job", 30, runtime$pins))
+stopifnot(file.exists(file.path("/proc", other_group)), !file.exists(file.path(folder, "active-process-inside-job.pid")))
+system2("sh", c("-c", shQuote(paste("kill -s KILL --", -other_group))))
+
+# A process-mode result is refused clearly by every bundle or site build.
+bundled <- new.env(parent = emptyenv())
+bundled$records <- list(cpue_a = list(
+  runtime = workflow_runtime_material(runtime)$descriptor, software = runtime$software, run_id = "Run 01 (round 1)",
+  report_rendering = list(runtime = runtime$descriptor)
+))
+failure(workflow_runtime_catalogue(bundled), "process-mode result cannot be bundled")
 
 # Time limit.
 started <- proc.time()[["elapsed"]]

@@ -523,6 +523,10 @@ workflow_runtime_catalogue <- function(workflow) {
       image = software$container, image_id = software$image_id,
       platform = software$platform, rootfs_diff_ids = software$rootfs_diff_ids
     )
+    # A process-mode result names only its declared image; a release needs image config and layers.
+    if (identical(descriptor$execution, "process") || identical(software$execution, "process")) {
+      stop("A process-mode result cannot be bundled or preserved offline: ", job, " ran as a process in a declared, unverified image")
+    }
     material <- descriptor[intersect(c("image", "image_id", "platform", "rootfs_diff_ids"), names(descriptor))]
     if (is.null(material$image_id) || is.null(material$platform) || is.null(material$rootfs_diff_ids)) stop("Saved runtime lacks offline identity: ", job, " ", role)
     id <- value_sha256(material)
