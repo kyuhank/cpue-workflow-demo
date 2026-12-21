@@ -27,7 +27,8 @@ names the exact commit of each, and `make hydrate-sources` checks them and
 copies them into `components/`.
 
 To change an analysis, edit it in its own checkout, test it and commit it. Then
-update its pin in the coordinator.
+update its pin in the coordinator and run `python3 scripts/pin-guide-links.py`,
+so the job guides link to the same commits.
 
 Each analysis repository can also run on its own:
 

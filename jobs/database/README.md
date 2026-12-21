@@ -16,7 +16,7 @@ To run this job, and any jobs it needs, from the repository root:
 make job JOB=database
 ```
 
-The code is in [run.R](https://github.com/kyuhank/cpue-workflow-cpue/blob/491444079d404f1829896b5b73dd239031f0d539/jobs/database/run.R). It takes the `context` passed by the coordinator and uses
+The code is in [run.R](https://github.com/kyuhank/cpue-workflow-cpue/blob/4009d908f69b7e8fdd4a775c7ca936acd2566a77/jobs/database/run.R). It takes the `context` passed by the coordinator and uses
 the repository's shared libraries, so a copied `run.R` does not run on its own.
 See the [job guide](../README.md) for output options.
 
@@ -24,7 +24,7 @@ See the [job guide](../README.md) for output options.
 | --- | --- |
 | `runs/database/output.json` | result values |
 | `runs/database/report.pdf` | report (Quarto PDF) |
-| `runs/database/report.html` | result page, made by the [renderer](https://github.com/kyuhank/cpue-workflow-cpue/blob/491444079d404f1829896b5b73dd239031f0d539/R/render.R) |
+| `runs/database/report.html` | result page, made by the [renderer](https://github.com/kyuhank/cpue-workflow-cpue/blob/4009d908f69b7e8fdd4a775c7ca936acd2566a77/R/render.R) |
 | `runs/database/record.json` | run record: inputs and the jobs that made them, settings, code and software |
 | `runs/database/snapshot.sqlite` | accepted fixed database snapshot |
 
