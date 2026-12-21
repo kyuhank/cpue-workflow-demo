@@ -18,7 +18,7 @@ To run this job, and any jobs it needs, from the repository root:
 make job JOB=mse_report
 ```
 
-The code is in [run.R](https://github.com/kyuhank/cpue-workflow-mse/blob/48385fdd13efbf8947b3ae303cf71d249a52dfff/jobs/mse_report/run.R). It takes the `context` passed by the coordinator and uses
+The code is in [run.R](https://github.com/kyuhank/cpue-workflow-mse/blob/7ac83a3124e3120e465692ef565e9c957c51da84/jobs/mse_report/run.R). It takes the `context` passed by the coordinator and uses
 the repository's shared libraries, so a copied `run.R` does not run on its own.
 See the [job guide](../README.md) for output options.
 
@@ -26,7 +26,7 @@ See the [job guide](../README.md) for output options.
 | --- | --- |
 | `runs/mse_report/output.json` | result values |
 | `runs/mse_report/report.pdf` | report (Quarto PDF) |
-| `runs/mse_report/report.html` | result page, made from [report.qmd](https://github.com/kyuhank/cpue-workflow-mse/blob/48385fdd13efbf8947b3ae303cf71d249a52dfff/jobs/mse_report/report.qmd) |
+| `runs/mse_report/report.html` | result page, made from [report.qmd](https://github.com/kyuhank/cpue-workflow-mse/blob/7ac83a3124e3120e465692ef565e9c957c51da84/jobs/mse_report/report.qmd) |
 | `runs/mse_report/record.json` | run record: inputs and the jobs that made them, settings, code and software |
 
 **Used by:** no other job.

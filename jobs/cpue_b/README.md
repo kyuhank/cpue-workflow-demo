@@ -18,7 +18,7 @@ To run this job, and any jobs it needs, from the repository root:
 make job JOB=cpue_b
 ```
 
-The code is in [run.R](https://github.com/kyuhank/cpue-workflow-cpue/blob/18fac5a66fdb777a50e8e394780ded5944629712/jobs/cpue_b/run.R). It takes the `context` passed by the coordinator and uses
+The code is in [run.R](https://github.com/kyuhank/cpue-workflow-cpue/blob/54dc3728b8434442faa52cfc5f9d58889ef114d3/jobs/cpue_b/run.R). It takes the `context` passed by the coordinator and uses
 the repository's shared libraries, so a copied `run.R` does not run on its own.
 See the [job guide](../README.md) for output options.
 
@@ -26,7 +26,7 @@ See the [job guide](../README.md) for output options.
 | --- | --- |
 | `runs/cpue_b/output.json` | annual indices, absolute CPUE, prediction support and model checks |
 | `runs/cpue_b/report.pdf` | report (Quarto PDF) |
-| `runs/cpue_b/report.html` | result page, made by the [renderer](https://github.com/kyuhank/cpue-workflow-cpue/blob/18fac5a66fdb777a50e8e394780ded5944629712/R/render.R) |
+| `runs/cpue_b/report.html` | result page, made by the [renderer](https://github.com/kyuhank/cpue-workflow-cpue/blob/54dc3728b8434442faa52cfc5f9d58889ef114d3/R/render.R) |
 | `runs/cpue_b/record.json` | run record: inputs and the jobs that made them, settings, code and software |
 
 **Used by:** [Compare CPUE results (`cpue_summary`)](../cpue_summary/README.md), [Prepare inputs B (`prepare_b`)](../prepare_b/README.md).
