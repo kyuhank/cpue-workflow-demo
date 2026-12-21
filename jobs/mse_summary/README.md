@@ -1,4 +1,4 @@
-# MSE results summary (`mse_summary`)
+# Compare MSE results (`mse_summary`)
 
 Check that the three rules used the same fitted stocks, scenarios and saved random errors, then compare their catch, biomass and catch stability.
 

@@ -6,7 +6,7 @@ Write the saved MSE comparison up as a Quarto report. Proportions of trials desc
 
 **Inputs:** `runs/mse_summary/output.json` and the report job's saved run record.
 
-**Runs after:** [MSE results summary (`mse_summary`)](../mse_summary/README.md).
+**Runs after:** [Compare MSE results (`mse_summary`)](../mse_summary/README.md).
 
 **Settings:** none.
 

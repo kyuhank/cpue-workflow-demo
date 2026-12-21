@@ -13,13 +13,13 @@
       "description": "Check the records and return any with invalid effort to the provider."
     },
     {
-      "key": "database", "title": "Prepare and load",
+      "key": "database", "title": "Database",
       "module": "data", "owner": "Data curator",
       "parents": ["qc"], "run": "jobs/database/run.R",
       "description": "Store the accepted records in a fixed database snapshot."
     },
     {
-      "key": "extract", "title": "Extract data",
+      "key": "extract", "title": "Extract",
       "module": "data", "owner": "Data analyst",
       "parents": ["database"], "run": "jobs/extract/run.R",
       "description": "Use saved SQL to select observations and annual catches."
@@ -121,7 +121,7 @@
       "description": "Set catch from index thresholds and the selected buffer; limit annual advice changes to 15%."
     },
     {
-      "key": "mse_summary", "title": "MSE results summary",
+      "key": "mse_summary", "title": "Compare MSE results",
       "module": "mse", "owner": "MSE analyst",
       "parents": ["mse_constant", "mse_index", "mse_buffered"], "run": "jobs/mse_summary/run.R",
       "description": "Compare catch, stock levels and catch stability across the management trials."

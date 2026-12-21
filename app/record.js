@@ -33,7 +33,7 @@ function renderRecord() {
   const heading = uiElement("div", "record-heading");
   const title = uiElement("div");
   title.append(
-    uiElement("p", "eyebrow", "Recorded execution"),
+    uiElement("p", "eyebrow", "Run record"),
     uiElement("h3", "", `${jobLabel(key)} · ${record.run_id}`),
     uiElement("p", "", key === "cpue_summary"
       ? "Compare standardised and nominal CPUE, then relative indices A and B."

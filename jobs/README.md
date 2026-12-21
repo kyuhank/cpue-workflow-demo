@@ -7,19 +7,19 @@ browser shows the same graph.
 
 | Job | Uses output from |
 | --- | --- |
-| [Submission](submission/README.md) | the supplied source records |
-| [Quality check](qc/README.md) | submission |
-| [Prepare and load](database/README.md) | quality check; the accepted submission is stored in SQLite |
+| [Data submission](submission/README.md) | the supplied source records |
+| [Quality check](qc/README.md) | data submission |
+| [Database](database/README.md) | quality check; the accepted submission is stored in SQLite |
 | [Extract](extract/README.md) | database |
-| [CPUE A](cpue_a/README.md), [CPUE B](cpue_b/README.md) | extract |
-| [CPUE summary](cpue_summary/README.md) → [report](cpue_report/README.md) | CPUE A and B |
-| [Prepare A](prepare_a/README.md), [Prepare B](prepare_b/README.md) | extract and the matching CPUE index |
-| [Assessment A1](assessment_a1/README.md), [A2](assessment_a2/README.md) | prepare A |
-| [Assessment B1](assessment_b1/README.md), [B2](assessment_b2/README.md) | prepare B |
-| [Assessment summary](assessment_summary/README.md) → [report](assessment_report/README.md) | all four assessment cases |
-| [MSE preparation](mse_prepare/README.md) | all four assessment cases |
-| [Constant](mse_constant/README.md), [index](mse_index/README.md) and [buffered](mse_buffered/README.md) rules | MSE preparation |
-| [MSE summary](mse_summary/README.md) → [report](mse_report/README.md) | all three rules |
+| [CPUE analysis A](cpue_a/README.md), [CPUE analysis B](cpue_b/README.md) | extract |
+| [Compare CPUE results](cpue_summary/README.md) → [CPUE report](cpue_report/README.md) | CPUE analyses A and B |
+| [Prepare inputs A](prepare_a/README.md), [Prepare inputs B](prepare_b/README.md) | extract and the matching CPUE index |
+| [Assessment A1](assessment_a1/README.md), [Assessment A2](assessment_a2/README.md) | prepare inputs A |
+| [Assessment B1](assessment_b1/README.md), [Assessment B2](assessment_b2/README.md) | prepare inputs B |
+| [Compare assessments](assessment_summary/README.md) → [Assessment report](assessment_report/README.md) | all four assessments |
+| [Prepare MSE](mse_prepare/README.md) | all four assessments |
+| [Constant catch](mse_constant/README.md), [Index rule](mse_index/README.md) and [Buffered rule](mse_buffered/README.md) | prepare MSE |
+| [Compare MSE results](mse_summary/README.md) → [MSE report](mse_report/README.md) | all three rules |
 
 ## Run one job
 

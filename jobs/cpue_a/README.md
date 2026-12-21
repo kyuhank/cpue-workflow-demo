@@ -6,7 +6,7 @@ Estimate annual CPUE with a quasipoisson GLM adjusting for year and cell–quart
 
 **Inputs:** The aggregate `sets` rows in `runs/extract/output.json`.
 
-**Runs after:** [Extract data (`extract`)](../extract/README.md).
+**Runs after:** [Extract (`extract`)](../extract/README.md).
 
 **Settings:** `min_hooks_a`, recorded as `min_hooks` (default: 0).
 

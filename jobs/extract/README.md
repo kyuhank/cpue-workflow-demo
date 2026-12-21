@@ -1,4 +1,4 @@
-# Extract data (`extract`)
+# Extract (`extract`)
 
 Run the saved SQL queries on the snapshot to select the CPUE data and annual catches.
 
@@ -6,7 +6,7 @@ Run the saved SQL queries on the snapshot to select the CPUE data and annual cat
 
 **Inputs:** `runs/database/snapshot.sqlite`, [`extract.sql`](../../workflow/extract.sql) and [`extract-catch.sql`](../../workflow/extract-catch.sql).
 
-**Runs after:** [Prepare and load (`database`)](../database/README.md).
+**Runs after:** [Database (`database`)](../database/README.md).
 
 **Settings:** none.
 

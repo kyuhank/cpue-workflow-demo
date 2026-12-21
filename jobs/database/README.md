@@ -1,4 +1,4 @@
-# Prepare and load (`database`)
+# Database (`database`)
 
 Check the accepted records and summarise what the snapshot covers. The coordinator stores the same records in the SQLite snapshot.
 
@@ -28,6 +28,6 @@ See the [job guide](../README.md) for output options.
 | `runs/database/record.json` | run record: inputs and the jobs that made them, settings, code and software |
 | `runs/database/snapshot.sqlite` | accepted fixed database snapshot |
 
-**Used by:** [Extract data (`extract`)](../extract/README.md).
+**Used by:** [Extract (`extract`)](../extract/README.md).
 
 [Saved report (PDF)](https://kyuhank.github.io/cpue-workflow-demo/example/database/report.pdf) · [HTML](https://kyuhank.github.io/cpue-workflow-demo/example/database/report.html) · [Run record](https://kyuhank.github.io/cpue-workflow-demo/example/database/record.json)

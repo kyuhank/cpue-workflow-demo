@@ -381,19 +381,16 @@ function jobNode(node, colour, path) {
     );
   }
 
-  const titles = {
-    submission: ["Data", "submission"],
-    cpue_a: ["CPUE analysis", "A"],
-    cpue_b: ["CPUE analysis", "B"],
-    cpue_summary: ["Results", "summary"],
-    assessment_a1: ["Assessment", "A1"],
-    assessment_a2: ["Assessment", "A2"],
-    assessment_b1: ["Assessment", "B1"],
-    assessment_b2: ["Assessment", "B2"],
-    assessment_summary: ["Results", "summary"],
-    assessment_report: ["Assessment", "report"],
+  // Node titles are the job titles; these set where a title breaks.
+  const breaks = {
+    submission: 1, qc: 1, cpue_a: 2, cpue_b: 2, cpue_summary: 2,
+    prepare_a: 1, prepare_b: 1, assessment_a1: 1, assessment_a2: 1, assessment_b1: 1,
+    assessment_b2: 1, assessment_summary: 1, assessment_report: 1, mse_summary: 2,
   };
-  const lines = titles[key] || [node.title];
+  const words = job.title.split(" ");
+  const lines = breaks[key] && breaks[key] < words.length
+    ? [words.slice(0, breaks[key]).join(" "), words.slice(breaks[key]).join(" ")]
+    : [job.title];
   const titleY = database ? 42 : 26;
   const title = svgElement("text", { x: 14, y: titleY, class: "node-title" });
   for (const [index, line] of lines.entries()) {
@@ -704,7 +701,7 @@ function renderDiagram() {
         svgElement("path", { d: "M -7 7 Q -7 0 0 0 Q 7 0 7 7" }),
       );
       const title = svgElement("title");
-      title.textContent = (active ? "Confirm file transfer to " : "Manual file transfer to ") +
+      title.textContent = (active ? "Confirm handover to " : "Manual handover to ") +
         byKey[to].title;
       group.append(title);
       svg.append(group);
@@ -842,7 +839,7 @@ function renderTasks() {
           ? "Resubmit corrected data"
           : active[0].title)
         : "") ||
-        (awaiting ? "Waiting for file transfer" : "") || failed?.title ||
+        (awaiting ? "Waiting for handover" : "") || failed?.title ||
         (outdated ? "Updated inputs need a rerun" : ""),
     );
     activity.hidden = !activity.textContent;
@@ -873,7 +870,7 @@ function renderTasks() {
       activeJobs.length
         ? `${activeJobs.length} running`
         : waitingTransfer
-        ? "Awaiting file transfer"
+        ? "Awaiting handover"
         : busy
         ? "Waiting"
         : Object.keys(records).length
@@ -916,11 +913,11 @@ function jobProgress(job) {
   const state = stageStatus(job.key);
   const pendingInputs = job.parents.filter((key) =>
     !["complete", "retained"].includes(stageStatus(key)));
-  const detail = state === "handover" ? "Confirm file transfer to continue"
+  const detail = state === "handover" ? "Confirm handover to continue"
     : state === "retained" ? "Earlier result kept unchanged"
     : state === "outdated" ? "Rerun with the updated inputs"
-    : state === "failed" ? "Open the execution log"
-    : state === "unconfirmed" ? localBackend ? "Check the local service before another run" : "Check Execution before starting another run"
+    : state === "failed" ? "Open the event log"
+    : state === "unconfirmed" ? localBackend ? "Check the local service before another run" : "Check the GitHub run before starting another run"
     : state === "waiting" && pendingInputs.length
     ? "After " + byKey[pendingInputs[0]].title + (pendingInputs.length > 1 ? ` + ${pendingInputs.length - 1} more` : "")
     : state === "waiting" ? (busy ? "Inputs available · queued" : "Inputs available")
@@ -1167,15 +1164,15 @@ function render() {
   $("handover-note").hidden = Boolean(waitingTransfer) || mode === "saved" ||
     $("handover").value !== "manual";
   $("handover-help").textContent = $("handover").value === "manual"
-    ? "Confirm each transfer."
-    : "Automatic input transfer.";
+    ? "Confirm each handover."
+    : "Files pass on automatically.";
   $("revise-cpue").hidden = publicExample || busy || !records.cpue_a;
   $("handover-panel").hidden = !waitingTransfer;
   $("transfer-files").disabled = confirmingTransfer;
   $("connect-workflow").disabled = confirmingTransfer;
   $("transfer-files").textContent = confirmingTransfer
-    ? "Confirming transfer…"
-    : "Confirm file transfer";
+    ? "Confirming handover…"
+    : "Confirm handover";
   const manual = $("handover").value === "manual" && mode !== "saved";
   document.querySelector('.workspace-brand .eyebrow').textContent = manual ? "Manual handover" : "Orchestration";
   document.querySelector('.workspace-brand strong').textContent = manual ? "Job outputs" : "Analysis workspace";
@@ -1183,15 +1180,14 @@ function render() {
     ? "Job outputs navigation" : "Orchestration navigation");
   if (manual) $("workspace-description").textContent = workspaceView === "dependencies"
     ? "Manual handovers require confirmation."
-    : "Confirm the transfer when a receiving analysis is waiting.";
+    : "Confirm the handover when a receiving analysis is waiting.";
   renderViewGuide();
   for (const id of ["snapshot", "filter", "growth-rate", "mse-buffer"]) {
     $(id).disabled = busy || mode === "saved";
   }
   $("selection-label").textContent = mode === "saved" || executionScope === "job" ? "Selected job" : "Start from";
-  $("hint").textContent = mode === "saved"
-    ? "Inputs & versions lists each result’s source."
-    : "Run: selected job and required inputs. Run workflow: dependent analyses too.";
+  $("hint").textContent = mode === "saved" ? "Each job's Record lists the inputs, code and software it used."
+    : runHint();
   if (mode === "saved") {
     $("completion").textContent = `${Object.keys(records).length} saved outputs`;
     $("reuse-message").textContent = "";
@@ -1264,7 +1260,7 @@ function showError(error) {
   status("failed", error.executionUnknown ? runModeLabel + " status unavailable" : "The analysis stopped",
     error.executionUnknown
       ? "The " + runModeLabel.toLowerCase() + " may still be active. " +
-        ($("github-run").hidden ? "" : "Open Execution to check it. ") +
+        ($("github-run").hidden ? "" : "Open the GitHub run to check it. ") +
         "Keep this page open. Check the execution before starting another run. You can inspect the saved example meanwhile."
       : String(error));
   $("saved-fallback").hidden = mode !== "cloud";
@@ -1369,7 +1365,7 @@ function handleEvent(event) {
         ? "handover"
         : "running",
       waitingTransfer
-        ? "File transfer required · click to continue"
+        ? "Handover required · click to continue"
         : event.activity === "resubmit"
         ? "Resubmit corrected data"
         : event.state === "returned"
@@ -1377,10 +1373,10 @@ function handleEvent(event) {
         : groupTitle || byKey[event.job].title,
       waitingTransfer
         ? waitingTransfer.boundary === "cpue"
-          ? "Assessment preparation waits for revised CPUE files. CPUE summaries and reports can continue; confirm the transfer below."
+          ? "Assessment preparation waits for revised CPUE files. CPUE summaries and reports can continue; confirm the handover below."
           : waitingTransfer.boundary === "assessment"
-          ? "MSE preparation waits for assessment files. Assessment summaries and reports can continue; confirm the transfer below."
-          : "CPUE analysis waits for extracted data. Confirm the transfer below to continue."
+          ? "MSE preparation waits for assessment files. Assessment summaries and reports can continue; confirm the handover below."
+          : "CPUE analysis waits for extracted data. Confirm the handover below to continue."
         : groupTitle
         ? active.map((job) => job.title).join(" · ") +
           ". Jobs using these results wait for the group to finish."
@@ -1458,9 +1454,9 @@ for (const id of ["snapshot", "filter", "growth-rate", "mse-buffer"]) {
 $("handover").onchange = () => {
   status(
     "",
-    "Input transfer updated",
+    "File handover updated",
     $("handover").value === "manual"
-      ? "Receiving jobs pause at each analyst handover. Select Confirm file transfer to continue; other ready jobs keep running."
+      ? "Receiving jobs pause at each analyst handover. Select Confirm handover to continue; other ready jobs keep running."
       : "Recorded inputs pass directly to dependent jobs. Each result keeps its inputs and versions.",
   );
   render();
@@ -1497,7 +1493,7 @@ async function transferFiles(connect = false) {
     status(
       "failed",
       "Transfer not confirmed",
-      error.message + " Try the transfer again.",
+      error.message + " Try the handover again.",
     );
     render();
   }
@@ -1545,6 +1541,20 @@ $("reset").onclick = async () => {
     render();
   }
 };
+// The hint names the buttons as they are shown.
+function runHint() {
+  const meaning = {
+    "Run this job": "the selected job and any missing inputs.",
+    "Run full workflow": "the whole workflow, from data submission on.",
+    "Run from this job": "the selected job and every job after it.",
+    "Run workflow": "every job from the first changed one on.",
+    "Update workflow": "every job from the first changed one on.",
+  };
+  return ["run", "run-workflow"]
+    .filter((id) => !$(id).hidden && meaning[$(id).textContent])
+    .map((id) => $(id).textContent + ": " + meaning[$(id).textContent])
+    .join(" ");
+}
 function renderViewGuide() {
   const orchestration = $("workflow-view").hidden;
   const manual = $("handover").value === "manual" && mode !== "saved";
@@ -1555,12 +1565,12 @@ function renderViewGuide() {
     : "Workflow";
   $("view-guide-description").textContent = orchestration
     ? manual
-      ? "Confirm file transfer releases receiving analyses; other ready jobs continue."
+      ? "Confirm handover releases receiving analyses; other ready jobs continue."
       : mode === "saved"
       ? "Saved results with their inputs, code and settings."
       : "Update workflow reruns affected jobs and retains unchanged results."
     : manual
-      ? "Arrows show input transfers. Confirm each handover to continue."
+      ? "Arrows show file handovers. Confirm each one to continue."
       : mode === "saved"
       ? "Saved results: data → CPUE → assessment → MSE."
       : "Arrows link each analysis to its inputs.";
@@ -1594,7 +1604,7 @@ for (const button of document.querySelectorAll("[data-tab]")) {
 window.addEventListener("hashchange", showLinkedTab);
 function showRecord(show) {
   $("record-panel").hidden = !show;
-  $("record-toggle").textContent = show ? "Hide record" : "Show record";
+  $("record-toggle").textContent = show ? "Hide event log" : "Show event log";
   $("record-toggle").setAttribute("aria-expanded", show);
 }
 $("record-toggle").onclick = () => showRecord($("record-panel").hidden);
@@ -2165,7 +2175,7 @@ function renderNextStep() {
         `${growth} jobs rerun and ${jobs.length - growth} are kept. ` +
         "Open Orchestration tool to see each job's inputs and run record."
       : kept === 0 ? "" : `${ran} ${ran === 1 ? "job" : "jobs"} reran; ${kept} kept their earlier results (grey Kept label, earlier run number). ` +
-        "Show record lists the inputs each result used.";
+        "Each job's Record lists the inputs it used.";
   }
   $("next-step").textContent = text;
   $("next-step").hidden = !text;
@@ -2180,8 +2190,9 @@ $("explain-run").onclick = () => {
   return runFromJob("submission", "workflow");
 };
 $("explain-record").onclick = () => {
-  showRecord(true);
-  $("record-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  const key = records.cpue_a ? "cpue_a" : Object.keys(records)[0];
+  if (key) return openJobRecord(key);
+  status("", "No results yet", "Run the workflow, or choose View example, then open a result's run record.");
 };
 $("explain-update").onclick = () => {
   if (mode === "saved") {

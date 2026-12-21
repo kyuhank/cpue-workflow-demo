@@ -6,7 +6,7 @@ Estimate the alternative annual CPUE index with a year-and-quarter quasipoisson 
 
 **Inputs:** The aggregate `sets` rows in `runs/extract/output.json`.
 
-**Runs after:** [Extract data (`extract`)](../extract/README.md).
+**Runs after:** [Extract (`extract`)](../extract/README.md).
 
 **Settings:** Effort creep fixed at 0.01 per year (`{"effort_creep": 0.01}`).
 

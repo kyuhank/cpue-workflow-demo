@@ -30,7 +30,7 @@
       <section class="controls" aria-label="Analysis settings">
         <fieldset class="control-group run-group"><legend>Run</legend>
         <label>Run mode<select id="mode" aria-describedby="mode-help"><option value="cloud" selected>Live run</option><option value="saved">View example</option><option value="local">Local run</option></select><small id="mode-help" class="tip">Run analyses on GitHub Actions.</small></label>
-        <label>Input transfer<select id="handover" aria-describedby="handover-help"><option value="connected">Automatic transfer</option><option value="manual">Manual handover</option></select><small id="handover-help" class="tip">Automatic input transfer.</small></label>
+        <label>File handover<select id="handover" aria-describedby="handover-help"><option value="connected">Automatic</option><option value="manual">Manual (simulated)</option></select><small id="handover-help" class="tip">Files pass on automatically.</small></label>
         <button id="reset" class="quiet" disabled>Start afresh</button>
         </fieldset>
         <fieldset class="control-group model-group"><legend>Analysis settings</legend>
@@ -44,7 +44,7 @@
       <aside id="mode-notice" class="mode-notice" role="status" hidden><div><strong>Showing the saved example</strong><p id="mode-notice-message"></p><p><a id="mode-notice-offline" href="https://kyuhank.github.io/cpue-workflow-demo/downloads/">Offline archive</a> · runs on your own computer with Docker.</p></div><button id="dismiss-mode-notice" class="quiet" aria-label="Dismiss mode notice">Dismiss ×</button></aside>
       <aside id="local-run-help" class="local-run-help" hidden><div><strong>Run on this computer</strong><p>Download and extract the runnable example, restore its software images with Docker, then start the local service:</p><code>sh scripts/local.sh --port 8765</code><p>Open <a href="http://127.0.0.1:8765/" target="_blank" rel="noopener">127.0.0.1:8765</a> to run its R/Make jobs in software images offline. An HTML file alone displays saved results.</p></div><div class="local-run-actions"><button id="local-run-download" class="quiet">Download runnable example</button><a id="local-run-instructions" href="https://github.com/kyuhank/cpue-workflow-demo/blob/main/OFFLINE.md#local-run" target="_blank" rel="noopener">Setup &amp; offline images ↗</a></div></aside>
       <section class="status" id="status"
-        aria-live="polite"><span class="status-icon spinner" id="status-icon"></span><div><strong id="status-title">Loading the demonstration</strong><p id="status-message">The live connection starts when the page is ready.</p><p id="run-progress" class="run-progress" hidden><span id="run-phase"></span><span id="run-completed"></span><span id="run-elapsed"></span></p></div><span id="run-id"></span><button id="retry-connection" class="quiet" hidden>Retry connection</button><button id="saved-fallback" class="quiet" hidden>View saved example</button><a id="github-run" hidden target="_blank" rel="noopener">Execution ↗</a></section>
+        aria-live="polite"><span class="status-icon spinner" id="status-icon"></span><div><strong id="status-title">Loading the demonstration</strong><p id="status-message">The live connection starts when the page is ready.</p><p id="run-progress" class="run-progress" hidden><span id="run-phase"></span><span id="run-completed"></span><span id="run-elapsed"></span></p></div><span id="run-id"></span><button id="retry-connection" class="quiet" hidden>Retry connection</button><button id="saved-fallback" class="quiet" hidden>View saved example</button><a id="github-run" hidden target="_blank" rel="noopener">GitHub run ↗</a></section>
       <section id="replay-bar" class="replay-bar" hidden aria-live="polite"><div><strong id="replay-title">Replay of a saved run</strong><p id="replay-label"></p></div><div class="run-actions"><button id="replay-run" class="primary">Replay run</button><button id="replay-stop" class="quiet" hidden>Stop replay</button></div></section>
       <p id="next-step" class="next-step" role="status" hidden></p>
       <nav class="tabs view-switch"
@@ -54,9 +54,9 @@
         <a id="view-guide-link" href="#orchestration">Open Orchestration tool <span aria-hidden="true">→</span></a>
       </section>
       <section id="handover-note" class="handover-note"
-        hidden><div><strong>Manual file handover</strong><span>Simulated transfer: receiving jobs wait for confirmation; other ready jobs continue.</span></div><button id="revise-cpue" class="quiet" hidden>Revise CPUE A</button></section>
+        hidden><div><strong>Manual handover</strong><span>Simulated: receiving jobs wait until you confirm the handover; other ready jobs continue.</span></div><button id="revise-cpue" class="quiet" hidden>Revise CPUE A</button></section>
       <section id="handover-panel" class="handover-panel" hidden
-        aria-live="polite"><div><strong id="handover-title">Waiting for a file transfer</strong><p id="handover-message">Click Confirm file transfer to continue.</p></div><button id="transfer-files">Confirm file transfer →</button><button id="connect-workflow" class="quiet">Connect automatically</button></section>
+        aria-live="polite"><div><strong id="handover-title">Waiting for a file handover</strong><p id="handover-message">Click Confirm handover to continue.</p></div><button id="transfer-files">Confirm handover →</button><button id="connect-workflow" class="quiet">Connect automatically</button></section>
       <section
         class="selection" id="run-controls"><div><span class="eyebrow" id="selection-label">Start from</span><h2 id="selection-title">Data submission</h2><p id="selection-description">Submit catch and effort records.</p><p id="reuse-message" class="reuse"></p></div><div class="run-actions"><button id="run" class="primary" disabled>Run full workflow</button><button id="run-workflow" class="quiet" hidden>Run workflow</button></div></section>
       <section id="workflow-view" class="modules"
@@ -108,17 +108,17 @@
         </div>
       </section>
       <section
-        class="bottom-bar"><p id="hint">Run: the selected job and its inputs. Run workflow: everything after it too.</p><button id="download" class="quiet" disabled>Download this run</button><button id="record-toggle" class="quiet" aria-expanded="false">Show record</button></section>
+        class="bottom-bar"><p id="hint">Run: the selected job and its inputs. Run workflow: everything after it too.</p><button id="download" class="quiet" disabled>Download this run</button><button id="record-toggle" class="quiet" aria-expanded="false">Show event log</button></section>
       <section id="record-panel" hidden>
-        <div><strong>Execution record</strong><button id="record-close" class="quiet">Hide record</button></div>
+        <div><strong>Event log</strong><button id="record-close" class="quiet">Hide event log</button></div>
         <pre id="execution-log">No execution yet.</pre>
       </section>
       <footer><p class="footer-note">Public aggregated data · teaching models · not stock advice</p><p id="execution-note">Online results expire after 10 minutes.</p><p id="live-checked" hidden></p><nav class="footer-links" aria-label="About"><button id="licences" class="link-button">Sources &amp; licences</button><a href="https://github.com/kyuhank/cpue-workflow-demo/blob/main/NEWS.md" target="_blank" rel="noopener">Version history ↗</a></nav></footer>
     </main>
     <dialog id="output-dialog">
       <header><div><span class="eyebrow" id="output-kind">Job output</span><h2 id="output-title"></h2></div><div class="output-actions"><button id="output-run" class="primary" hidden>Run this job</button><button id="output-close" class="quiet" aria-label="Close output">Close ×</button></div></header>
-      <nav><button class="active" data-output="report">Results</button><button data-output="table" hidden>Data view</button><button data-output="data">Values</button><button data-output="log">Log</button><button data-output="record">Inputs &amp; versions</button><a id="open-output-pdf" class="quiet" target="_blank" rel="noopener" hidden>Open PDF ↗</a><button id="save-output" class="quiet">Save PDF</button></nav>
-      <section id="output-record" hidden aria-label="Recorded inputs and versions"></section>
+      <nav><button class="active" data-output="report">Results</button><button data-output="table" hidden>Data view</button><button data-output="data">Values</button><button data-output="log">Log</button><button data-output="record">Run record</button><a id="open-output-pdf" class="quiet" target="_blank" rel="noopener" hidden>Open PDF ↗</a><button id="save-output" class="quiet">Save PDF</button></nav>
+      <section id="output-record" hidden aria-label="Run record"></section>
       <section id="output-notices" hidden aria-label="Sources and licences"></section>
       <section id="output-table" class="data-view" hidden aria-label="Database snapshot"></section>
       <iframe id="output-frame" sandbox="allow-same-origin"

@@ -6,7 +6,7 @@ Join CPUE index A to annual catches by year and reject an index year without a m
 
 **Inputs:** The index `series` in `runs/cpue_a/output.json` and annual `catch` in `runs/extract/output.json`.
 
-**Runs after:** [Extract data (`extract`)](../extract/README.md), [CPUE analysis A (`cpue_a`)](../cpue_a/README.md).
+**Runs after:** [Extract (`extract`)](../extract/README.md), [CPUE analysis A (`cpue_a`)](../cpue_a/README.md).
 
 **Settings:** none.
 
