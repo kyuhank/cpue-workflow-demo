@@ -143,11 +143,10 @@ if (file.exists(file.path(example, "record.json"))) {
   docker_record <- json_read(file.path(example, "record.json"))
   docker_receipt <- json_read(file.path(example, "container-inside-job.json"))
   same <- function(docker, process, fields) {
-    if (!setequal(setdiff(docker, process), fields$docker) || !setequal(setdiff(process, docker), fields$process)) print(list(docker_only = setdiff(docker, process), process_only = setdiff(process, docker)))
-    stopifnot(
-      setequal(setdiff(docker, process), fields$docker),
-      setequal(setdiff(process, docker), fields$process)
-    )
+    found <- list(docker = setdiff(docker, process), process = setdiff(process, docker))
+    if (!setequal(found$docker, fields$docker) || !setequal(found$process, fields$process)) {
+      stop("Undocumented field difference: ", json_encode(found))
+    }
   }
   fields <- runtime_execution_fields
   same(names(docker_receipt), names(receipt), fields$receipt)
@@ -166,6 +165,17 @@ json_write(list(key = "cpue_a", x = 1, write_source = TRUE), file.path(folder, "
 failure(runtime_launch(component, folder, "cpue_a", runtime$descriptor, "inside-job", 30), "changed its read-only source")
 writeLines('runtime_info_scope <- "component_environment"', file.path(component, "R/adapter.R"))
 failure(runtime_launch(component, folder, "cpue_a", runtime$descriptor, "unknown", 30), "Invalid Make target")
+
+# Offline preparation keeps its catalogue checks in process mode.
+Sys.setenv(PAPER_OFFLINE = "1")
+catalogue <- file.path(fixture, "runtime-catalogue.json")
+json_write(list(images = list(list(image = declared, platform = "linux/amd64"))), catalogue)
+json_write(list("runtime-catalogue.json" = file_sha256(catalogue)), file.path(fixture, "SHA256SUMS.json"))
+stopifnot(identical(prepare()$descriptor$execution, "process"))
+cat(" ", file = catalogue, append = TRUE)
+failure(prepare(), "checksum differs")
+unlink(c(catalogue, file.path(fixture, "SHA256SUMS.json")))
+Sys.setenv(PAPER_OFFLINE = "0")
 
 # A saved release reproduces in process mode only inside its own preserved image.
 preserved <- list(image = declared, platform = "linux/amd64", image_id = paste0("sha256:", strrep("c", 64L)))

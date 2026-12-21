@@ -1,5 +1,14 @@
 # cpue-workflow-demo NEWS
 
+## Unreleased
+
+- Batch clusters: `PAPER_RUNTIME=process` (or `--runtime process`) runs each
+  job's Make target as a child process when the coordinator already runs inside
+  the pinned image, for example in an HTCondor docker-universe job. The image the
+  batch job declares must equal each job's image. Records state `execution:
+  process` and `image_verification: declared-not-verified`. Docker remains the
+  default and is unchanged. See "Running on a batch cluster" in OFFLINE.md.
+
 ## 1.19.0 (2026-12-22)
 
 - Reports: statements corrected and computed from the saved results (the

@@ -131,6 +131,79 @@ For development, work in a separate source checkout and follow [ADAPT.md](ADAPT.
 The preservation runner rejects changes to packaged files. Historical releases
 keep their original execution tools and instructions.
 
+## Running on a batch cluster
+
+Some clusters start each batch job inside a container, for example HTCondor's
+docker universe. The coordinator then cannot start containers of its own. Run it
+inside the pinned image instead and select the process runtime: each job's Make
+target runs as a child process with the same command, environment variables,
+input and output folders and time limit as in its container.
+
+The selection is explicit. `PAPER_RUNTIME=process` (or `--runtime process`)
+chooses it; without it the coordinator uses Docker. `PAPER_RUNTIME_DECLARED_IMAGE`
+must name the image digest the batch job runs in, and it must equal the image
+each job requires. If HTCondor's job ad names a different image, the run stops.
+
+The image holds R, Quarto and the analysis packages. The coordinator also needs
+DBI and RSQLite, which the image lacks: install them into a writable library.
+An example submit file, using the extracted offline ZIP:
+
+```
+universe                = docker
+docker_image            = ghcr.io/pacificcommunity/fisheries-workflow@sha256:9dea950a713b87daad728517138bcb664a151f0f5b44a1d5370623734a5bca9d
+executable              = run-on-cluster.sh
+transfer_input_files    = fisheries-workflow-offline.zip
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT
+transfer_output_files   = offline-runs.tar.gz
+environment             = "PAPER_RUNTIME=process PAPER_RUNTIME_DECLARED_IMAGE=ghcr.io/pacificcommunity/fisheries-workflow@sha256:9dea950a713b87daad728517138bcb664a151f0f5b44a1d5370623734a5bca9d"
+request_cpus            = 2
+request_memory          = 8GB
+request_disk            = 10GB
+output                  = job.out
+error                   = job.err
+log                     = job.log
+queue
+```
+
+with `run-on-cluster.sh`:
+
+```sh
+#!/bin/sh
+set -e
+unzip -q fisheries-workflow-offline.zip -d workflow
+mkdir -p hostlib
+Rscript --vanilla -e 'options(HTTPUserAgent = sprintf("R/%s R (%s)", getRversion(), paste(getRversion(), R.version["platform"], R.version["arch"], R.version["os"])))' \
+  -e 'install.packages(c("DBI", "RSQLite"), lib = "hostlib", repos = Sys.getenv("CRAN"))'
+export R_LIBS_USER="$PWD/hostlib" PAPER_OFFLINE_OUTPUT="$PWD/offline-runs"
+status=0
+make -C workflow reproduce || status=$?
+tar czf offline-runs.tar.gz offline-runs
+exit $status
+```
+
+`CRAN` is set in the image to a dated package snapshot. From a source checkout
+with hydrated sources, the equivalent run is
+`Rscript --vanilla scripts/run-workflow.R run --runtime process --output runs`.
+
+What the process runtime does not isolate:
+
+- All jobs share the batch job's container, user, network and temporary disk.
+  The coordinator passes each target a fixed environment and private home and
+  temporary folders, but no container boundary.
+- There are no per-job CPU or memory limits; the batch job's request bounds them
+  together. Each target runs with `OMP_NUM_THREADS=1` and its time limit.
+- The source is not mounted read-only. The coordinator hashes each component
+  checkout before and after every target and stops if a job changed it.
+- The coordinator cannot verify image bytes from inside the image. Records name
+  the declared image with `image_verification: declared-not-verified` and
+  `execution: process`, without an image config ID or layers. The scheduler's
+  digest pin is what selects the image. Such a run cannot be packaged as an
+  offline release, because the release format requires image config and layers.
+
+Numerical outputs are compared with the saved results by the same rules as any
+reproduction (`make reproduce`, or `scripts/offline.R compare`).
+
 ## Cite a version
 
 Cite the version you used. `CITATION.cff` gives its title, version and release
