@@ -199,7 +199,7 @@ release_data_page <- function(source, root, docs) {
     '<a href="index.html">← Workflow</a><h1>Public albacore data</h1>',
     "<p>WCPFC/SPC released Fiji fleet–quarter–5° cell aggregates, 2000–2022. Rows are not individual fishing sets; vessel identities are unavailable.</p><ul>", paste(citations, collapse = "\n"),
     '</ul><p><a download href="data/fiji-source.csv">Source projection</a> · <a download href="data/annual-catch.csv">Annual catch</a> · <a download href="data/extract.sql">Selection SQL</a></p>',
-    "<p>The SQL selects six cell–quarter strata observed in every year. CPUE A uses year and stratum effects; CPUE B uses year and quarter. Predictions average these six strata equally, in fish per 1,000 hooks; each relative index starts at one.</p>",
+    "<p>The SQL selects the six cell–quarter strata with Fiji effort in every year from 2000 to 2022 and at least 500,000 hooks in each year. CPUE A uses year and stratum effects; CPUE B uses year and quarter. Predictions average these six strata equally, in fish per 1,000 hooks; each relative index starts at one.</p>",
     "<p>HHOOKS is hundreds of hooks (multiplied by 100); ALB_N counts fish. Masked catch/effort cells are excluded; their zeros are not observed zero catches. Annual South Pacific stock catch is a separate all-fleet, all-gear series in metric tonnes.</p>",
     "<p>The small Fiji index is not validated as stock-wide abundance. Simplified assessments and management trials provide no stock advice. WCPFC/SPC notices and attribution remain with the data; the code licence does not relicense them.</p>",
     "<pre>", release_html(query), "</pre>"
@@ -220,17 +220,21 @@ release_readers <- function(directory, version) {
   }, character(1))
   scope <- state$last_plan$scope %||% "workflow"
   target <- if (identical(scope, "job")) paste0(" JOB=", state$last_plan$start) else ""
+  images <- unique(unlist(lapply(json_read(file.path(directory, "runtime-catalogue.json"))$images, `[[`, "image")))
+  title <- paste("Traceable CPUE Workflow", version)
   body <- paste0(
-    "<h1>Fisheries workflow ", release_html(version), "</h1><p>Saved results and the exact R sources, input snapshots and producing records.</p>",
+    "<h1>", release_html(title), "</h1><p>Saved results and the exact R sources, input snapshots and producing records.</p>",
     '<p><a href="code.html">Browse code</a> · <a href="OFFLINE.md">Offline instructions</a> · <a href="runtime-catalogue.json">Required software images</a> · <a href="SHA256SUMS.json">File checksums</a></p>',
     "<h2>Read a result</h2><table><thead><tr><th>Job</th><th>Inputs</th><th>Report</th><th>Saved files</th><th>Calculation</th></tr></thead><tbody>",
     paste(rows, collapse = "\n"), "</tbody></table><h2>Repeat and compare</h2>",
-    "<p>Use R with jsonlite, digest, DBI and RSQLite, Make, Docker and a POSIX shell. Restore every required image from separate local archives first.</p>",
-    "<pre>sh scripts/preserve-runtime.sh load /absolute/runtime-copy\nmake reproduce", release_html(target),
+    "<p>Use R with jsonlite, digest, DBI and RSQLite, Make, Docker and a POSIX shell. If you have no saved image copy, pull the software image once while online:</p>",
+    "<pre>", release_html(paste0("docker pull ", images, collapse = "\n")), "</pre>",
+    "<p>If you saved the image earlier, load it instead with <code>sh scripts/preserve-runtime.sh load /absolute/runtime-copy</code>. Then run:</p>",
+    "<pre>make reproduce", release_html(target),
     "</pre><p>New results go to <code>offline-runs/</code>; <code>reference/</code> preserves the saved run. The command checks sources and software, runs with image pulls and network access turned off, then compares numerical outputs.</p>",
     '<p>The ZIP contains runtime identities; image bytes are preserved separately. These public observations feed simplified teaching models. They provide no stock advice. Source notices remain in <a href="data/public/README.md">the data guide</a> and <a href="THIRD_PARTY.md">THIRD_PARTY.md</a>.</p>'
   )
-  writeLines(release_page("Saved fisheries workflow", body), file.path(directory, "START-HERE.html"), useBytes = TRUE)
+  writeLines(release_page(title, body), file.path(directory, "START-HERE.html"), useBytes = TRUE)
   paths <- release_files(directory)
   paths <- paths[grepl("^(R/|components/|scripts/|workflow/.*\\.(json|sql)$)", paths) & !grepl("\\.(zip|tar|pdf|png|sqlite)$", paths)]
   items <- vapply(paths, function(name) paste0('<li><a href="', release_html(name), '">', release_html(name), "</a></li>"), character(1))

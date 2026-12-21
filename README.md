@@ -27,9 +27,11 @@ make job JOB=cpue_a     # run one job and the jobs it needs
 make check              # check sources and interfaces
 ```
 
-From an extracted offline copy, after loading its images:
+From an extracted offline copy, get the software image once while online (or
+load a saved copy, see [OFFLINE.md](OFFLINE.md)), then rerun the saved jobs:
 
 ```sh
+docker pull ghcr.io/pacificcommunity/fisheries-workflow@sha256:9dea950a713b87daad728517138bcb664a151f0f5b44a1d5370623734a5bca9d
 make reproduce          # rerun the saved jobs and compare the outputs
 ```
 
@@ -49,10 +51,11 @@ repositories each hold their own R code and Makefile.
 
 ## What a run shows
 
-A full run includes a data check. The submitted data have one record with zero
-hooks, so quality checking returns it to the data provider. The provider
-resubmits the row, the check passes and the database loads. The results do not
-change.
+A full run includes a data check. To show the return step, the workflow sets
+the hooks of one submitted record to zero; the released data have no such
+record. Quality checking returns it to the data provider, the provider
+resubmits the released values, the check passes and the database loads. The
+record lies outside the six strata used for CPUE, so the results do not change.
 
 The data jobs (submission, quality check, database and extract) open a
 read-only view of the saved database in the browser. It uses the bundled sql.js

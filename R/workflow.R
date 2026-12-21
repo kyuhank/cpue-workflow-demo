@@ -570,7 +570,8 @@ workflow_bundle <- function(workflow, path) {
   if (!is.null(workflow$last_plan) && identical(workflow$last_plan$scope, "job")) settings <- json_read(file.path(workflow$output, "state.json"))$settings
   if (!is.null(workflow$records$mse_buffered)) settings$mse_buffer <- workflow$records$mse_buffered$settings$buffer %||% 0.8
   json_write(settings, file.path(stage, "settings.json"))
-  json_write(workflow_runtime_catalogue(workflow), file.path(stage, "runtime-catalogue.json"))
+  catalogue <- workflow_runtime_catalogue(workflow)
+  json_write(catalogue, file.path(stage, "runtime-catalogue.json"))
   # A retained job may have been produced by an earlier image than today's mapping.
   overrides <- list()
   for (key in names(workflow$records)) {
@@ -582,7 +583,10 @@ workflow_bundle <- function(workflow, path) {
   command <- paste0("make reproduce", if (!is.null(target)) paste0(" JOB=", shQuote(target)) else "")
   writeLines(c(
     "Host prerequisites: R with jsonlite, digest, DBI and RSQLite; Make; Docker; POSIX shell.",
-    "Restore every required image listed in runtime-catalogue.json from your saved image archives.",
+    "Restore every image listed in runtime-catalogue.json from your saved image archives:",
+    "  sh scripts/preserve-runtime.sh load /absolute/runtime-copy",
+    "If you have no saved image copy, pull each image once while online:",
+    paste0("  docker pull ", unique(unlist(lapply(catalogue$images, `[[`, "image")))),
     "Verify the preserved sources and image identities before running with pull and container networking disabled.",
     paste0("Run: ", command), "New results belong in offline-runs/; reference/ preserves the original producing runs.",
     if (!is.null(target)) paste0("This bundle reproduces only ", target, "; other records retain their original run identities.") else ""
