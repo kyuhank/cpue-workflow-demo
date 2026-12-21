@@ -138,8 +138,9 @@ docker universe. The coordinator then cannot start containers of its own. Run it
 inside the pinned image instead and select the process runtime: each job's Make
 target runs as a child process with the same command, contract variables
 (`JOB`, `CONTEXT`, `OUT`, `REPORT_DIR`, `PAPER_RUNTIME_IMAGE`,
-`PAPER_RUNTIME_IMAGE_URL`, `OMP_NUM_THREADS=1`), folders and time limit as in
-its container.
+`PAPER_RUNTIME_IMAGE_URL`, `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`),
+folders and time limit as in its container. Thread counts are never taken from
+the coordinator, which a scheduler may set to the slot's cores.
 
 The selection is explicit. `PAPER_RUNTIME=process` (or `--runtime process`)
 chooses it; without it the coordinator uses Docker. `PAPER_RUNTIME_DECLARED_IMAGE`
@@ -196,12 +197,13 @@ What the process runtime does not isolate:
   Each target gets private home, temporary and XDG folders, but no container
   boundary.
 - The environment differs from a container's. Besides the contract variables, a
-  target receives only `PATH`, `LANG`, `LC_ALL`, `TZ`, `R_HOME`, `R_VERSION` and
-  `OPENBLAS_NUM_THREADS` from the coordinator. Other variables the image sets
+  target receives only `PATH`, `LANG`, `LC_ALL`, `TZ`, `R_HOME` and `R_VERSION`
+  from the coordinator. Other variables the image sets
   (for this image `CRAN`, `MAKEFLAGS`, `PYTHONDONTWRITEBYTECODE` and
   `PYTHONUNBUFFERED`) are not passed, and `PAPER_RUNTIME_IMAGE_ID` is unset.
 - There are no per-job CPU or memory limits; the batch job's request bounds them
-  together. Each target runs with `OMP_NUM_THREADS=1` and its time limit.
+  together. Each target runs with one OpenMP and one OpenBLAS thread and its
+  time limit.
 - The source is not mounted read-only. Before and after every target, every
   component checkout must hold exactly its pinned files and bytes; an added,
   changed or missing file stops this and every later target.
