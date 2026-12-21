@@ -4,6 +4,6 @@
     "note": "Hosted baseline, all 22 jobs, on coordinator 0ab1c96 with the paper API deployed from the same commit. A hosted CPUE A filter run at 1,000,000 hooks (run 49196313848) then reran the expected 14 jobs; the check's final read failed, so the 8 kept outputs were compared locally only: downloads/cpue-filter-check-2026-12-14-local/SUMMARY.md",
     "result": "passed",
     "run_id": "49195608385",
-    "run_url": "https://github.com/kyuhank/fisheries-workflow-demo/actions/runs/49195608385"
+    "run_url": "https://github.com/kyuhank/cpue-workflow-demo/actions/runs/49195608385"
   }
 }
