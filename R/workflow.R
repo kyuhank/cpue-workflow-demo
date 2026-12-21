@@ -274,10 +274,10 @@ workflow_record <- function(workflow, key, result, run_id, folder, runtime) {
     record$execution$image_id <- runtime$software$image_id
   }
   # A process-mode job ran inside the batch job's declared image; its receipt says so.
-  process <- identical(runtime$software$execution, "process")
+  process <- identical(runtime$descriptor$execution, "process")
   if (process) {
     record$execution$runtime <- "process"
-    record$execution$image_verification <- runtime$software$image_verification
+    record$execution$image_verification <- runtime$descriptor$image_verification
   }
   calculation_path <- file.path(folder, if (process) "process-inside-job.json" else "container-inside-job.json")
   if (file.exists(calculation_path)) {
@@ -285,7 +285,7 @@ workflow_record <- function(workflow, key, result, run_id, folder, runtime) {
     if (!identical(calculation$job, key) || calculation$exit_code != 0L ||
       !identical(calculation$running, FALSE) ||
       !identical(calculation$image_id, runtime$software$image_id) ||
-      (process && (!identical(calculation$execution, "process") || !identical(calculation$image, runtime$software$container)))) {
+      (process && (!identical(calculation$execution, "process") || !identical(calculation$image, runtime$descriptor$image)))) {
       stop("Calculation receipt differs from the completed job: ", key)
     }
     response_path <- file.path(folder, "response.json")

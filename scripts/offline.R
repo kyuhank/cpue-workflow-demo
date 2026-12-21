@@ -34,6 +34,15 @@ offline_image <- function(image) {
   if (identical(runtime_mode(), "process")) return(runtime_declared_image(image))
   runtime_image(image$image_id, image$platform, pull = "never", preserved = image)
 }
+# What a runtime check established: Docker verifies image bytes; process mode only
+# compares the declared image with each preserved one.
+offline_runtime_statement <- function() {
+  if (identical(runtime_mode(), "process")) {
+    "Verified preserved files. Every required runtime equals the image this batch job declares; its bytes are not verified in process mode.\n"
+  } else {
+    "Verified preserved files and every required runtime.\n"
+  }
+}
 offline_archives <- function(root, directory, mode) {
   catalogue <- offline_catalogue(root)
   dir.create(directory, recursive = TRUE, showWarnings = FALSE)
@@ -197,13 +206,15 @@ offline_main <- function(args = commandArgs(trailingOnly = TRUE)) {
   source(file.path(root, "R/sources.R"))
   source(file.path(root, "R/runtime.R"))
   source(file.path(root, "scripts/release.R"))
+  if (length(args) && args[[1L]] %in% c("archive-save", "archive-load", "archive-verify") && identical(runtime_mode(), "process")) {
+    stop("Image archives require Docker; run them without PAPER_RUNTIME=process")
+  }
   workflow_require()
   if (!length(args)) stop("Use reproduce [JOB], compare [JOB], run, job JOB, check, or archive-save|archive-load|archive-verify DIRECTORY")
   command <- args[[1L]]
   args <- args[-1L]
   release_manifest(root)
   if (command %in% c("archive-save", "archive-load", "archive-verify")) {
-    if (identical(runtime_mode(), "process")) stop("Image archives require Docker; run them without PAPER_RUNTIME=process")
     if (length(args) != 1L) stop("Supply the runtime archive directory")
     offline_archives(root, args[[1L]], sub("^archive-", "", command))
     return(invisible(NULL))
@@ -229,7 +240,7 @@ offline_main <- function(args = commandArgs(trailingOnly = TRUE)) {
   catalogue <- offline_catalogue(root)
   if (command != "compare") for (image in catalogue$images) offline_image(image)
   if (command == "check") {
-    cat("Verified preserved files and every required runtime.\n")
+    cat(offline_runtime_statement())
     return(invisible(NULL))
   }
   output <- path.expand(output)

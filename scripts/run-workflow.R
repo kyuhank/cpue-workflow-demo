@@ -39,7 +39,11 @@ if (!command %in% c("run", "plan", "bundle", "compare")) stop("Choose run, plan,
 # --runtime process runs each job as a child process inside the image this coordinator
 # already runs in (see OFFLINE.md); the default remains one Docker container per job.
 if (!is.null(options_cli$runtime)) Sys.setenv(PAPER_RUNTIME = options_cli$runtime)
-if (exists("runtime_mode", mode = "function")) invisible(runtime_mode())
+if (exists("runtime_mode", mode = "function") && identical(runtime_mode(), "process") &&
+  command == "run" && !is.null(options_cli$bundle)) {
+  # A bundle's runtime catalogue needs image config IDs and layers, which a process run cannot record.
+  stop("A process-mode run cannot be bundled: the offline release format requires Docker image identities")
+}
 settings <- if (is.null(options_cli$settings)) list() else json_read(options_cli$settings)
 if (isTRUE(options_cli$offline)) Sys.setenv(PAPER_OFFLINE = "1")
 execution <- list(max_workers = as.integer(options_cli$max_workers), offline = isTRUE(options_cli$offline), local = isTRUE(options_cli$local))
