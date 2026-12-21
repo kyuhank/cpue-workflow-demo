@@ -615,7 +615,7 @@ dialog iframe {
   font-size: 12px;
   overflow-wrap: anywhere;
 }
-#output-record {
+#output-record, #output-notices {
   padding: 24px;
   max-height: calc(100% - 143px);
   overflow: auto;
@@ -632,6 +632,9 @@ dialog iframe {
 .record-image-digest { display: block; margin-top: 9px; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
 .record-source { display: inline-block; margin: 12px 18px 0 0; font-size: 13px; }
 #output-record > h3 { font-size: 16px; margin: 24px 0 12px; }
+.notices { max-width: 760px; font-size: 14px; line-height: 1.6; }
+.notices h3 { font-size: 16px; margin: 20px 0 8px; }
+.notices p { overflow-wrap: anywhere; }
 .record-inputs { display: grid; gap: 8px; }
 .record-input { display: flex; align-items: center; gap: 16px; padding: 14px; text-align: left; background: white; border: 1px solid var(--line); border-radius: 8px; }
 .record-input strong { flex: 1; }

@@ -1753,6 +1753,8 @@ function displayOutput(title, output, kind = "Job output") {
   $("output-frame").hidden = false;
   $("output-json").hidden = true;
   $("output-record").hidden = true;
+  $("output-notices").hidden = true;
+  document.querySelector("#output-dialog > nav").hidden = false;
   $("output-table").hidden = true;
   const dataJob = typeof DATA_VIEW_JOBS !== "undefined" && DATA_VIEW_JOBS.includes(output.record?.job) && Boolean(payload.saved?.snapshot_base64);
   document.querySelector('[data-output="table"]').hidden = !dataJob;
@@ -1761,7 +1763,6 @@ function displayOutput(title, output, kind = "Job output") {
     button.disabled = button.dataset.output !== "report" && !output.record;
   });
   $("output-dialog").showModal();
-  // Data jobs open on their tables; the PDF stays one click away.
   // The PDF opens first; the Data view tab beside it opens the saved database.
 }
 async function openOutput(key) {
@@ -1830,14 +1831,45 @@ function openHeaderReport(key, title) {
 }
 $("cpue-results").onclick = () => openHeaderReport("cpue_summary", "Compare CPUE results");
 $("example").onclick = () => openHeaderReport("assessment_report", "Assessment report");
+// Notices are short Markdown: headings, paragraphs, links and code spans.
+function noticeLink(href) {
+  return /^https?:\/\//.test(href) ? href
+    : "https://github.com/kyuhank/cpue-workflow-demo/blob/main/" + href.replace(/^\.\//, "");
+}
+function renderNotices(text) {
+  const box = uiElement("div", "notices");
+  for (const block of text.split(/\n\s*\n/)) {
+    const lines = block.trim();
+    if (!lines) continue;
+    const heading = /^(#+)\s+(.*)$/.exec(lines);
+    const element = uiElement(heading ? "h3" : "p");
+    const body = heading ? heading[2] : lines.replace(/\s*\n\s*/g, " ");
+    const pattern = /\[([^\]]+)\]\(([^)\s]+)\)|`([^`]+)`/g;
+    let last = 0, match;
+    while ((match = pattern.exec(body))) {
+      element.append(body.slice(last, match.index));
+      if (match[1]) {
+        const link = uiElement("a", "", match[1]);
+        link.href = noticeLink(match[2]);
+        link.target = "_blank";
+        link.rel = "noopener";
+        element.append(link);
+      } else {
+        element.append(uiElement("code", "", match[3]));
+      }
+      last = pattern.lastIndex;
+    }
+    element.append(body.slice(last));
+    box.append(element);
+  }
+  return box;
+}
 $("licences").onclick = () => {
-  const pre = document.createElement("pre");
-  pre.textContent = payload.notices;
-  displayOutput("Sources and licences", {
-    html:
-      '<!doctype html><meta charset="utf-8"><style>body{padding:24px;font:14px/1.6 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>' +
-      pre.outerHTML,
-  }, "Preserved software");
+  displayOutput("Sources and licences", { html: "<!doctype html>" }, "About");
+  $("output-frame").hidden = true;
+  document.querySelector("#output-dialog > nav").hidden = true;
+  $("output-notices").replaceChildren(renderNotices(payload.notices.replace(/^# .*\n/, "")));
+  $("output-notices").hidden = false;
 };
 $("output-close").onclick = () => $("output-dialog").close();
 $("output-dialog").addEventListener("close", () => {
