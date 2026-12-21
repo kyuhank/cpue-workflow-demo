@@ -1,5 +1,20 @@
 # cpue-workflow-demo NEWS
 
+## 1.19.0 (2026-12-22)
+
+- Reports: statements corrected and computed from the saved results (the
+  constant-catch rule and its 40% harvest limit, the reference catch against
+  MSY, the effect of effort creep and of the growth rate); repeated text and
+  the diagonal mark removed; the CPUE report plots the relative indices; the
+  MSE catch axis follows the data.
+- Data guide: the rule for the six cell-quarter strata is stated, with the two
+  left out; the catch area, data notice and masking follow the WCPFC notes.
+- Page: one name for each job, taken from `workflow/jobs.json`; "Run record"
+  and "Event log" labels; plain About page; version history link.
+- Offline copy: the image pull step is given in README, OFFLINE.md and
+  START-HERE.
+- Results are unchanged: every job's `output.json` is the same as in 1.18.0.
+
 ## 1.18.0 (2026-12-16)
 
 - The demo is now called Traceable CPUE Workflow. The repositories are renamed

@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Cite the version used in your analysis."
 type: software
 title: "Traceable CPUE Workflow: from longline data to stock assessment and MSE"
-version: 1.18.0
-date-released: 2026-12-16
+version: 1.19.0
+date-released: 2026-12-22
 authors:
   - family-names: Kim
     given-names: Kyuhan

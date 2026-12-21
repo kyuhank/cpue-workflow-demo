@@ -18,7 +18,7 @@ To run this job, and any jobs it needs, from the repository root:
 make job JOB=qc
 ```
 
-The code is in [run.R](https://github.com/kyuhank/cpue-workflow-cpue/blob/4009d908f69b7e8fdd4a775c7ca936acd2566a77/jobs/qc/run.R). It takes the `context` passed by the coordinator and uses
+The code is in [run.R](https://github.com/kyuhank/cpue-workflow-cpue/blob/18fac5a66fdb777a50e8e394780ded5944629712/jobs/qc/run.R). It takes the `context` passed by the coordinator and uses
 the repository's shared libraries, so a copied `run.R` does not run on its own.
 See the [job guide](../README.md) for output options.
 
@@ -26,7 +26,7 @@ See the [job guide](../README.md) for output options.
 | --- | --- |
 | `runs/qc/output.json` | result values |
 | `runs/qc/report.pdf` | report (Quarto PDF) |
-| `runs/qc/report.html` | result page, made by the [renderer](https://github.com/kyuhank/cpue-workflow-cpue/blob/4009d908f69b7e8fdd4a775c7ca936acd2566a77/R/render.R) |
+| `runs/qc/report.html` | result page, made by the [renderer](https://github.com/kyuhank/cpue-workflow-cpue/blob/18fac5a66fdb777a50e8e394780ded5944629712/R/render.R) |
 | `runs/qc/record.json` | run record: inputs and the jobs that made them, settings, code and software |
 
 **Used by:** [Database (`database`)](../database/README.md).
