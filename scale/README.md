@@ -26,5 +26,10 @@ What `check-grid.py` requires:
 - each job has as many distinct outputs as distinct combinations of the settings
   upstream of it.
 
+Coordinator time per job (`coordinator_seconds_per_job_upper_bound`) is the
+workflow's wall time minus the times in the jobs' process receipts, divided by
+22. It is an upper bound: it also holds the coordinator's start, image and
+software probes, and the first submission run before the QC return.
+
 The 144 points are separate workflows, not one graph of 3,168 jobs: the planner
 and the state file stay at 22 jobs per workflow.

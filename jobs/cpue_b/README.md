@@ -1,8 +1,8 @@
 # CPUE analysis B (`cpue_b`)
 
-Estimate the alternative annual CPUE index with a year-and-quarter quasipoisson GLM and an assumed effort creep of 1% a year.
+Estimate the alternative annual CPUE index with a year-and-quarter quasipoisson GLM and an assumed effort creep (1% a year by default).
 
-**Steps:** Catch and effort rows → effective effort (1% a year creep) → year-and-quarter GLM → annual CPUE index B.
+**Steps:** Catch and effort rows → effective effort (assumed creep) → year-and-quarter GLM → annual CPUE index B.
 
 **Inputs:** The aggregate `sets` rows in `runs/extract/output.json`.
 
@@ -10,7 +10,7 @@ Estimate the alternative annual CPUE index with a year-and-quarter quasipoisson 
 
 **Settings:** `effort_creep_b`, recorded as `effort_creep` (default: 0.01 per year; choices 0, 0.005, 0.01, 0.02).
 
-Reported hooks in year y are multiplied by 1.01^(y − first year) before fitting, so index B falls about 1% a year faster than it would without creep. The offset (on effective hooks), prediction strata and first-year scaling are the same as for A, but the model has quarter effects instead of cell–quarter effects. On these data, quarter effects partly mix in differences between areas. The output gives nominal fish per 1,000 reported hooks and standardised fish per 1,000 effective hooks. The synthetic test data keep the earlier year-only Poisson example.
+Reported hooks in year y are multiplied by (1 + c)^(y − first year) before fitting, where c is the creep rate; at the default c = 0.01, index B falls about 1% a year faster than it would without creep. The offset (on effective hooks), prediction strata and first-year scaling are the same as for A, but the model has quarter effects instead of cell–quarter effects. On these data, quarter effects partly mix in differences between areas. The output gives nominal fish per 1,000 reported hooks and standardised fish per 1,000 effective hooks. The synthetic test data keep the earlier year-only Poisson example.
 
 To run this job, and any jobs it needs, from the repository root:
 

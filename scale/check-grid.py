@@ -70,7 +70,7 @@ def folder_problems(summary, settings, keys):
     return problems
 
 
-def check_point(point, d, keys, children, report, fresh):
+def check_point(point, d, keys, children, report, fresh, changed):
     """Check one grid point's two folders, its tamper test and its rerun."""
     pid = point["id"]
     times = dict(line.split(": ", 1) for line in (d / "times.txt").read_text().split("\n") if ": " in line)
@@ -89,7 +89,7 @@ def check_point(point, d, keys, children, report, fresh):
             report["problems"].append(f"{pid} {name}: record check failed")
     if not complete:
         return
-    fresh[pid] = before
+    fresh[pid], changed[pid] = before, after
     tamper = load(d / "tamper.json")
     report["tamper_files"].add(tamper.get("file"))
     if not (tamper.get("detected") and tamper.get("restored_clean")):
@@ -118,24 +118,24 @@ def main(results):
               "tamper_files": set(), "distinct_outputs": {}}
     report["problems"] += [f"{pid}: results in {len(ds)} folders" for pid, ds in found.items() if len(ds) > 1]
     found = {pid: ds[0] for pid, ds in found.items() if len(ds) == 1}
-    fresh = {}
+    fresh, changed = {}, {}
     for point in grid["points"]:
         pid = point["id"]
         if pid not in found:
             report["problems"].append(f"{pid}: no single result")
             continue
         try:
-            check_point(point, found[pid], keys, children, report, fresh)
+            check_point(point, found[pid], keys, children, report, fresh, changed)
         except ResultError as error:
             report["problems"].append(f"{pid}: {error}")
             fresh.pop(pid, None)
+            changed.pop(pid, None)
             point.pop("_times", None)
 
     for point in grid["points"]:
         pid, nb = point["id"], point["neighbour"]
-        if pid in found and nb in fresh and (found[pid] / "changed.json").is_file():
-            after = load(found[pid] / "changed.json")
-            differ = [k for k in keys if after["jobs"][k]["output_on_disk"] != fresh[nb]["jobs"][k]["output_on_disk"]]
+        if pid in changed and nb in fresh:
+            differ = [k for k in keys if changed[pid]["jobs"][k]["output_on_disk"] != fresh[nb]["jobs"][k]["output_on_disk"]]
             if differ:
                 report["problems"].append(f"{pid}: selective rerun differs from fresh {nb} in {differ}")
     for job in sorted(keys):
@@ -184,7 +184,7 @@ def main(results):
         "inside_job_seconds_per_workflow": summary([t["inside_jobs"] for t in timing]),
         # Upper bound: also holds child processes that keep no receipt (the first submission
         # run before the QC return, image and software probes) and the coordinator's R start.
-        "coordinator_seconds_per_job": summary([t["outside_per_job"] for t in timing]),
+        "coordinator_seconds_per_job_upper_bound": summary([t["outside_per_job"] for t in timing]),
         "changed_workflow_seconds": summary([t["changed_wall"] for t in timing]),
         "grid_wall_minutes": round((max(stamps) - min(stamps)).total_seconds() / 60, 1) if stamps else None,
     })
