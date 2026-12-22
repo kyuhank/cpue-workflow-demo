@@ -42,8 +42,9 @@ with sync_playwright() as playwright:
             expect(frame.locator('svg:visible, img:visible').first).to_be_visible()
             assert frame.locator('details, summary').count() == 0
             expect(frame.locator('table:visible').first).to_be_visible()
-        assert 'capped at 40% of starting biomass' in body and 'same saved errors and cases' in body
-        assert 'trial fractions are not calibrated management risks' in body
+        # Key facts of the trials, not exact sentences, so wording can be edited.
+        # The caveat that trial percentages are not calibrated risks is stated once, in the MSE report.
+        assert '40% of the biomass at the start of that year' in body and 'saved errors' in body
         assert page.evaluate('Object.keys(currentOutput.record.inputs)') == ['mse_prepare']
         close_pdf_output(page)
     reports = {}
@@ -53,14 +54,14 @@ with sync_playwright() as playwright:
         reports[key], _ = assert_pdf_output(page, key, expected, save=True)
         assert reports[key].strip()
         if key == 'mse_summary':
-            assert all(phrase in reports[key] for phrase in ('Final B/K', 'Mean catch (t/y)', 'Constant catch', 'Index rule', 'Buffered rule'))
+            assert all(phrase in reports[key] for phrase in ('B/K', 'Mean catch (t)', 'Below 0.2 (%)', 'Constant catch', 'Index rule', 'Buffered rule'))
             assert set(page.evaluate('Object.keys(currentOutput.record.inputs)')) == set(PEERS)
         else:
             assert page.evaluate('Object.keys(currentOutput.record.inputs)') == ['mse_summary']
             rendering = page.evaluate('currentOutput.record.report_rendering')
             assert rendering['engine'] == 'Quarto' and rendering['quarto_executed'] is True
-            assert 'capped at 40% of starting biomass' in reports[key]
-            assert 'trial fractions are not calibrated management risks' in reports[key]
+            assert '40% of the biomass at the start of that year' in reports[key] and 'same saved errors' in reports[key]
+            assert 'not calibrated' in reports[key]
         close_pdf_output(page)
     assert reports['mse_report'] != reports['mse_summary']
     page.close()

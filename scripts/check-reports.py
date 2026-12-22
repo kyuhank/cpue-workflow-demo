@@ -37,7 +37,9 @@ with sync_playwright() as playwright:
             if key.startswith(('cpue_', 'assessment_', 'mse_')) and key != 'mse_prepare':
                 assert frame.locator('img, svg').count() >= 1, key
             if key in ('cpue_a', 'cpue_b', 'cpue_report'):
-                assert all(phrase in text.casefold() for phrase in (
+                # Key facts of the method, not exact sentences, so wording can be edited.
+                folded = ' '.join(text.casefold().replace('-', '').split())
+                assert all(phrase in folded for phrase in (
                     'quasipoisson glm', 'nominal = 1,000', 'annual fish / annual hooks',
                     'relative index passed to assessment')), key
                 analyses = output['output'].get('analyses', {key: output['output']})
