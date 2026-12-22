@@ -5,7 +5,7 @@ runtime_bindings: components/<analysis>/runtime.json
 repositories:
   cpue:
     repository: https://github.com/kyuhank/cpue-workflow-cpue
-    commit: 7986e29ba30449f6a7934246c81d449e3b8a6e77
+    commit: f53975a32435635583c6a9108e9d85502451be6f
     jobs: [submission, qc, database, extract, cpue_a, cpue_b, cpue_summary, cpue_report]
     library: R/cpue.R
   assessment:

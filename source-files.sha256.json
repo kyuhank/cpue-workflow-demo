@@ -3,7 +3,7 @@
   "repositories": {
     "cpue": {
       "repository": "https://github.com/kyuhank/cpue-workflow-cpue",
-      "commit": "7986e29ba30449f6a7934246c81d449e3b8a6e77",
+      "commit": "f53975a32435635583c6a9108e9d85502451be6f",
       "files": {
         "LICENSE": "26c8d9e75d01952b966e310e5133714f48891fd9c1d3834ab8420c5681536403",
         "Makefile": "d7fe71c72ea1b9a520e93815a82a402203e7337b97f20cac2a6d23d4b0124f82",
@@ -18,8 +18,8 @@
         "jobs/README.md": "f0c397c4c901bca576696949e930dabb203a5a3361074e808fd9fa10f0e04eb8",
         "jobs/cpue_a/README.md": "7aff0ea95c0ca9bd21aa935c03f9bbd97299ccb1dba2b6d380849872dbf72966",
         "jobs/cpue_a/run.R": "b3077be9fa282c54d4769dc8142659cf6b1ae28c53155641651b4ed97af6d51e",
-        "jobs/cpue_b/README.md": "a011852a31f8e61bcd2cc4d60d9f552477a6496c0ccc4c07fa282fa28d6079d3",
-        "jobs/cpue_b/run.R": "b9ba27bad4b00ef35a91528afe429b746b43bf8fa6af1794a75bb39798288f82",
+        "jobs/cpue_b/README.md": "0fd718927c3bde96dfd8ba8824f508b677c3359b02f4dd9d548c8b9d7f6d92ec",
+        "jobs/cpue_b/run.R": "7b789e76410b171e1b47ceb7fcbc65387449932826ab9ed900abe0908e5fc48f",
         "jobs/cpue_report/README.md": "d8d80e59da1d7a9f782fc5fd69ae915a33d5d6f64f53c57895f59a23a9e34daa",
         "jobs/cpue_report/report.qmd": "a56f2a8998f8100b3b69bf858fb2889ec4145de19367e913523aa4b402196ba0",
         "jobs/cpue_report/run.R": "71deefbab947d096f044d675691d1640e6a2b16276ce100017ee4d91a32d3694",

@@ -133,7 +133,7 @@
       "description": "Report the tested procedures, their trade-offs and the limits of the example."
     }
   ],
-  "defaults": {"last_year": 2023, "min_hooks_a": 0, "growth_rate_2": 0.3, "mse": true, "mse_buffer": 0.8},
+  "defaults": {"last_year": 2023, "min_hooks_a": 0, "effort_creep_b": 0.01, "growth_rate_2": 0.3, "mse": true, "mse_buffer": 0.8},
   "stages": [
     ["submission"],
     ["qc"],

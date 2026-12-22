@@ -133,6 +133,20 @@ failed_setting <- tryCatch(
   error = function(error) TRUE
 )
 stopifnot(failed_setting)
+# The effort creep of CPUE B is a setting: a change makes the CPUE B record stale and keeps
+# every record that does not descend from it; unsupplied rates are refused.
+stopifnot(identical(workflow_job_settings(workflow, "cpue_b"), list(effort_creep = 0.01)))
+stopifnot(tryCatch({ workflow_configure(workflow, list(effort_creep_b = 0.03)); FALSE }, error = function(error) TRUE))
+descendants <- function(key) {
+  children <- names(Filter(function(job) key %in% unlist(job$parents), workflow$config$jobs))
+  unique(c(children, unlist(lapply(children, descendants))))
+}
+workflow_configure(workflow, list(effort_creep_b = 0))
+stopifnot(!workflow_valid(workflow, "cpue_b"),
+          all(vapply(setdiff(names(workflow$records), c("cpue_b", descendants("cpue_b"))),
+                     function(key) workflow_valid(workflow, key), logical(1))))
+workflow_configure(workflow, list(effort_creep_b = 0.01))
+stopifnot(all(vapply(names(workflow$records), function(key) workflow_valid(workflow, key), logical(1))))
 old_records <- lapply(workflow$records, json_encode)
 # The CPUE handover is confirmed only after the CPUE report of this round has its run record, so
 # the test checks that a waiting handover does not hold back jobs that do not depend on it,
