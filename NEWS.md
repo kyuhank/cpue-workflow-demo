@@ -1,6 +1,6 @@
 # cpue-workflow-demo NEWS
 
-## Unreleased
+## 1.21.0 (2026-12-23)
 
 - New workflow setting `effort_creep_b`: the effort creep that CPUE analysis B
   assumes (0, 0.005, 0.01 or 0.02 a year; default 0.01). It was fixed in code;
