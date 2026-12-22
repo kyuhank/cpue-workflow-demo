@@ -19,7 +19,7 @@
   "job": "qc",
   "timeout_seconds": 300,
   "input_sha256": {
-    "report-data.json": "985cf1c5e4b4b2bf1ab90aa365fe30a7dda86d3eb8c3cdeec2709ae04be52292"
+    "report-data.json": "00ab72192469f21a3f0bf03d177da66006fa445f093bc557e8af14590019a64e"
   },
   "presentation_source_sha256": "1b782eebc4a33253ed9c1a17840101432969d35d8f62bd3d6918c8e3fbfd53bd",
   "software": {
@@ -49,16 +49,16 @@
     "report-job.txt"
   ],
   "artifact_sha256": {
-    "report.html": "628e7e2cea1e613a0a74970df4a38b05ada36d2da3ec6ebcde796f2fe4765b4a",
-    "report.pdf": "3635f049b7f9769dd423a26949bd87eeca34a7c21ed8d9a8a5720748450d28fc",
+    "report.html": "ceb85234c96817838a90aecaaad324f9c534806c7bb277b2b4ac7ae5a2a3ef97",
+    "report.pdf": "37a02736ec4a912f60babcf8b1f831d62ed665da4509b9fb0269afe8aa9c3824",
     "report.qmd": "1b782eebc4a33253ed9c1a17840101432969d35d8f62bd3d6918c8e3fbfd53bd",
-    "report-data.json": "985cf1c5e4b4b2bf1ab90aa365fe30a7dda86d3eb8c3cdeec2709ae04be52292",
-    "report.typ": "bd197970a0570d45f4dae504a9de69660d914d1a729ec485beb4fe9f02a7f3f2",
-    "report.html.md": "dd540ddf299b1e2e8348c3a8897e4ad35ce2d555e2656678489145cc20ecf046",
-    "report.typst.md": "0fc78726a10920d367412a5dd0e90e5f7d11a2b56012d3422b8b85e1d8a1ae86",
+    "report-data.json": "00ab72192469f21a3f0bf03d177da66006fa445f093bc557e8af14590019a64e",
+    "report.typ": "8c4bd8fdfebf4283250a9b493ea19e5cee4ea705890f668c93097af31aa7042f",
+    "report.html.md": "be497dd8135a9468e5b54701ccda56b924a54b5af864ceea70642939a59cad11",
+    "report.typst.md": "99ca4422cdd6d85ad2d453a0f8a9aa0345d45a3a5ef2e7bf1b81f4f8280cb208",
     "report-html.log": "98abd266646ada1e8e7973ced31629999b7d9feab9330ecfd3e53833ede0ce00",
     "report-typst.log": "8e48dc5159695b544c75bac0cee43af4bfd7c1fc8edd005018077b3a5e9c5574",
-    "report-view.R": "e3a6cb8651b6c5685f64e84228afed006eef8025eef71fcd1e8262ff99af5ac7",
+    "report-view.R": "043538c19923336eaf585a5712521d8f96b432228a09fbdfd8c363277e482304",
     "report-job.txt": "6fd3346a0ad6fae87e46a15bde522ace0a92319f2f968ec4b352c6f3c2d3c504"
   }
 }

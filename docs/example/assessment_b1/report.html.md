@@ -71,7 +71,7 @@ th { font-weight: 600; color: #243649; border-bottom: 1px solid #8e9ba5; }
 
 
 ```{=html}
-<p class="demo-strip">Teaching example with public data; not management advice</p><header class="report-head kind-analysis"><p class="kind">Analysis note</p><h1>Assessment B1</h1><p class="meta">Assessment analyst · Run 12 (round 1) · Data 2000–2021</p></header>
+<p class="demo-strip">Teaching example with public data; not management advice</p><header class="report-head kind-analysis"><p class="kind">Analysis note</p><h1>Assessment B1</h1><p class="meta">Assessment analyst · Run 13 (round 1) · Data 2000–2021</p></header>
 ```
 
 
@@ -134,7 +134,7 @@ This fit goes to the assessment comparison and to the management trials.
 <footer class="report-record">
 ```
 
-[Saved results](report-data.json) · [Run record](record.json) · [Code 82b206dc](https://github.com/kyuhank/cpue-workflow-assessment/commit/82b206dce4b55ba9ff7e4f941e5e272a8ea77c56) · [Workflow f25ba871](https://github.com/kyuhank/cpue-workflow-demo/commit/f25ba871f10fb7ebaf7a56d3021f674f07a8f5e1) · Image 9dea950a713b.
+[Saved results](report-data.json) · [Run record](record.json) · [Code 915bdb0e](https://github.com/kyuhank/cpue-workflow-assessment/commit/915bdb0e0e682efc790398ee24ddf664e162f5ea) · [Workflow 09491bc4](https://github.com/kyuhank/cpue-workflow-demo/commit/09491bc4725239f98bf30afade27ee16cd221853) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [YB_WCPFC_2026-02-25.zip](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

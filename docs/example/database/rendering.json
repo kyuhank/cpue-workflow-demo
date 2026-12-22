@@ -19,7 +19,7 @@
   "job": "database",
   "timeout_seconds": 300,
   "input_sha256": {
-    "report-data.json": "4f19dfd017564c89a1f28ead8a0c92f799d6fda2677b637be9775b498b573408"
+    "report-data.json": "64afbf7126e51869560f3ee4826441f931e3307755cce9b21963b88efe76ba12"
   },
   "presentation_source_sha256": "1b782eebc4a33253ed9c1a17840101432969d35d8f62bd3d6918c8e3fbfd53bd",
   "software": {
@@ -51,18 +51,18 @@
     "report-job.txt"
   ],
   "artifact_sha256": {
-    "report.html": "675b47161668fb2b956d411d54297da2d328c3a4476cb29e6427efcb81cb053e",
-    "report.pdf": "ee19f28e2ae2df2af3c0fe84a4abf3ee3c2497eaeeb838a1847433c5d6bf633b",
+    "report.html": "da74a538527a892eeee8512b4ee40363af228d51d2838a2497b5729ada3e2eab",
+    "report.pdf": "4ffe20f2d73e246f2725f3e179793847ee808a4a4464bb14eaece99afe0b4afd",
     "report.qmd": "1b782eebc4a33253ed9c1a17840101432969d35d8f62bd3d6918c8e3fbfd53bd",
-    "report-data.json": "4f19dfd017564c89a1f28ead8a0c92f799d6fda2677b637be9775b498b573408",
-    "report.typ": "9fe191deea798470829e1845f67f61609c7898fc1eb1903af2c1906ddce34f79",
-    "report.html.md": "429c1237bba308f4d3f0664ac73d4356df1de603e701f661f1777f33edf3bfe2",
-    "report.typst.md": "5862b67ace88698151185c20f7342b692a1883390ed88e16f589fe0fffdf3ff0",
+    "report-data.json": "64afbf7126e51869560f3ee4826441f931e3307755cce9b21963b88efe76ba12",
+    "report.typ": "5bc5b8968800919e138a9aa04857ae1241ca623ef4c82bd8e7c59bf9b08b0c8e",
+    "report.html.md": "9cec28d1016235cbe431d0fc27f991267c682ea738db57de7707578e28512e67",
+    "report.typst.md": "a9e91c275f2c5a3a7f6214748cf4f19535b3a389377c11612483e6f91e00bb5e",
     "report_files/figure-html/unnamed-chunk-1-1.svg": "d880b4f414db3f2b431435a0a325be7e228ed13ba6893983c553706da255a45c",
     "report_files/figure-typst/unnamed-chunk-1-1.svg": "d880b4f414db3f2b431435a0a325be7e228ed13ba6893983c553706da255a45c",
     "report-html.log": "98abd266646ada1e8e7973ced31629999b7d9feab9330ecfd3e53833ede0ce00",
     "report-typst.log": "8e48dc5159695b544c75bac0cee43af4bfd7c1fc8edd005018077b3a5e9c5574",
-    "report-view.R": "e3a6cb8651b6c5685f64e84228afed006eef8025eef71fcd1e8262ff99af5ac7",
+    "report-view.R": "043538c19923336eaf585a5712521d8f96b432228a09fbdfd8c363277e482304",
     "report-job.txt": "b66a511aeb53cea14af7ad2300ed0aa020b74e73fe664f1d3ff3cfe1e2b5f925"
   }
 }
