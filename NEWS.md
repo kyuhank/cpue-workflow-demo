@@ -1,14 +1,5 @@
 # cpue-workflow-demo NEWS
 
-## Unreleased
-
-- Batch clusters: `PAPER_RUNTIME=process` (or `--runtime process`) runs each
-  job's Make target as a child process when the coordinator already runs inside
-  the pinned image, for example in an HTCondor docker-universe job. The image the
-  batch job declares must equal each job's image. Records state `execution:
-  process` and `image_verification: declared-not-verified`. Docker remains the
-  default and is unchanged. See "Running on a batch cluster" in OFFLINE.md.
-
 ## 1.19.0 (2026-12-22)
 
 - Reports: statements corrected and computed from the saved results (the
@@ -20,6 +11,10 @@
   left out; the catch area, data notice and masking follow the WCPFC notes.
 - Page: one name for each job, taken from `workflow/jobs.json`; "Run record"
   and "Event log" labels; plain About page; version history link.
+- HTCondor and other batch clusters: `PAPER_RUNTIME=process` runs each job as a
+  process inside the pinned image when the coordinator itself runs in that image;
+  run records say the image was declared, not verified. See OFFLINE.md, "Running
+  on a batch cluster".
 - Offline copy: the image pull step is given in README, OFFLINE.md and
   START-HERE.
 - Results are unchanged: every job's `output.json` is the same as in 1.18.0.
