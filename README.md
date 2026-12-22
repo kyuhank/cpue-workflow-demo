@@ -49,6 +49,21 @@ make reproduce          # rerun the saved jobs and compare the outputs
 The coordinator in this repository runs the jobs in order. The three analysis
 repositories each hold their own R code and Makefile.
 
+## Folders
+
+| Folder | Holds |
+| --- | --- |
+| `R/` | the coordinator: job order, sources, inputs, images, local and hosted runs |
+| `workflow/` | the job list and the SQL that extracts the CPUE records |
+| `scripts/` | Make target scripts and checks (see [scripts/README.md](scripts/README.md)) |
+| `data/` | the public data, their notices and the synthetic example |
+| `jobs/` | one guide per job |
+| `app/` | the web page |
+| `cloud/`, `supabase/` | the hosted service |
+| `docs/` | the published site, the saved example and check records |
+| `tests-r/`, `tests/` | coordinator tests (`make check`) and data import tests |
+| `examples/` | an adaptation to another study (MQMF) |
+
 ## What a run shows
 
 A full run includes a data check. To show the return step, the workflow sets
