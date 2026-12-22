@@ -17,6 +17,10 @@
   on a batch cluster".
 - Offline copy: the image pull step is given in README, OFFLINE.md and
   START-HERE.
+- Archives of versions 1.10.0 to 1.18.0, with their SHA-256 files, moved from
+  the site to the GitHub release `archives-1.10-1.18`
+  (<https://github.com/kyuhank/cpue-workflow-demo/releases/tag/archives-1.10-1.18>),
+  so the site stays well under the GitHub Pages size limit.
 - Results are unchanged: every job's `output.json` is the same as in 1.18.0.
 
 ## 1.18.0 (2026-12-16)
