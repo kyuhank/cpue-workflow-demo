@@ -1,5 +1,18 @@
 # cpue-workflow-demo NEWS
 
+## Unreleased
+
+- Job reports read more like an analyst's notes (analysis repositories cpue
+  f229ee3, assessment 8f456e9, mse 877d42e). CPUE notes give the lowest year
+  and the last year's change, iterations and residual degrees of freedom.
+  Assessment notes give B/K at the start of the next year, harvest rate over
+  r/2, the log-index sum of squares, catch against MSY and residual runs; the
+  comparison says the index does not inform r. MSE tables are split by growth
+  scenario, use AAV and show trial counts. Data notes name the extracted
+  strata and the number of strata fished per year. Plumbing lines and repeated
+  caveats removed. Only report text changed: all 22 `output.json` files are
+  byte-identical to 1.20.0.
+
 ## 1.20.0 (2026-12-23)
 
 - Code layout: R lines wrapped at 120 characters in the coordinator and the
