@@ -18,7 +18,7 @@ To run this job, and any jobs it needs, from the repository root:
 make job JOB=submission
 ```
 
-The code is in [run.R](https://github.com/kyuhank/cpue-workflow-cpue/blob/14e9cda23f2db1eef3e4fbb60cb5db71a0732d19/jobs/submission/run.R). It takes the `context` passed by the coordinator and uses
+The code is in [run.R](https://github.com/kyuhank/cpue-workflow-cpue/blob/f53975a32435635583c6a9108e9d85502451be6f/jobs/submission/run.R). It takes the `context` passed by the coordinator and uses
 the repository's shared libraries, so a copied `run.R` does not run on its own.
 See the [job guide](../README.md) for output options.
 
@@ -26,7 +26,7 @@ See the [job guide](../README.md) for output options.
 | --- | --- |
 | `runs/submission/output.json` | result values |
 | `runs/submission/report.pdf` | report (Quarto PDF) |
-| `runs/submission/report.html` | result page, made by the [renderer](https://github.com/kyuhank/cpue-workflow-cpue/blob/14e9cda23f2db1eef3e4fbb60cb5db71a0732d19/R/render.R) |
+| `runs/submission/report.html` | result page, made by the [renderer](https://github.com/kyuhank/cpue-workflow-cpue/blob/f53975a32435635583c6a9108e9d85502451be6f/R/render.R) |
 | `runs/submission/record.json` | run record: inputs and the jobs that made them, settings, code and software |
 
 **Used by:** [Quality check (`qc`)](../qc/README.md).

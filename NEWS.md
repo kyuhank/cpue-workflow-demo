@@ -1,5 +1,25 @@
 # cpue-workflow-demo NEWS
 
+## Unreleased
+
+- New workflow setting `effort_creep_b`: the effort creep that CPUE analysis B
+  assumes (0, 0.005, 0.01 or 0.02 a year; default 0.01). It was fixed in code;
+  a change now reruns CPUE B and the jobs that use index B only.
+  The live check sends only the settings the hosted service accepts; the
+  hosted coordinator takes the rest from its saved state or its defaults.
+- `scale/`: a scale test that runs the workflow at all 144 combinations of the
+  supplied settings and checks reruns, run records and a one-byte tamper.
+- Job reports read more like an analyst's notes (analysis repositories cpue
+  f53975a, assessment ab61f8e, mse 5236021). CPUE notes give the lowest year
+  and the last year's change, iterations and residual degrees of freedom.
+  Assessment notes give B/K at the start of the next year, harvest rate over
+  r/2, the log-index sum of squares, catch against MSY and a runs test of the
+  residuals; the comparison says when the fit cannot tell the two r values apart. MSE tables are split by growth
+  scenario, use AAV and give trial counts beside percentages. Data notes name the extracted
+  strata and the number of strata fished per year. Plumbing lines and repeated
+  caveats removed. Only report text changed: all 22 `output.json` files are
+  byte-identical to 1.20.0.
+
 ## 1.20.0 (2026-12-23)
 
 - Code layout: R lines wrapped at 120 characters in the coordinator and the

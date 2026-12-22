@@ -118,7 +118,7 @@ local_settings <- function(backend, body) {
   }
   settings <- body$settings
   keys <- names(settings)
-  allowed <- c("last_year", "min_hooks_a", "growth_rate_2", "mse", "mse_buffer")
+  allowed <- c("last_year", "min_hooks_a", "effort_creep_b", "growth_rate_2", "mse", "mse_buffer")
   if (!is.list(settings) || anyDuplicated(keys) || !all(c("last_year", "min_hooks_a", "growth_rate_2") %in% keys) ||
     !all(keys %in% allowed) || ("mse_buffer" %in% keys && !"mse" %in% keys)) {
     local_error("Select the supplied demonstration settings.")
@@ -126,6 +126,7 @@ local_settings <- function(backend, body) {
   member <- function(value, choices) is.numeric(value) && length(value) == 1L && is.finite(value) && value %in% choices
   if (!member(settings$last_year, c(2021, 2022)) || !member(settings$min_hooks_a, c(0, 1000000)) ||
     !member(settings$growth_rate_2, c(.25, .30, .35)) ||
+    ("effort_creep_b" %in% keys && !member(settings$effort_creep_b, effort_creep_choices)) ||
     ("mse" %in% keys && (!is.logical(settings$mse) || length(settings$mse) != 1L || is.na(settings$mse))) ||
     ("mse_buffer" %in% keys && !member(settings$mse_buffer, c(.6, .8, 1))) ||
     (startsWith(body$start, "mse_") && !isTRUE(settings$mse))) {

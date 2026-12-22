@@ -128,6 +128,10 @@ live_previous <- function(update, session_id) {
   }
   previous
 }
+# The settings the hosted request accepts (supabase/functions/paper-api/request.ts);
+# the hosted coordinator takes every other workflow setting from its saved state,
+# or from its defaults when the state has none.
+live_request_keys <- c("last_year", "min_hooks_a", "growth_rate_2", "mse", "mse_buffer")
 live_case <- function(name, config, previous = NULL, connect = FALSE) {
   jobs <- config$jobs
   keys <- names(jobs)
@@ -137,7 +141,8 @@ live_case <- function(name, config, previous = NULL, connect = FALSE) {
     if (fresh) !length(records) else identical(previous$schema_version, 2L) && setequal(names(records), keys),
     "This case requires a fresh reader or a complete schema2 baseline, respectively"
   )
-  settings <- if (fresh) utils::modifyList(config$defaults, list(last_year = 2021L, mse = TRUE)) else previous$settings
+  previous_settings <- utils::modifyList(config$defaults, previous$settings %||% list())
+  settings <- if (fresh) utils::modifyList(config$defaults, list(last_year = 2021L, mse = TRUE)) else previous_settings
   start <- "submission"
   scope <- "workflow"
   handover <- "connected"
@@ -165,7 +170,7 @@ live_case <- function(name, config, previous = NULL, connect = FALSE) {
   } else {
     keys[!vapply(keys, function(key) {
       live_equal(workflow_job_settings(list(settings = settings), key),
-        workflow_job_settings(list(settings = previous$settings), key))
+        workflow_job_settings(list(settings = previous_settings), key))
     }, logical(1))]
   }
   selected <- workflow_downstream(c(start, changed), jobs)
@@ -187,7 +192,9 @@ live_case <- function(name, config, previous = NULL, connect = FALSE) {
   }
   if (connect && length(boundaries)) boundaries <- boundaries[1L]
   list(
-    name = name, body = list(start = start, settings = settings, handover = handover, scope = scope),
+    name = name, settings = settings,
+    body = list(start = start, settings = settings[intersect(live_request_keys, names(settings))],
+      handover = handover, scope = scope),
     run = as.list(selected), retained = as.list(keys[keys %in% setdiff(names(records), selected)]),
     boundaries = boundaries, connect = connect
   )
@@ -463,7 +470,7 @@ live_execute <- function(gate, case, previous) {
       live_assert(identical(value$schema_version, 2L) && live_equal(value$run, case$run) &&
         live_equal(value$retained, case$retained) &&
         identical(value$start, case$body$start) && identical(value$scope, case$body$scope) &&
-        live_equal(value$settings, case$body$settings), "Completed plan/settings differ")
+        live_equal(value$settings, case$settings), "Completed plan/settings differ")
       plans <- Filter(function(event) identical(event$state, "plan"), events)
       live_assert(length(plans) == 1L && live_equal(plans[[1L]]$run, case$run) &&
         live_equal(plans[[1L]]$retained, case$retained), "Published event plan differs")

@@ -68,11 +68,13 @@ workflow_host_software <- function() {
     )
   )
 }
+# Effort creep rates (per year) that CPUE analysis B may assume; 0.01 is the default.
+effort_creep_choices <- c(0, 0.005, 0.01, 0.02)
 workflow_job_settings <- function(workflow, key) {
   switch(key,
     submission = list(last_year = workflow$settings$last_year),
     cpue_a = list(min_hooks = workflow$settings$min_hooks_a),
-    cpue_b = list(effort_creep = 0.01),
+    cpue_b = list(effort_creep = workflow$settings$effort_creep_b),
     assessment_a1 = list(r = 0.25),
     assessment_b1 = list(r = 0.25),
     assessment_a2 = list(r = workflow$settings$growth_rate_2),
@@ -164,6 +166,7 @@ workflow_configure <- function(workflow, settings) {
   if (!setequal(names(candidate), names(workflow$config$defaults))) stop("Unknown analysis setting")
   if (!member(candidate$last_year, 2021:2024)) stop("Select a supplied data snapshot")
   if (!member(candidate$min_hooks_a, c(0, 1000000))) stop("Select a supplied CPUE filter")
+  if (!member(candidate$effort_creep_b, effort_creep_choices)) stop("Select a supplied effort creep for CPUE B")
   if (!member(candidate$growth_rate_2, c(0.25, 0.30, 0.35))) stop("Select a supplied growth setting")
   if (!is.logical(candidate$mse) || length(candidate$mse) != 1L || is.na(candidate$mse))
     stop("Select whether to include MSE")
