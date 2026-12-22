@@ -5,16 +5,16 @@ runtime_bindings: components/<analysis>/runtime.json
 repositories:
   cpue:
     repository: https://github.com/kyuhank/cpue-workflow-cpue
-    commit: bc96c27d84f7526f40abd096c97a5351dc6ee29e
+    commit: 7986e29ba30449f6a7934246c81d449e3b8a6e77
     jobs: [submission, qc, database, extract, cpue_a, cpue_b, cpue_summary, cpue_report]
     library: R/cpue.R
   assessment:
     repository: https://github.com/kyuhank/cpue-workflow-assessment
-    commit: 1075218749c73a937adf3fb1acb4f5ec31d2ed5f
+    commit: ab61f8e1f2e78fd961eefc4126b9336d20544795
     jobs: [prepare_a, prepare_b, assessment_a1, assessment_a2, assessment_b1, assessment_b2, assessment_summary, assessment_report]
     library: R/assessment.R
   mse:
     repository: https://github.com/kyuhank/cpue-workflow-mse
-    commit: 28b7bdd062cb2f51ec529ddeca9c3a78a9c766c4
+    commit: 523602152af40b197c57fb5146f969fdbf15d9d4
     jobs: [mse_prepare, mse_constant, mse_index, mse_buffered, mse_summary, mse_report]
     library: R/mse.R

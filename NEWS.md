@@ -3,7 +3,7 @@
 ## Unreleased
 
 - Job reports read more like an analyst's notes (analysis repositories cpue
-  bc96c27, assessment 1075218, mse 28b7bdd). CPUE notes give the lowest year
+  7986e29, assessment ab61f8e, mse 5236021). CPUE notes give the lowest year
   and the last year's change, iterations and residual degrees of freedom.
   Assessment notes give B/K at the start of the next year, harvest rate over
   r/2, the log-index sum of squares, catch against MSY and a runs test of the
