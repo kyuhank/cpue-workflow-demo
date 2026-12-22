@@ -40,7 +40,8 @@ local_new <- function(root, workspace, port = 8765L, verify = TRUE) {
   root <- normalizePath(root, mustWork = TRUE)
   dir.create(workspace, recursive = TRUE, mode = "0700", showWarnings = FALSE)
   workspace <- normalizePath(workspace, mustWork = TRUE)
-  if (identical(workspace, root) || startsWith(workspace, paste0(root, "/")) || startsWith(root, paste0(workspace, "/"))) {
+  if (identical(workspace, root) || startsWith(workspace, paste0(root, "/")) ||
+    startsWith(root, paste0(workspace, "/"))) {
     stop("Choose a separate workspace outside the extracted source folder")
   }
   for (previous in list.dirs(workspace, recursive = FALSE, full.names = TRUE)) {
@@ -49,7 +50,8 @@ local_new <- function(root, workspace, port = 8765L, verify = TRUE) {
     statuses <- list.files(previous, pattern = "^status\\.json$", recursive = TRUE, full.names = TRUE)
     for (path in statuses) {
       if (local_read(path)$status %in% c("queued", "running", "handover")) {
-        stop("An earlier local run has no completion receipt. Inspect its preserved state before using this workspace: ", path)
+        stop("An earlier local run has no completion receipt. Inspect its preserved state before using this workspace: ",
+          path)
       }
     }
   }
@@ -65,7 +67,8 @@ local_new <- function(root, workspace, port = 8765L, verify = TRUE) {
   backend$sessions <- list()
   backend$workers <- list()
   backend$config <- workflow_spec(root)
-  backend$page <- if (file.exists(file.path(root, "docs/index.html"))) file.path(root, "docs/index.html") else file.path(root, "index.html")
+  backend$page <- if (file.exists(file.path(root, "docs/index.html"))) file.path(root, "docs/index.html") else
+    file.path(root, "index.html")
   if (!file.exists(backend$page)) stop("The saved bundle must include its built index.html")
   backend$public <- local_payload(backend$page)$payload$cloud
   receipt <- json_read(file.path(root, "data/public-data.json"))
@@ -105,7 +108,8 @@ local_status <- function(session) {
   local_read(file.path(local_run_directory(session, current$id), "status.json"))
 }
 local_settings <- function(backend, body) {
-  if (!is.list(body) || anyDuplicated(names(body)) || !setequal(names(body), c("start", "settings", "handover", if ("scope" %in% names(body)) "scope")) ||
+  if (!is.list(body) || anyDuplicated(names(body)) ||
+    !setequal(names(body), c("start", "settings", "handover", if ("scope" %in% names(body)) "scope")) ||
     !is.character(body$start) || length(body$start) != 1L || !body$start %in% names(backend$config$jobs) ||
     !is.character(body$handover) || length(body$handover) != 1L || !body$handover %in% c("manual", "connected") ||
     (!is.null(body$scope) && (!is.character(body$scope) || length(body$scope) != 1L)) ||
@@ -210,27 +214,31 @@ local_worker <- function(backend, session, request, body) {
   result <- NULL
   error <- NULL
   notify <- function(event, state, output = NULL) {
-    if (identical(event$state, "received") && !is.null(state$handover_state$transfer_count)) transfer_count <<- state$handover_state$transfer_count
+    if (identical(event$state, "received") && !is.null(state$handover_state$transfer_count))
+      transfer_count <<- state$handover_state$transfer_count
     count <<- count + 1L
     local_event(directory, event, state, count, request)
   }
   tryCatch(
     {
       local_check(backend$root)
-      handover <- if (identical(body$handover, "manual")) function(boundary, group) local_handover(directory, transfer_count) else NULL
+      handover <- if (identical(body$handover, "manual")) function(boundary, group)
+        local_handover(directory, transfer_count) else NULL
       packages <- c("jsonlite", "digest", "DBI", "RSQLite", "httpuv")
       execution <- list(
         provider = "Local", local = TRUE, offline = TRUE, max_workers = 2L,
         coordinator = list(
           R = R.version.string, platform = R.version$platform,
-          packages = setNames(lapply(packages, function(package) as.character(utils::packageVersion(package))), packages)
+          packages = setNames(lapply(packages, function(package) as.character(utils::packageVersion(package))),
+            packages)
         )
       )
       runner <- new_workflow(output,
         settings = local_settings(backend, body), notify = notify,
         handover = handover, execution = execution
       )
-      notify(list(state = "phase", title = "Preparing local analyses", message = "Using the preserved sources and locally restored job images."), workflow_state(runner))
+      notify(list(state = "phase", title = "Preparing local analyses",
+        message = "Using the preserved sources and locally restored job images."), workflow_state(runner))
       result <- workflow_run(runner, body$start, body$scope %||% "workflow")
       local_bundle(backend, runner, directory)
     },
@@ -265,7 +273,8 @@ local_dispatch <- function(backend, session, body) {
   local_reap(backend)
   settings <- local_settings(backend, body)
   current <- local_status(session)
-  if (!is.null(current) && current$status %in% c("queued", "running", "handover")) local_error("Wait for the current local run.", 409L)
+  if (!is.null(current) && current$status %in% c("queued", "running", "handover"))
+    local_error("Wait for the current local run.", 409L)
   # All source/runtime verification runs before models, never by fetching code.
   local_check(backend$root, images = FALSE)
   request <- list(
@@ -276,7 +285,8 @@ local_dispatch <- function(backend, session, body) {
   dir.create(directory, recursive = TRUE, mode = "0700")
   json_write(request, file.path(directory, "status.json"))
   json_write(list(id = request$id), file.path(session$directory, "current.json"))
-  json_write(list(transfer_count = 0L, connected = identical(body$handover, "connected"), cancelled = FALSE), file.path(directory, "control.json"))
+  json_write(list(transfer_count = 0L, connected = identical(body$handover, "connected"), cancelled = FALSE),
+    file.path(directory, "control.json"))
   process <- parallel::mcparallel(local_worker(backend, session, request, body), silent = TRUE, mc.set.seed = FALSE)
   backend$workers[[request$id]] <- list(process = process, session = session)
   list(id = request$id, status = "queued")
@@ -288,21 +298,24 @@ local_transfer <- function(session, body) {
     local_error("Invalid file transfer identity.")
   }
   status <- local_status(session)
-  if (is.null(status) || !identical(status$id, body$request_id)) local_error("This transfer does not belong to the current local run.")
+  if (is.null(status) || !identical(status$id, body$request_id))
+    local_error("This transfer does not belong to the current local run.")
   directory <- local_run_directory(session, status$id)
   control <- json_read(file.path(directory, "control.json"))
   replay <- control$transfer_count > body$transfer_count
   if (!replay) {
     waiting <- local_read(file.path(directory, "waiting.json"))
     if (is.null(waiting) || !status$status %in% c("running", "handover") ||
-      !identical(as.numeric(waiting$transfer_count), as.numeric(body$transfer_count)) || control$transfer_count != body$transfer_count) {
+      !identical(as.numeric(waiting$transfer_count), as.numeric(body$transfer_count)) ||
+      control$transfer_count != body$transfer_count) {
       local_error("This file transfer is not pending. Wait for the current status.")
     }
     control$transfer_count <- control$transfer_count + 1L
     control$connected <- body$connect
     json_write(control, file.path(directory, "control.json"))
   }
-  list(ok = TRUE, request_id = status$id, transfer_count = control$transfer_count, connected = control$connected, replay = replay)
+  list(ok = TRUE, request_id = status$id, transfer_count = control$transfer_count, connected = control$connected,
+    replay = replay)
 }
 local_output <- function(session, key) {
   output <- file.path(session$directory, "results")
@@ -310,16 +323,20 @@ local_output <- function(session, key) {
   record <- state$records[[key]]
   if (is.null(record)) local_error("This output is not ready.", 409L)
   folder <- source_path(output, key)
-  for (name in c("output.json", "report.html", "report.pdf")) if (!identical(file_sha256(source_path(folder, name)), record$outputs[[name]])) local_error("The saved output checksum differs.", 409L)
+  for (name in c("output.json", "report.html", "report.pdf"))
+    if (!identical(file_sha256(source_path(folder, name)), record$outputs[[name]]))
+      local_error("The saved output checksum differs.", 409L)
   list(
     html = rawToChar(local_bytes(file.path(folder, "report.html"))),
-    pdf_base64 = local_base64(file.path(folder, "report.pdf")), record = record, output = json_read(file.path(folder, "output.json"))
+    pdf_base64 = local_base64(file.path(folder, "report.pdf")), record = record,
+    output = json_read(file.path(folder, "output.json"))
   )
 }
 local_api <- function(backend, method, path, query = list(), body = NULL, authorization = "") {
   local_reap(backend)
   if (path == "/info" && method == "GET") {
-    return(c(backend$public[c("repository", "data_kind", "source_sha256")], list(configured = TRUE, provider = "local")))
+    return(c(backend$public[c("repository", "data_kind", "source_sha256")],
+      list(configured = TRUE, provider = "local")))
   }
   if (path == "/session" && method == "POST") {
     return(local_session(backend))
@@ -349,7 +366,8 @@ local_api <- function(backend, method, path, query = list(), body = NULL, author
   }
   if (path == "/bundle" && method == "GET") {
     status <- local_status(session)
-    if (is.null(status) || !identical(status$status, "complete")) local_error("Download after a successful local run.", 409L)
+    if (is.null(status) || !identical(status$status, "complete"))
+      local_error("Download after a successful local run.", 409L)
     path <- file.path(local_run_directory(session, status$id), "bundle.zip")
     if (!identical(file_sha256(path), status$bundle_sha256)) local_error("The saved bundle checksum differs.", 409L)
     return(list(request_id = status$id, bundle = local_base64(path)))
@@ -362,7 +380,8 @@ local_api <- function(backend, method, path, query = list(), body = NULL, author
   }
   if (path == "/reset" && method == "POST") {
     status <- local_status(session)
-    if (!is.null(status) && status$status %in% c("queued", "running", "handover")) local_error("Wait for the current local run.", 409L)
+    if (!is.null(status) && status$status %in% c("queued", "running", "handover"))
+      local_error("Wait for the current local run.", 409L)
     backend$sessions[[session$id]] <- NULL
     return(list(records = json_object()))
   }
@@ -377,7 +396,8 @@ local_query <- function(value) {
   for (pair in strsplit(value, "&", fixed = TRUE)[[1L]]) {
     pieces <- strsplit(pair, "=", fixed = TRUE)[[1L]]
     key <- utils::URLdecode(pieces[[1L]])
-    if (!key %in% c("session", "after", "job") || !is.null(result[[key]]) || length(pieces) != 2L) local_error("Invalid local query.")
+    if (!key %in% c("session", "after", "job") || !is.null(result[[key]]) || length(pieces) != 2L)
+      local_error("Invalid local query.")
     result[[key]] <- utils::URLdecode(pieces[[2L]])
   }
   result
@@ -385,7 +405,8 @@ local_query <- function(value) {
 local_response <- function(status = 200L, value = NULL, body = NULL, type = "application/json") {
   list(
     status = status,
-    headers = list("Content-Type" = paste0(type, "; charset=utf-8"), "Cache-Control" = "no-store", "X-Content-Type-Options" = "nosniff"),
+    headers = list("Content-Type" = paste0(type, "; charset=utf-8"), "Cache-Control" = "no-store",
+      "X-Content-Type-Options" = "nosniff"),
     body = if (is.null(body)) json_encode(value) else body
   )
 }
@@ -394,10 +415,14 @@ local_http <- function(backend, request) {
     {
       host <- request$HTTP_HOST %||% ""
       origin <- request$HTTP_ORIGIN %||% ""
-      if (!identical(host, paste0("127.0.0.1:", backend$port)) || (nzchar(origin) && !identical(origin, backend$origin))) local_error("Use this server from its loopback page.", 403L)
+      if (!identical(host, paste0("127.0.0.1:", backend$port)) ||
+        (nzchar(origin) && !identical(origin, backend$origin)))
+        local_error("Use this server from its loopback page.", 403L)
       method <- request$REQUEST_METHOD
       path <- request$PATH_INFO %||% "/"
-      if (method == "POST" && (!identical(origin, backend$origin) || !startsWith(request$CONTENT_TYPE %||% "", "application/json"))) local_error("Use a same-origin JSON request.", 403L)
+      if (method == "POST" &&
+        (!identical(origin, backend$origin) || !startsWith(request$CONTENT_TYPE %||% "", "application/json")))
+        local_error("Use a same-origin JSON request.", 403L)
       if (startsWith(path, "/api/")) {
         body <- NULL
         if (method == "POST") {
@@ -405,7 +430,8 @@ local_http <- function(backend, request) {
           if (length(bytes) > 8192L) local_error("Request too large.", 413L)
           body <- jsonlite::fromJSON(if (is.raw(bytes)) rawToChar(bytes) else bytes, simplifyVector = FALSE)
         }
-        return(local_response(value = local_api(backend, method, substring(path, 5L), local_query(request$QUERY_STRING), body, request$HTTP_AUTHORIZATION %||% "")))
+        return(local_response(value = local_api(backend, method, substring(path, 5L), local_query(request$QUERY_STRING),
+          body, request$HTTP_AUTHORIZATION %||% "")))
       }
       if (!identical(method, "GET")) local_error("Use GET.", 405L)
       if (path %in% c("/", "/index.html", "/offline.html")) {
@@ -413,21 +439,26 @@ local_http <- function(backend, request) {
       }
       relative <- sub("^/", "", utils::URLdecode(path))
       base <- dirname(backend$page)
-      if (startsWith(relative, "example/") && !dir.exists(file.path(base, "example")) && dir.exists(file.path(backend$root, "reference"))) {
+      if (startsWith(relative, "example/") && !dir.exists(file.path(base, "example")) &&
+        dir.exists(file.path(backend$root, "reference"))) {
         relative <- sub("^example/", "", relative)
         base <- file.path(backend$root, "reference")
       }
       file <- tryCatch(source_path(base, relative), error = function(error) NULL)
       if (is.null(file) || dir.exists(file)) local_error("File not found.", 404L)
       extension <- tolower(tools::file_ext(file))
-      types <- c(html = "text/html", pdf = "application/pdf", json = "application/json", csv = "text/csv", sql = "text/plain", md = "text/plain", txt = "text/plain", r = "text/plain", sh = "text/plain", yaml = "text/plain", yml = "text/plain", cff = "text/plain", svg = "image/svg+xml", png = "image/png", zip = "application/zip")
+      types <- c(html = "text/html", pdf = "application/pdf", json = "application/json", csv = "text/csv",
+        sql = "text/plain", md = "text/plain", txt = "text/plain", r = "text/plain", sh = "text/plain",
+        yaml = "text/plain", yml = "text/plain", cff = "text/plain", svg = "image/svg+xml", png = "image/png",
+        zip = "application/zip")
       if (identical(basename(file), "Makefile")) {
         return(local_response(body = local_bytes(file), type = "text/plain"))
       }
       if (!extension %in% names(types)) local_error("File not found.", 404L)
       local_response(body = local_bytes(file), type = unname(types[[extension]]))
     },
-    local_error = function(error) local_response(error$status, c(list(error = conditionMessage(error)), if (!is.null(error$code)) list(code = error$code))),
+    local_error = function(error) local_response(error$status, c(list(error = conditionMessage(error)),
+      if (!is.null(error$code)) list(code = error$code))),
     error = function(error) local_response(400L, list(error = conditionMessage(error)))
   )
 }
@@ -435,13 +466,15 @@ local_cleanup_containers <- function(output, jobs) {
   if (!dir.exists(output)) {
     return(invisible(NULL))
   }
-  names <- list.files(output, pattern = "^active-container-(info|inside-job|render)\\.json$", recursive = TRUE, all.files = TRUE)
+  names <- list.files(output, pattern = "^active-container-(info|inside-job|render)\\.json$", recursive = TRUE,
+    all.files = TRUE)
   for (name in names) {
     path <- source_path(output, name)
     folder <- normalizePath(dirname(path))
     receipt <- json_read(path)
     if (!receipt$job %in% names(jobs) || !identical(receipt$output, value_sha256(folder)) ||
-      !grepl("^[a-f0-9]{64}$", receipt$container_id %||% "") || !grepl("^sha256:[a-f0-9]{64}$", receipt$image_id %||% "")) {
+      !grepl("^[a-f0-9]{64}$", receipt$container_id %||% "") ||
+      !grepl("^sha256:[a-f0-9]{64}$", receipt$image_id %||% "")) {
       stop("Invalid local container ownership receipt")
     }
     found <- runtime_process("docker", c("inspect", receipt$container_id), timeout = 20)
@@ -481,7 +514,8 @@ local_stop <- function(backend) {
   invisible(NULL)
 }
 local_serve <- function(backend) {
-  if (!requireNamespace("httpuv", quietly = TRUE)) stop("Install the host R package httpuv for the local browser interface")
+  if (!requireNamespace("httpuv", quietly = TRUE))
+    stop("Install the host R package httpuv for the local browser interface")
   server <- httpuv::startServer("127.0.0.1", backend$port, list(call = function(request) local_http(backend, request)))
   on.exit(
     {

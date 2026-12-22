@@ -19,7 +19,8 @@ release_manifest <- function(root, verify = TRUE, exact = FALSE) {
     return(invisible(NULL))
   }
   sums <- json_read(manifest)
-  if (!is.list(sums) || !length(sums) || is.null(names(sums)) || "SHA256SUMS.json" %in% names(sums)) stop("Invalid bundle manifest")
+  if (!is.list(sums) || !length(sums) || is.null(names(sums)) ||
+    "SHA256SUMS.json" %in% names(sums)) stop("Invalid bundle manifest")
   for (name in names(sums)) {
     if (!is.character(sums[[name]]) || length(sums[[name]]) != 1L || !grepl("^[a-f0-9]{64}$", sums[[name]]) ||
       !identical(file_sha256(source_path(root, name)), sums[[name]])) {
@@ -53,7 +54,8 @@ release_page <- function(title, body) {
     '<meta name="viewport" content="width=device-width,initial-scale=1"><title>', release_html(title),
     "</title><style>body{font:17px/1.6 system-ui;color:#233744;max-width:1000px;margin:40px auto;padding:0 24px}",
     "a{color:#176c92}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid #dde4e8}",
-    "pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f8;padding:16px}code{font-size:14px}</style>", body, "</html>"
+    "pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f8;padding:16px}code{font-size:14px}</style>",
+    body, "</html>"
   )
 }
 release_base64 <- function(bytes) gsub("\n", "", jsonlite::base64_enc(bytes), fixed = TRUE)
@@ -62,9 +64,11 @@ release_values <- function(root, state) {
   for (key in names(state$records)) {
     record <- state$records[[key]]
     folder <- source_path(root, paste0("reference/", key))
-    if (!identical(json_read(file.path(folder, "record.json")), record)) stop("Reference state and record differ: ", key)
+    if (!identical(json_read(file.path(folder, "record.json")), record)) stop("Reference state and record differ: ",
+      key)
     for (name in c("output.json", "report.html", "report.pdf")) {
-      if (!identical(file_sha256(source_path(folder, name)), record$outputs[[name]])) stop("Reference artifact checksum differs: ", key, "/", name)
+      if (!identical(file_sha256(source_path(folder, name)),
+        record$outputs[[name]])) stop("Reference artifact checksum differs: ", key, "/", name)
     }
     pdf <- readBin(file.path(folder, "report.pdf"), "raw", n = file.info(file.path(folder, "report.pdf"))$size)
     if (length(pdf) < 5L || !identical(pdf[1:5], charToRaw("%PDF-"))) stop("Reference result is not a PDF: ", key)
@@ -98,15 +102,18 @@ release_interface <- function(root, state, values = NULL, bundle = NULL, snapsho
     parents <- unlist(job$parents, use.names = FALSE)
     if (length(parents)) paste(parents, job$key, sep = "\t") else character()
   }), use.names = FALSE)
-  if (anyDuplicated(keys) || anyDuplicated(nodes) || anyDuplicated(edges) || !setequal(keys, nodes) || !setequal(edges, expected)) stop("Interface diagram differs from the job graph")
+  if (anyDuplicated(keys) || anyDuplicated(nodes) || anyDuplicated(edges) || !setequal(keys, nodes) ||
+    !setequal(edges, expected)) stop("Interface diagram differs from the job graph")
   if (!all(names(state$records) %in% keys)) stop("Unknown saved interface job")
   if (is.null(values)) values <- release_values(root, state)
   if (!setequal(names(values), names(state$records))) stop("Interface outputs must match the saved records")
   for (key in names(values)) {
-    if (!identical(values[[key]]$record, state$records[[key]])) stop("Interface output belongs to another producing record: ", key)
+    if (!identical(values[[key]]$record,
+      state$records[[key]])) stop("Interface output belongs to another producing record: ", key)
     pdf <- jsonlite::base64_dec(values[[key]]$pdf_base64)
     if (!identical(release_base64(pdf), values[[key]]$pdf_base64) ||
-      !identical(digest::digest(pdf, algo = "sha256", serialize = FALSE), state$records[[key]]$outputs[["report.pdf"]])) {
+      !identical(digest::digest(pdf, algo = "sha256", serialize = FALSE),
+      state$records[[key]]$outputs[["report.pdf"]])) {
       stop("Interface PDF checksum differs: ", key)
     }
   }
@@ -143,28 +150,34 @@ release_interface <- function(root, state, values = NULL, bundle = NULL, snapsho
       value
     })
   }
-  if (linked && !setequal(vapply(saved$outputs, function(value) value$record$job, character(1)), names(saved$outputs))) {
+  if (linked && !setequal(vapply(saved$outputs, function(value) value$record$job, character(1)),
+    names(saved$outputs))) {
     stop("Linked interface output belongs to another job")
   }
   example <- values$assessment_report
   payload <- list(
     cloud = cloud, jobs = unname(jobs), diagram = diagram, saved = saved,
-    example = if (is.null(bundle)) NULL else example$html %||% NULL, example_pdf_base64 = if (linked) NULL else example$pdf_base64 %||% NULL,
+    example = if (is.null(bundle)) NULL else example$html %||% NULL,
+    example_pdf_base64 = if (linked) NULL else example$pdf_base64 %||% NULL,
     example_pdf_sha256 = example$record$outputs[["report.pdf"]] %||% NULL,
-    notices = paste(release_text(file.path(root, "THIRD_PARTY.md")), release_text(file.path(root, "LICENSE")), sep = "\n\n"),
-    version = if (file.exists(file.path(root, "build-info.json"))) json_read(file.path(root, "build-info.json"))$version else NULL,
+    notices = paste(release_text(file.path(root, "THIRD_PARTY.md")), release_text(file.path(root, "LICENSE")),
+    sep = "\n\n"),
+    version = if (file.exists(file.path(root, "build-info.json"))) json_read(file.path(root,
+    "build-info.json"))$version else NULL,
     calculationBackend = "container", offlineMode = "saved"
   )
   template <- gsub("/*__WORKER__*/", "", release_text(file.path(root, "app/index.html")), fixed = TRUE)
   if (linked && length(data_view)) {
     inline <- "<script>\\s*/\\*__SQLJS__\\*/\\s*</script>"
-    if (length(gregexpr(inline, template, perl = TRUE)[[1L]]) != 1L || !grepl(inline, template, perl = TRUE)) stop("Missing raw interface placeholder: SQLJS")
+    if (length(gregexpr(inline, template, perl = TRUE)[[1L]]) != 1L ||
+      !grepl(inline, template, perl = TRUE)) stop("Missing raw interface placeholder: SQLJS")
     template <- sub(inline, '<script src="app/vendor/sql-wasm-inline.js"></script>', template, perl = TRUE)
   }
   inserts <- list(
     CSS = release_text(file.path(root, "app/style.css")),
     SQLJS = if (length(data_view) && !linked) release_text(file.path(root, "app/vendor/sql-wasm-inline.js")) else "",
-    APP = paste(vapply(c("cloud.js", "lineage.js", "app.js", "record.js", if (length(data_view)) "dataview.js"), function(name) release_text(file.path(root, "app", name)), character(1)), collapse = "\n"),
+    APP = paste(vapply(c("cloud.js", "lineage.js", "app.js", "record.js", if (length(data_view)) "dataview.js"),
+    function(name) release_text(file.path(root, "app", name)), character(1)), collapse = "\n"),
     PAYLOAD = gsub("</", "<\\/", json_encode(payload), fixed = TRUE)
   )
   if (linked && length(data_view)) inserts$SQLJS <- NULL
@@ -175,7 +188,8 @@ release_interface <- function(root, state, values = NULL, bundle = NULL, snapsho
   }
   receipt <- list(
     schema_version = 1L,
-    source_files = hashes, saved_state_sha256 = value_sha256(state), saved_state_encoding = "sorted-json-r-v1", bundle_embedded = !is.null(bundle), html_embedded = !is.null(bundle),
+    source_files = hashes, saved_state_sha256 = value_sha256(state), saved_state_encoding = "sorted-json-r-v1",
+    bundle_embedded = !is.null(bundle), html_embedded = !is.null(bundle),
     output_sha256 = digest::digest(charToRaw(paste0(template, "\n")), algo = "sha256", serialize = FALSE)
   )
   if (linked) receipt$outputs_linked <- TRUE
@@ -188,7 +202,8 @@ release_data_page <- function(source, root, docs) {
   utils::write.csv(rows(source$sets), file.path(data, "fiji-source.csv"), row.names = FALSE)
   utils::write.csv(rows(source$catch), file.path(data, "annual-catch.csv"), row.names = FALSE)
   query <- release_text(file.path(root, "workflow/extract-public.sql"))
-  if (!file.copy(file.path(root, "workflow/extract-public.sql"), file.path(data, "extract.sql"), overwrite = TRUE)) stop("Cannot preserve the extraction query")
+  if (!file.copy(file.path(root, "workflow/extract-public.sql"), file.path(data, "extract.sql"),
+    overwrite = TRUE)) stop("Cannot preserve the extraction query")
   citations <- vapply(source$metadata$sources, function(item) {
     paste0(
       '<li><a href="', release_html(item$url), '">',
@@ -214,7 +229,8 @@ release_readers <- function(directory, version) {
     paste0(
       "<tr><td>", release_html(job$title), "</td><td>", release_html(paste(unlist(job$parents), collapse = ", ")),
       '</td><td><a href="reference/', key, '/report.pdf">PDF</a> · <a href="reference/', key, '/report.html">HTML</a>',
-      '</td><td><a href="reference/', key, '/output.json">Values</a> · <a href="reference/', key, '/record.json">Record</a>',
+      '</td><td><a href="reference/', key, '/output.json">Values</a> · <a href="reference/', key,
+      '/record.json">Record</a>',
       '</td><td><a href="components/', source_group(key), "/", release_html(origin$path), '">R source</a></td></tr>'
     )
   }, character(1))
@@ -223,7 +239,8 @@ release_readers <- function(directory, version) {
   images <- unique(unlist(lapply(json_read(file.path(directory, "runtime-catalogue.json"))$images, `[[`, "image")))
   title <- paste("Traceable CPUE Workflow", version)
   body <- paste0(
-    "<h1>", release_html(title), "</h1><p>Saved results and the exact R sources, input snapshots and producing records.</p>",
+    "<h1>", release_html(title),
+    "</h1><p>Saved results and the exact R sources, input snapshots and producing records.</p>",
     '<p><a href="code.html">Browse code</a> · <a href="OFFLINE.md">Offline instructions</a> · <a href="runtime-catalogue.json">Required software images</a> · <a href="SHA256SUMS.json">File checksums</a></p>',
     "<h2>Read a result</h2><table><thead><tr><th>Job</th><th>Inputs</th><th>Report</th><th>Saved files</th><th>Calculation</th></tr></thead><tbody>",
     paste(rows, collapse = "\n"), "</tbody></table><h2>Repeat and compare</h2>",
@@ -236,8 +253,10 @@ release_readers <- function(directory, version) {
   )
   writeLines(release_page(title, body), file.path(directory, "START-HERE.html"), useBytes = TRUE)
   paths <- release_files(directory)
-  paths <- paths[grepl("^(R/|components/|scripts/|workflow/.*\\.(json|sql)$)", paths) & !grepl("\\.(zip|tar|pdf|png|sqlite)$", paths)]
-  items <- vapply(paths, function(name) paste0('<li><a href="', release_html(name), '">', release_html(name), "</a></li>"), character(1))
+  paths <- paths[grepl("^(R/|components/|scripts/|workflow/.*\\.(json|sql)$)", paths) &
+    !grepl("\\.(zip|tar|pdf|png|sqlite)$", paths)]
+  items <- vapply(paths, function(name) paste0('<li><a href="', release_html(name), '">', release_html(name),
+    "</a></li>"), character(1))
   writeLines(release_page("Preserved sources", paste0(
     '<a href="START-HERE.html">← Results</a><h1>Preserved sources</h1>',
     "<p>The coordinator is in <code>R/</code>; each analysis owns <code>components/&lt;analysis&gt;/Makefile</code>, its R library and job scripts. <code>source-lock.json</code> and <code>source-origins.json</code> identify exact revisions and bytes.</p><ul>",
@@ -255,9 +274,11 @@ release_saved_bundle <- function(archive, destination, version, linked = FALSE) 
   on.exit(unlink(stage, recursive = TRUE), add = TRUE)
   release_unpack(archive, stage)
   original <- json_read(file.path(stage, "SHA256SUMS.json"))
-  required <- c("R/sources.R", "R/inputs.R", "R/workflow.R", "R/runtime.R", "Makefile", "scripts/run-workflow.R", "scripts/offline.R", "runtime-catalogue.json", "reference/state.json")
+  required <- c("R/sources.R", "R/inputs.R", "R/workflow.R", "R/runtime.R", "Makefile", "scripts/run-workflow.R",
+    "scripts/offline.R", "runtime-catalogue.json", "reference/state.json")
   if (!all(required %in% names(original))) stop("Saved R bundle lacks its execution closure")
-  if (any(grepl("^(docs|dist)/|(^|/)(saved-bundle|fisheries-workflow[^/]*)\\.zip$", names(original)))) stop("Source bundle contains a previous built release")
+  if (any(grepl("^(docs|dist)/|(^|/)(saved-bundle|fisheries-workflow[^/]*)\\.zip$",
+    names(original)))) stop("Source bundle contains a previous built release")
   release_readers(stage, version)
   interface <- release_interface(stage, json_read(file.path(stage, "reference/state.json")), linked = linked)
   release_archive_interface(stage, interface)
@@ -297,7 +318,8 @@ release_main <- function(args = commandArgs(trailingOnly = TRUE)) {
   dir.create(stage)
   on.exit(unlink(stage, recursive = TRUE), add = TRUE)
   release_unpack(file.path(settings$docs, "saved-bundle.zip"), stage)
-  if (!all(file.exists(file.path(stage, c("START-HERE.html", "comparison-policy.json"))))) stop("Build the R site from completed outputs before packaging")
+  if (!all(file.exists(file.path(stage, c("START-HERE.html",
+    "comparison-policy.json"))))) stop("Build the R site from completed outputs before packaging")
   interface <- release_interface(stage, json_read(file.path(stage, "reference/state.json")))
   release_archive_interface(stage, interface)
   public_source <- file.path(stage, "data/public-source.json")
@@ -314,11 +336,14 @@ release_main <- function(args = commandArgs(trailingOnly = TRUE)) {
     file.copy(file.path(settings$docs, "offline.html"), page, overwrite = TRUE)
     assets <- c(assets, source_zip, page)
   }
-  writeLines(vapply(assets, function(path) paste(file_sha256(path), basename(path), sep = "  "), character(1)), file.path(settings$output, "SHA256SUMS.txt"))
+  writeLines(vapply(assets, function(path) paste(file_sha256(path), basename(path), sep = "  "), character(1)),
+    file.path(settings$output, "SHA256SUMS.txt"))
   guide <- file.path(settings$docs, "offline-guide")
   dir.create(guide, recursive = TRUE, showWarnings = FALSE)
   state <- json_read(file.path(stage, "reference/state.json"))
-  links <- vapply(Filter(function(job) job$key %in% names(state$records), state$jobs), function(job) paste0('<li><a href="../example/', job$key, '/report.pdf">', release_html(job$title), "</a></li>"), character(1))
+  links <- vapply(Filter(function(job) job$key %in% names(state$records), state$jobs),
+    function(job) paste0('<li><a href="../example/', job$key, '/report.pdf">', release_html(job$title), "</a></li>"),
+    character(1))
   download <- paste0("../downloads/fisheries-workflow-offline-", version, ".zip")
   writeLines(release_page("Saved workflow", paste0(
     '<h1>Saved workflow</h1><p><a href="', download,

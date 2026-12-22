@@ -31,10 +31,13 @@ live_request <- function(gate, path, body = NULL, reader = TRUE) {
   attempts <- if (is.null(body)) 6L else 1L
   for (attempt in seq_len(attempts)) {
     timeout <- min(30, live_remaining(gate))
-    response <- tryCatch(gate$http(paste0(gate$api, path), headers, payload, timeout = timeout), error = function(error) {
-      if (!is.null(body)) live_unknown("POST connection interrupted; do not repeat this write")
-      list(status = 0L, value = NULL)
-    })
+    response <- tryCatch(
+      gate$http(paste0(gate$api, path), headers, payload, timeout = timeout),
+      error = function(error) {
+        if (!is.null(body)) live_unknown("POST connection interrupted; do not repeat this write")
+        list(status = 0L, value = NULL)
+      }
+    )
     code <- response$status
     if (!is.na(code) && code >= 200L && code < 300L && is.list(response$value)) {
       return(response$value)
@@ -51,18 +54,21 @@ live_github <- function(gate, path) {
     list(Accept = "application/vnd.github+json", "User-Agent" = "fisheries-workflow-live-check"),
     timeout = min(30, live_remaining(gate))
   )
-  live_assert(identical(as.integer(response$status), 200L) && is.list(response$value), "Public GitHub verification GET failed")
+  live_assert(identical(as.integer(response$status), 200L) && is.list(response$value),
+    "Public GitHub verification GET failed")
   gate$github_reads <- gate$github_reads + 1L
   live_save(gate, response$value, sprintf("github-%03d.json", gate$github_reads))
   response$value
 }
 live_session <- function(path) {
-  live_assert(file.exists(path) && !dir.exists(path) && !nzchar(Sys.readlink(path)), "Missing regular reader-session file")
+  live_assert(file.exists(path) && !dir.exists(path) && !nzchar(Sys.readlink(path)),
+    "Missing regular reader-session file")
   live_assert(as.integer(file.info(path)$mode) == strtoi("600", base = 8L), "Reader-session file must have mode0600")
   session <- json_read(path)
   live_assert(setequal(names(session), c("id", "token")) &&
     grepl("^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$", session$id %||% "") &&
-    is.character(session$token) && length(session$token) == 1L && nzchar(session$token), "Invalid private reader session")
+    is.character(session$token) && length(session$token) == 1L && nzchar(session$token),
+    "Invalid private reader session")
   session
 }
 live_private_path <- function(path) {
@@ -78,8 +84,10 @@ live_private_path <- function(path) {
 }
 live_create <- function(gate, path) {
   marker <- file.path(gate$evidence, "session.started.json")
-  live_assert(!file.exists(marker) && !file.exists(path), "Session creation already has custody; use its existing private file")
-  live_save(gate, list(status = "UNKNOWN", action = "create_reader", started_utc = format(Sys.time(), tz = "UTC", usetz = TRUE)), "session.started.json")
+  live_assert(!file.exists(marker) && !file.exists(path),
+    "Session creation already has custody; use its existing private file")
+  live_save(gate, list(status = "UNKNOWN", action = "create_reader",
+    started_utc = format(Sys.time(), tz = "UTC", usetz = TRUE)), "session.started.json")
   session <- live_request(gate, "/session", list(), reader = FALSE)
   if (!setequal(names(session), c("id", "token"))) live_unknown("Session response was invalid; do not repeat creation")
   dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE, mode = "0700")
@@ -156,7 +164,8 @@ live_case <- function(name, config, previous = NULL, connect = FALSE) {
     keys
   } else {
     keys[!vapply(keys, function(key) {
-      live_equal(workflow_job_settings(list(settings = settings), key), workflow_job_settings(list(settings = previous$settings), key))
+      live_equal(workflow_job_settings(list(settings = settings), key),
+        workflow_job_settings(list(settings = previous$settings), key))
     }, logical(1))]
   }
   selected <- workflow_downstream(c(start, changed), jobs)
@@ -179,18 +188,24 @@ live_case <- function(name, config, previous = NULL, connect = FALSE) {
   if (connect && length(boundaries)) boundaries <- boundaries[1L]
   list(
     name = name, body = list(start = start, settings = settings, handover = handover, scope = scope),
-    run = as.list(selected), retained = as.list(keys[keys %in% setdiff(names(records), selected)]), boundaries = boundaries, connect = connect
+    run = as.list(selected), retained = as.list(keys[keys %in% setdiff(names(records), selected)]),
+    boundaries = boundaries, connect = connect
   )
 }
 live_events <- function(events, selected, config) {
-  at <- function(key, state) which(vapply(events, function(event) identical(event$job, key) && identical(event$state, state), logical(1)))
-  observed <- function(state) unique(vapply(Filter(function(event) identical(event$state, state), events), function(event) event$job %||% "", character(1)))
-  live_assert(setequal(observed("running"), selected) && setequal(observed("complete"), selected), "Executed event jobs differ from the expected graph")
+  at <- function(key, state) which(vapply(events, function(event) identical(event$job, key) &&
+    identical(event$state, state), logical(1)))
+  observed <- function(state) unique(vapply(Filter(function(event) identical(event$state, state), events),
+    function(event) event$job %||% "", character(1)))
+  live_assert(setequal(observed("running"), selected) && setequal(observed("complete"), selected),
+    "Executed event jobs differ from the expected graph")
   for (key in selected) {
     running <- at(key, "running")
     completed <- at(key, "complete")
-    live_assert(length(running) && length(completed) && min(running) < min(completed) && max(running) < max(completed), paste("Invalid event order:", key))
-    if (!key %in% c("submission", "qc")) live_assert(length(running) == 1L && length(completed) == 1L, paste("Repeated job:", key))
+    live_assert(length(running) && length(completed) && min(running) < min(completed) && max(running) < max(completed),
+      paste("Invalid event order:", key))
+    if (!key %in% c("submission", "qc")) live_assert(length(running) == 1L && length(completed) == 1L,
+      paste("Repeated job:", key))
   }
   for (stage in config$stages) {
     peers <- intersect(unlist(stage), selected)
@@ -201,7 +216,8 @@ live_events <- function(events, selected, config) {
           live_assert(min(at("submission", "complete")) < min(at(key, "running")), "Initial QC barrier failed")
           live_assert(max(at("submission", "complete")) < max(at(key, "running")), "Corrected QC barrier failed")
         } else {
-          live_assert(max(unlist(lapply(peers, at, state = "complete"))) < min(at(key, "running")), paste("Peer barrier failed:", key))
+          live_assert(max(unlist(lapply(peers, at, state = "complete"))) < min(at(key, "running")),
+            paste("Peer barrier failed:", key))
         }
       }
     }
@@ -212,18 +228,21 @@ live_transfer <- function(gate, pending, run, events, case, confirmed, previous)
   live_assert(index <= length(case$boundaries), "Unexpected manual boundary")
   expected <- case$boundaries[[index]]
   live_assert(identical(pending$boundary, expected$boundary) && live_equal(pending$group, expected$group) &&
-    identical(pending$request_id, run$id) && is.numeric(pending$transfer_count) && length(pending$transfer_count) == 1L &&
+    identical(pending$request_id, run$id) && is.numeric(pending$transfer_count) &&
+    length(pending$transfer_count) == 1L &&
     pending$transfer_count == index - 1L, "Transfer recipients, identity or counter differ")
   report <- switch(pending$boundary,
     cpue = "cpue_report",
     assessment = "assessment_report",
     NULL
   )
-  complete <- vapply(Filter(function(event) identical(event$state, "complete"), events), function(event) event$job, character(1))
+  complete <- vapply(Filter(function(event) identical(event$state, "complete"), events), function(event) event$job,
+    character(1))
   if (!is.null(report) && !report %in% complete) {
     return(FALSE)
   }
-  live_assert(!any(vapply(events, function(event) identical(event$state, "running") && event$job %in% unlist(pending$group), logical(1))), "A recipient started before file transfer")
+  live_assert(!any(vapply(events, function(event) identical(event$state, "running") &&
+    event$job %in% unlist(pending$group), logical(1))), "A recipient started before file transfer")
   if (!identical(run$status, "handover")) {
     return(FALSE)
   }
@@ -233,11 +252,13 @@ live_transfer <- function(gate, pending, run, events, case, confirmed, previous)
     live_save(gate, old, paste0("before-transfer-", key, ".json"))
   }
   marker <- paste0("transfer-", index, ".started.json")
-  live_assert(!file.exists(file.path(gate$evidence, marker)), "This acknowledgement was already attempted; inspect its receipt")
+  live_assert(!file.exists(file.path(gate$evidence, marker)),
+    "This acknowledgement was already attempted; inspect its receipt")
   body <- list(connect = case$connect, request_id = pending$request_id, transfer_count = pending$transfer_count)
   live_save(gate, list(status = "UNKNOWN", body = body, report_completed = report), marker)
   receipt <- live_request(gate, "/transfer", body)
-  live_assert(isTRUE(receipt$ok) && identical(receipt$request_id, run$id) && receipt$transfer_count == pending$transfer_count + 1L &&
+  live_assert(isTRUE(receipt$ok) && identical(receipt$request_id, run$id) &&
+    receipt$transfer_count == pending$transfer_count + 1L &&
     identical(receipt$connected, case$connect), "Transfer receipt differs")
   live_save(gate, receipt, paste0("transfer-", index, ".receipt.json"))
   TRUE
@@ -267,12 +288,15 @@ live_identity <- function(gate, run_id, commit) {
 }
 live_record <- function(gate, key, record, records) {
   origin <- source_origin(gate$sources, key)
-  live_assert(identical(record$schema_version, 2L) && identical(record$job, key) && live_equal(record$analysis_source, origin), paste("Component source differs:", key))
-  live_assert(live_equal(record$source, list(repository = paste0("https://github.com/", gate$repository), commit = gate$commit)), "Coordinator source differs")
+  live_assert(identical(record$schema_version, 2L) && identical(record$job, key) &&
+    live_equal(record$analysis_source, origin), paste("Component source differs:", key))
+  live_assert(live_equal(record$source, list(repository = paste0("https://github.com/", gate$repository),
+    commit = gate$commit)), "Coordinator source differs")
   code <- source_code(gate$sources, key, hosted = TRUE)
   live_assert(live_equal(record$code, code), paste("Loaded source bytes differ:", key))
   origins <- source_code_origins(gate$sources, key)
-  for (name in setdiff(names(code), names(origins))) origins[[name]] <- list(repository = paste0("https://github.com/", gate$repository), commit = gate$commit, path = name, sha256 = code[[name]])
+  for (name in setdiff(names(code), names(origins))) origins[[name]] <- list(repository = paste0("https://github.com/",
+    gate$repository), commit = gate$commit, path = name, sha256 = code[[name]])
   live_assert(live_equal(record$code_sources, origins), paste("Source origin pins differ:", key))
   binding <- runtime_binding(list(key = key), gate$sources)$entry
   identity <- record$runtime
@@ -281,23 +305,33 @@ live_record <- function(gate, key, record, records) {
   live_assert(identical(identity$image, binding$image) && identical(identity$platform, binding$platform) &&
     grepl("^sha256:[a-f0-9]{64}$", identity$image_id %||% "") && length(identity$rootfs_diff_ids) > 0L &&
     all(grepl("^sha256:[a-f0-9]{64}$", unlist(identity$rootfs_diff_ids))), paste("Calculation image differs:", key))
-  for (field in c("image_id", "platform", "rootfs_diff_ids")) live_assert(live_equal(software[[field]], identity[[field]]), "Observed software image differs")
+  for (field in c("image_id", "platform", "rootfs_diff_ids")) live_assert(live_equal(software[[field]],
+    identity[[field]]), "Observed software image differs")
   live_assert(identical(software$container, identity$image) && is.character(software$r) && nzchar(software$r) &&
     is.character(software$quarto) && nzchar(software$quarto) && length(software$packages) &&
-    all(vapply(software$packages, function(version) is.character(version) && length(version) == 1L && nzchar(version), logical(1))), "Missing actual R/Quarto/package versions")
-  if (grepl("^assessment_[ab][12]$", key)) live_assert(all(c("RTMB", "TMB") %in% names(software$packages)), "Assessment native package identities missing")
-  live_assert(isTRUE(rendering$quarto_executed) && is.character(rendering$version) && nzchar(rendering$version), "Actual Quarto renderer is missing")
-  for (field in names(identity)) live_assert(live_equal(rendering$runtime[[field]], identity[[field]]), "Actual Quarto renderer identity differs")
+    all(vapply(software$packages, function(version) is.character(version) && length(version) == 1L && nzchar(version),
+    logical(1))), "Missing actual R/Quarto/package versions")
+  if (grepl("^assessment_[ab][12]$", key)) live_assert(all(c("RTMB", "TMB") %in% names(software$packages)),
+    "Assessment native package identities missing")
+  live_assert(isTRUE(rendering$quarto_executed) && is.character(rendering$version) && nzchar(rendering$version),
+    "Actual Quarto renderer is missing")
+  for (field in names(identity)) live_assert(live_equal(rendering$runtime[[field]], identity[[field]]),
+    "Actual Quarto renderer identity differs")
   execution <- record$execution
-  live_assert(isTRUE(execution$hosted) && identical(execution$provider, "GitHub Actions") && identical(execution$repository, gate$repository) &&
-    identical(execution$container, identity$image) && identical(execution$image_id, identity$image_id), "Hosted record provider/image differs")
-  live_assert(is.character(execution$coordinator$R) && all(c("jsonlite", "digest", "DBI", "RSQLite") %in% names(execution$coordinator$packages)), "Host coordinator software identity is missing")
+  live_assert(isTRUE(execution$hosted) && identical(execution$provider, "GitHub Actions") &&
+    identical(execution$repository, gate$repository) &&
+    identical(execution$container, identity$image) && identical(execution$image_id, identity$image_id),
+    "Hosted record provider/image differs")
+  live_assert(is.character(execution$coordinator$R) && all(c("jsonlite", "digest", "DBI",
+    "RSQLite") %in% names(execution$coordinator$packages)), "Host coordinator software identity is missing")
   live_identity(gate, as.character(execution$github_run), execution$commit)
   for (parent in unlist(gate$config$jobs[[key]]$parents)) {
     input <- record$inputs[[parent]]
     producer <- records[[parent]]
-    live_assert(!is.null(producer) && identical(input$run_id, producer$run_id) && identical(input$checksum, producer$outputs[["output.json"]]) &&
-      identical(input$signature, producer$signature) && live_equal(input$analysis_source, producer$analysis_source), paste("Producing input differs:", key, parent))
+    live_assert(!is.null(producer) && identical(input$run_id, producer$run_id) &&
+      identical(input$checksum, producer$outputs[["output.json"]]) &&
+      identical(input$signature, producer$signature) && live_equal(input$analysis_source, producer$analysis_source),
+      paste("Producing input differs:", key, parent))
   }
 }
 live_catalogue_ids <- function(catalogue, records) {
@@ -318,43 +352,59 @@ live_bundle <- function(gate, request, value) {
   archive <- file.path(gate$evidence, "bundle.zip")
   writeBin(bytes, archive)
   members <- utils::unzip(archive, list = TRUE)
-  live_assert(nrow(members) > 0L && nrow(members) <= 2000L && sum(members$Length) <= 64000000, "Bundle member/size limit exceeded")
+  live_assert(nrow(members) > 0L && nrow(members) <= 2000L && sum(members$Length) <= 64000000,
+    "Bundle member/size limit exceeded")
   directory <- file.path(gate$evidence, "bundle")
   dir.create(directory)
   cloud_restore(publication$bundle, directory)
   manifest <- release_manifest(directory, exact = TRUE)
   for (group in names(gate$sources$files)) {
     for (name in names(gate$sources$files[[group]])) {
-      live_assert(identical(manifest[[paste0("components/", group, "/", name)]], gate$sources$files[[group]][[name]]), "Archived component closure differs from its pinned source")
+      live_assert(identical(manifest[[paste0("components/", group, "/", name)]], gate$sources$files[[group]][[name]]),
+        "Archived component closure differs from its pinned source")
     }
   }
-  live_assert(live_equal(json_read(file.path(directory, "reference/state.json"))$records, value$records), "Bundle records differ from the published result")
+  live_assert(live_equal(json_read(file.path(directory, "reference/state.json"))$records, value$records),
+    "Bundle records differ from the published result")
   live_assert(live_equal(json_read(file.path(directory, "settings.json")), value$settings), "Bundle settings differ")
-  if (!is.null(value$records$submission)) live_assert(identical(manifest[["data/frozen-source.json"]], value$records$submission$execution$data_checksum), "Frozen source differs from the actual hosted input")
+  if (!is.null(value$records$submission)) live_assert(identical(manifest[["data/frozen-source.json"]],
+    value$records$submission$execution$data_checksum), "Frozen source differs from the actual hosted input")
   catalogue <- json_read(file.path(directory, "runtime-catalogue.json"))$images
   for (key in names(value$records)) {
     record <- value$records[[key]]
     folder <- file.path(directory, "reference", key)
-    for (name in names(record$outputs)) live_assert(identical(manifest[[paste0("reference/", key, "/", name)]], record$outputs[[name]]), "Bundle output checksum differs")
-    for (name in names(record$code)) live_assert(identical(manifest[[name]], record$code[[name]]), "Bundle source checksum differs")
+    for (name in names(record$outputs)) live_assert(identical(manifest[[paste0("reference/", key, "/", name)]],
+      record$outputs[[name]]), "Bundle output checksum differs")
+    for (name in names(record$code)) live_assert(identical(manifest[[name]], record$code[[name]]),
+      "Bundle source checksum differs")
     for (target in c("inside-job", "render")) {
       receipt <- json_read(file.path(folder, paste0("container-", target, ".json")))
-      live_assert(identical(receipt$job, key) && identical(receipt$target, target) && identical(receipt$image_id, record$runtime$image_id) &&
-        identical(receipt$image, record$runtime$image) && live_equal(receipt$rootfs_diff_ids, record$runtime$rootfs_diff_ids) &&
+      live_assert(identical(receipt$job, key) && identical(receipt$target, target) &&
+        identical(receipt$image_id, record$runtime$image_id) &&
+        identical(receipt$image, record$runtime$image) && live_equal(receipt$rootfs_diff_ids,
+        record$runtime$rootfs_diff_ids) &&
         identical(receipt$platform, record$runtime$platform) && grepl("^[a-f0-9]{64}$", receipt$container_id %||% "") &&
-        live_equal(receipt$command, list("make", target, paste0("JOB=", key))) && identical(as.integer(receipt$docker_status), 0L) &&
-        identical(as.integer(receipt$exit_code), 0L) && !isTRUE(receipt$running), "Actual Make container receipt differs")
-      if (target == "render") live_assert(live_equal(receipt, record$report_rendering$container), "Saved renderer receipt differs from its record")
+        live_equal(receipt$command, list("make", target, paste0("JOB=", key))) &&
+        identical(as.integer(receipt$docker_status), 0L) &&
+        identical(as.integer(receipt$exit_code), 0L) && !isTRUE(receipt$running),
+        "Actual Make container receipt differs")
+      if (target == "render") live_assert(live_equal(receipt, record$report_rendering$container),
+        "Saved renderer receipt differs from its record")
     }
     live_assert(identical(rawToChar(cloud_bytes(file.path(folder, "report.pdf"))[1:5]), "%PDF-"), "Invalid saved PDF")
     public <- live_request(gate, paste0("/output?job=", key))
-    live_assert(live_equal(public$record, record) && live_equal(public$output, json_read(file.path(folder, "output.json"))) &&
-      identical(digest::digest(cloud_base64(public$pdf_base64), algo = "sha256", serialize = FALSE), record$outputs[["report.pdf"]]) &&
-      identical(sub("\n+$", "", public$html), sub("\n+$", "", paste(readLines(file.path(folder, "report.html"), warn = FALSE), collapse = "\n"))), "Public numerical/report output differs from its saved bundle")
+    live_assert(live_equal(public$record, record) && live_equal(public$output,
+      json_read(file.path(folder, "output.json"))) &&
+      identical(digest::digest(cloud_base64(public$pdf_base64), algo = "sha256", serialize = FALSE),
+      record$outputs[["report.pdf"]]) &&
+      identical(sub("\n+$", "", public$html), sub("\n+$", "",
+      paste(readLines(file.path(folder, "report.html"), warn = FALSE), collapse = "\n"))),
+      "Public numerical/report output differs from its saved bundle")
     live_save(gate, public, paste0("output-", key, ".json"))
     found <- Filter(function(image) {
       identical(image$image, record$runtime$image) && identical(image$image_id, record$runtime$image_id) &&
-        identical(image$platform, record$runtime$platform) && live_equal(image$rootfs_diff_ids, record$runtime$rootfs_diff_ids)
+        identical(image$platform, record$runtime$platform) &&
+        live_equal(image$rootfs_diff_ids, record$runtime$rootfs_diff_ids)
     }, catalogue)
     live_assert(length(found) == 1L, "Runtime catalogue does not identify the producer/renderer")
     for (role in c("calculation", "rendering")) {
@@ -364,14 +414,18 @@ live_bundle <- function(gate, request, value) {
     }
   }
   image_ids <- live_catalogue_ids(catalogue, value$records)
-  list(sha256 = file_sha256(archive), files = length(manifest), image_config_ids = as.list(image_ids), reproduction = "separate gate")
+  list(sha256 = file_sha256(archive), files = length(manifest), image_config_ids = as.list(image_ids),
+    reproduction = "separate gate")
 }
 live_execute <- function(gate, case, previous) {
-  live_assert(!file.exists(file.path(gate$evidence, "dispatch.started.json")), "This dispatch has existing custody; inspect it without dispatching again")
+  live_assert(!file.exists(file.path(gate$evidence, "dispatch.started.json")),
+    "This dispatch has existing custody; inspect it without dispatching again")
   gate$dispatch_time <- gate$now()
-  live_save(gate, list(status = "UNKNOWN", expected_commit = gate$commit, case = case, started_utc = format(Sys.time(), tz = "UTC", usetz = TRUE)), "dispatch.started.json")
+  live_save(gate, list(status = "UNKNOWN", expected_commit = gate$commit, case = case,
+    started_utc = format(Sys.time(), tz = "UTC", usetz = TRUE)), "dispatch.started.json")
   dispatched <- live_request(gate, "/run", case$body)
-  if (!grepl("^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$", dispatched$id %||% "")) live_unknown("Dispatch response lacks an identity; do not dispatch again")
+  if (!grepl("^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$",
+    dispatched$id %||% "")) live_unknown("Dispatch response lacks an identity; do not dispatch again")
   gate$request_id <- dispatched$id
   live_save(gate, dispatched, "dispatch.receipt.json")
   cursor <- 0
@@ -384,9 +438,11 @@ live_execute <- function(gate, case, previous) {
     reads <- reads + 1L
     live_save(gate, update, sprintf("state-%04d.json", reads))
     run <- update$run
-    live_assert(identical(run$id, gate$request_id) && identical(run$commit_sha, gate$commit), "State request/source identity differs")
+    live_assert(identical(run$id, gate$request_id) && identical(run$commit_sha, gate$commit),
+      "State request/source identity differs")
     for (row in update$events) {
-      live_assert(is.numeric(row$id) && length(row$id) == 1L && row$id > cursor && identical(row$request_id, run$id), "Events are unordered or belong to another request")
+      live_assert(is.numeric(row$id) && length(row$id) == 1L && row$id > cursor && identical(row$request_id, run$id),
+        "Events are unordered or belong to another request")
       cursor <- row$id
       events[[length(events) + 1L]] <- row$event
       if (identical(row$event$state, "handover")) {
@@ -404,21 +460,28 @@ live_execute <- function(gate, case, previous) {
       value <- run$result
       if (is.null(value$records)) value$records <- update$state$records
       live_assert(is.list(value$records), "Completed run has no producing records")
-      live_assert(identical(value$schema_version, 2L) && live_equal(value$run, case$run) && live_equal(value$retained, case$retained) &&
-        identical(value$start, case$body$start) && identical(value$scope, case$body$scope) && live_equal(value$settings, case$body$settings), "Completed plan/settings differ")
+      live_assert(identical(value$schema_version, 2L) && live_equal(value$run, case$run) &&
+        live_equal(value$retained, case$retained) &&
+        identical(value$start, case$body$start) && identical(value$scope, case$body$scope) &&
+        live_equal(value$settings, case$body$settings), "Completed plan/settings differ")
       plans <- Filter(function(event) identical(event$state, "plan"), events)
-      live_assert(length(plans) == 1L && live_equal(plans[[1L]]$run, case$run) && live_equal(plans[[1L]]$retained, case$retained), "Published event plan differs")
-      received <- vapply(Filter(function(event) identical(event$state, "received"), events), function(event) event$boundary, character(1))
+      live_assert(length(plans) == 1L && live_equal(plans[[1L]]$run, case$run) &&
+        live_equal(plans[[1L]]$retained, case$retained), "Published event plan differs")
+      received <- vapply(Filter(function(event) identical(event$state, "received"), events),
+        function(event) event$boundary, character(1))
       expected <- vapply(case$boundaries, function(boundary) boundary$boundary, character(1))
       live_assert(identical(confirmed, expected) && identical(received, expected), "Manual boundaries differ")
       live_events(events, unlist(case$run), gate$config)
       gate$current_github_run <- as.character(run$github_run)
       live_identity(gate, as.character(run$github_run), run$commit_sha)
-      live_assert(identical(live_github(gate, "commits/main")$sha, gate$commit), "Public main changed during this check")
-      for (key in unlist(case$retained)) live_assert(live_equal(value$records[[key]], previous$records[[key]]), paste("Retained producing record changed:", key))
+      live_assert(identical(live_github(gate, "commits/main")$sha, gate$commit),
+        "Public main changed during this check")
+      for (key in unlist(case$retained)) live_assert(live_equal(value$records[[key]], previous$records[[key]]),
+        paste("Retained producing record changed:", key))
       for (key in names(value$records)) {
         # A rerun job is labelled "Run NN (round R)" for the result's "Round R".
-        if (key %in% unlist(case$run)) live_assert(identical(sub("^Run [0-9]+ \\(round ([0-9]+)\\)$", "Round \\1", value$records[[key]]$run_id %||% ""), value$run_id), "Current analysis run identity differs")
+        if (key %in% unlist(case$run)) live_assert(identical(sub("^Run [0-9]+ \\(round ([0-9]+)\\)$", "Round \\1",
+          value$records[[key]]$run_id %||% ""), value$run_id), "Current analysis run identity differs")
         live_record(gate, key, value$records[[key]], value$records)
       }
       live_save(gate, events, "events.json")
@@ -437,7 +500,8 @@ live_main <- function(args = commandArgs(TRUE)) {
   for (name in c("sources", "inputs", "workflow", "runtime", "cloud")) source(file.path(root, "R", paste0(name, ".R")))
   source(file.path(root, "scripts/release.R"))
   workflow_require(c("jsonlite", "digest"))
-  options <- list(mode = "preflight", case = NULL, evidence = NULL, expected_commit = NULL, session_file = NULL, timeout = "600", connect = FALSE)
+  options <- list(mode = "preflight", case = NULL, evidence = NULL, expected_commit = NULL, session_file = NULL,
+    timeout = "600", connect = FALSE)
   while (length(args)) {
     key <- gsub("-", "_", sub("^--", "", args[[1L]]))
     if (identical(key, "connect")) {
@@ -445,14 +509,18 @@ live_main <- function(args = commandArgs(TRUE)) {
       args <- args[-1L]
       next
     }
-    live_assert(startsWith(args[[1L]], "--") && key %in% names(options) && length(args) >= 2L, "Use --mode preflight|create|execute --case CASE --evidence DIR --expected-commit SHA [--session-file PATH] [--connect]")
+    live_assert(startsWith(args[[1L]], "--") && key %in% names(options) && length(args) >= 2L,
+      "Use --mode preflight|create|execute --case CASE --evidence DIR --expected-commit SHA [--session-file PATH] [--connect]")
     options[[key]] <- args[[2L]]
     args <- args[-c(1L, 2L)]
   }
-  live_assert(options$mode %in% c("preflight", "create", "execute") && options$case %in% c("baseline", "growthupdate", "msebuffer", "cpue-update", "jobscope") &&
-    !is.null(options$evidence) && grepl("^[a-f0-9]{40}$", options$expected_commit %||% ""), "Specify mode, case, evidence and exact expected commit")
+  live_assert(options$mode %in% c("preflight", "create", "execute") &&
+    options$case %in% c("baseline", "growthupdate", "msebuffer", "cpue-update", "jobscope") &&
+    !is.null(options$evidence) && grepl("^[a-f0-9]{40}$", options$expected_commit %||% ""),
+    "Specify mode, case, evidence and exact expected commit")
   timeout <- suppressWarnings(as.numeric(options$timeout))
-  live_assert(length(timeout) == 1L && is.finite(timeout) && timeout > 0 && timeout <= 600, "Timeout must be at most600 seconds")
+  live_assert(length(timeout) == 1L && is.finite(timeout) && timeout > 0 && timeout <= 600,
+    "Timeout must be at most600 seconds")
   dir.create(options$evidence, recursive = TRUE, showWarnings = FALSE)
   gate <- new.env(parent = emptyenv())
   gate$evidence <- normalizePath(options$evidence, mustWork = TRUE)
@@ -471,27 +539,37 @@ live_main <- function(args = commandArgs(TRUE)) {
   gate$repository <- config$repository
   gate$config <- workflow_spec(root)
   gate$sources <- new_sources(root)
-  live_assert(identical(config$repository, "kyuhank/cpue-workflow-demo") && startsWith(gate$api, "https://"), "Unexpected hosted service")
-  report <- list(schema_version = 1L, status = "failed", mode = options$mode, case = options$case, expected_commit = gate$commit)
+  live_assert(identical(config$repository, "kyuhank/cpue-workflow-demo") && startsWith(gate$api, "https://"),
+    "Unexpected hosted service")
+  report <- list(schema_version = 1L, status = "failed", mode = options$mode, case = options$case,
+    expected_commit = gate$commit)
   on.exit(live_save(gate, report, "report.json"), add = TRUE)
   tryCatch(
     {
-      live_assert(identical(source_git(root, c("rev-parse", "HEAD")), gate$commit), "Local checkout is not the expected commit")
+      live_assert(identical(source_git(root, c("rev-parse", "HEAD")), gate$commit),
+        "Local checkout is not the expected commit")
       source_verify(gate$sources)
-      live_assert(identical(source_coordinator(gate$sources)$commit, gate$commit), "Hydrate the committed coordinator before checking Live")
-      files <- c("scripts/check-live.R", "R/cloud.R", "R/sources.R", "R/inputs.R", "R/workflow.R", "R/runtime.R", "scripts/release.R", "workflow/jobs.json", "source-lock.json")
+      live_assert(identical(source_coordinator(gate$sources)$commit, gate$commit),
+        "Hydrate the committed coordinator before checking Live")
+      files <- c("scripts/check-live.R", "R/cloud.R", "R/sources.R", "R/inputs.R", "R/workflow.R", "R/runtime.R",
+        "scripts/release.R", "workflow/jobs.json", "source-lock.json")
       live_save(gate, list(
         expected_commit = gate$commit, source_sha256 = setNames(lapply(file.path(root, files), file_sha256), files),
         component_pins = lapply(gate$sources$repositories, function(repo) repo[c("repository", "commit")])
       ), "sources.json")
       info <- live_request(gate, "/info", reader = FALSE)
       live_save(gate, info, "service-info.json")
-      live_assert(isTRUE(info$configured) && identical(info$repository, gate$repository) && identical(info$data_kind, config$data_kind) && identical(info$source_sha256, config$source_sha256), "Service preparation/source identity differs")
-      live_assert(identical(live_github(gate, "commits/main")$sha, gate$commit), "Public main differs from the expected commit")
-      session_path <- options$session_file %||% file.path(path.expand("~/.local/state/fisheries-workflow"), paste0("reader-", options$expected_commit, ".json"))
+      live_assert(isTRUE(info$configured) && identical(info$repository, gate$repository) &&
+        identical(info$data_kind, config$data_kind) && identical(info$source_sha256, config$source_sha256),
+        "Service preparation/source identity differs")
+      live_assert(identical(live_github(gate, "commits/main")$sha, gate$commit),
+        "Public main differs from the expected commit")
+      session_path <- options$session_file %||% file.path(path.expand("~/.local/state/fisheries-workflow"),
+        paste0("reader-", options$expected_commit, ".json"))
       session_path <- live_private_path(session_path)
       for (public in c(gate$evidence, file.path(root, "docs"), file.path(root, "dist"))) {
-        live_assert(!identical(session_path, public) && !startsWith(session_path, paste0(public, "/")), "Keep the private session file outside public evidence/output directories")
+        live_assert(!identical(session_path, public) && !startsWith(session_path, paste0(public, "/")),
+          "Keep the private session file outside public evidence/output directories")
       }
       if (options$mode == "create") {
         live_create(gate, session_path)
@@ -503,7 +581,8 @@ live_main <- function(args = commandArgs(TRUE)) {
         if (!is.null(gate$session)) {
           before <- live_request(gate, "/state?after=0")
           live_save(gate, before, "before.json")
-          live_assert(is.null(before$run) || !before$run$status %in% c("queued", "running", "handover"), "Reader already has an active request")
+          live_assert(is.null(before$run) || !before$run$status %in% c("queued", "running", "handover"),
+            "Reader already has an active request")
           previous <- live_previous(before, gate$session$id)
         }
         case <- live_case(options$case, gate$config, previous, options$connect)

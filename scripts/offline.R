@@ -2,7 +2,8 @@
 # Verify preserved sources and locally restored images before reproduction.
 offline_catalogue <- function(root) {
   value <- json_read(file.path(root, "runtime-catalogue.json"))
-  if (!identical(value$schema_version, 2L) || !is.list(value$images) || !length(value$images)) stop("Invalid runtime catalogue")
+  if (!identical(value$schema_version, 2L) || !is.list(value$images) ||
+    !length(value$images)) stop("Invalid runtime catalogue")
   for (image in value$images) {
     if (!grepl("^([A-Za-z0-9][A-Za-z0-9._:/-]*@)?sha256:[a-f0-9]{64}$", image$image %||% "") ||
       !grepl("^sha256:[a-f0-9]{64}$", image$image_id %||% "") ||
@@ -20,8 +21,10 @@ offline_catalogue <- function(root) {
       runtime <- if (role == "rendering") record$report_rendering$runtime %||% record$runtime else record$runtime
       matches <- Filter(function(image) {
         identical(image$image, runtime$image) && identical(image$image_id, runtime$image_id) &&
-          identical(image$platform, runtime$platform) && identical(unlist(image$rootfs_diff_ids), unlist(runtime$rootfs_diff_ids)) &&
-          any(vapply(image$uses, function(use) identical(use$job, key) && identical(use$role, role) && identical(use$run_id, record$run_id), logical(1)))
+          identical(image$platform, runtime$platform) && identical(unlist(image$rootfs_diff_ids),
+          unlist(runtime$rootfs_diff_ids)) &&
+          any(vapply(image$uses, function(use) identical(use$job, key) && identical(use$role, role) &&
+          identical(use$run_id, record$run_id), logical(1)))
       }, value$images)
       if (length(matches) != 1L) stop("Runtime catalogue omits or duplicates a producing identity: ", key, " ", role)
     }
@@ -56,22 +59,27 @@ offline_archives <- function(root, directory, mode) {
         destination <- source_path(directory, image$archive, exists = FALSE)
         dir.create(dirname(destination), recursive = TRUE, showWarnings = FALSE)
         runtime_checked("docker", c("image", "save", "--output", destination, image$image_id), timeout = 180)
-        receipts[[image$archive]] <- c(image[c("image_id", "platform", "rootfs_diff_ids")], list(sha256 = file_sha256(destination)))
+        receipts[[image$archive]] <- c(image[c("image_id", "platform", "rootfs_diff_ids")],
+          list(sha256 = file_sha256(destination)))
       }
     }
-    json_write(list(schema_version = 1L, catalogue_sha256 = file_sha256(file.path(root, "runtime-catalogue.json")), archives = receipts), receipt_path)
-    json_write(c(lapply(receipts, function(receipt) receipt$sha256), list("runtime-archives.json" = file_sha256(receipt_path))), file.path(directory, "SHA256SUMS.json"))
+    json_write(list(schema_version = 1L, catalogue_sha256 = file_sha256(file.path(root, "runtime-catalogue.json")),
+      archives = receipts), receipt_path)
+    json_write(c(lapply(receipts, function(receipt) receipt$sha256),
+      list("runtime-archives.json" = file_sha256(receipt_path))), file.path(directory, "SHA256SUMS.json"))
   } else {
     receipt <- json_read(receipt_path)
     sums <- json_read(file.path(directory, "SHA256SUMS.json"))
-    if (!identical(receipt$schema_version, 1L) || !identical(receipt$catalogue_sha256, file_sha256(file.path(root, "runtime-catalogue.json"))) ||
+    if (!identical(receipt$schema_version, 1L) || !identical(receipt$catalogue_sha256,
+      file_sha256(file.path(root, "runtime-catalogue.json"))) ||
       !identical(file_sha256(receipt_path), sums[["runtime-archives.json"]])) {
       stop("Runtime archive receipt differs")
     }
     for (image in catalogue$images) {
       saved <- receipt$archives[[image$archive]]
       if (is.null(saved) || !identical(saved$image_id, image$image_id) || !identical(saved$platform, image$platform) ||
-        !identical(unlist(saved$rootfs_diff_ids), unlist(image$rootfs_diff_ids)) || !identical(saved$sha256, sums[[image$archive]]) ||
+        !identical(unlist(saved$rootfs_diff_ids), unlist(image$rootfs_diff_ids)) ||
+        !identical(saved$sha256, sums[[image$archive]]) ||
         !identical(file_sha256(source_path(directory, image$archive)), saved$sha256)) {
         stop("Runtime archive checksum or identity differs: ", image$archive)
       }
@@ -83,7 +91,8 @@ offline_archives <- function(root, directory, mode) {
     }
     for (image in catalogue$images) offline_image(image)
   }
-  cat("Verified", length(unique(vapply(catalogue$images, function(image) image$image_id, character(1)))), "preserved images.\n")
+  cat("Verified", length(unique(vapply(catalogue$images, function(image) image$image_id, character(1)))),
+    "preserved images.\n")
 }
 offline_same <- function(left, right) {
   if (is.numeric(left) && is.numeric(right)) {
@@ -107,14 +116,16 @@ offline_fit_matches <- function(expected, actual) {
   valid <- function(value) {
     is.numeric(value$convergence) && identical(as.numeric(value$convergence), 0) &&
       identical(value$gradient_check, "Pass") && identical(as.numeric(value$gradient_tolerance), 1e-4) &&
-      isTRUE(value$active_bound %in% c("none", "lower", "upper")) && identical(value$fit_method, "RTMB::MakeADFun + nlminb")
+      isTRUE(value$active_bound %in% c("none", "lower", "upper")) &&
+      identical(value$fit_method, "RTMB::MakeADFun + nlminb")
   }
   isTRUE(valid(expected)) && isTRUE(valid(actual)) && identical(expected$active_bound, actual$active_bound)
 }
 offline_residuals <- function(output, path) {
   for (row in output$series) {
     if (!is.null(row$log_residual)) {
-      if (!is.numeric(row$observed_index) || row$observed_index <= 0 || !is.numeric(row$fitted_index) || row$fitted_index <= 0 ||
+      if (!is.numeric(row$observed_index) || row$observed_index <= 0 || !is.numeric(row$fitted_index) ||
+        row$fitted_index <= 0 ||
         !is.numeric(row$log_residual) || abs(row$log_residual - log(row$observed_index / row$fitted_index)) > 1e-12) {
         stop("Invalid assessment residual: ", path)
       }
@@ -122,9 +133,11 @@ offline_residuals <- function(output, path) {
   }
 }
 offline_compare <- function(root, output, keys) {
-  required <- list(schema_version = 1L, relative = 1e-8, absolute = 1e-9, assessment_log_residual_absolute = 1e-8, near_zero_gradient = 1e-7)
+  required <- list(schema_version = 1L, relative = 1e-8, absolute = 1e-9, assessment_log_residual_absolute = 1e-8,
+    near_zero_gradient = 1e-7)
   policy <- json_read(file.path(root, "comparison-policy.json"))
-  for (field in names(required)) if (!identical(as.character(policy[[field]]), as.character(required[[field]]))) stop("Unsupported numerical comparison policy: ", field)
+  for (field in names(required)) if (!identical(as.character(policy[[field]]),
+    as.character(required[[field]]))) stop("Unsupported numerical comparison policy: ", field)
   reference <- file.path(root, "reference")
   assessments <- paste0("assessment_", c("a1", "a2", "b1", "b2"))
   titles <- setNames(assessments, paste("Assessment", c("A1", "A2", "B1", "B2")))
@@ -148,8 +161,10 @@ offline_compare <- function(root, output, keys) {
         if (path %in% assessments) fit <- direct[[path]]
         if (grepl("^assessment_(summary|report)\\.diagnostics\\[[0-9]+\\]$", path)) fit <- direct[[titles[[left$case]]]]
         for (key in names(left)) {
-          if (key %in% c("objective_gradient_logK", "projected_gradient_logK") && !is.null(fit) && offline_fit_matches(fit[[1L]], fit[[2L]]) &&
-            is.numeric(left[[key]]) && is.numeric(right[[key]]) && max(abs(c(left[[key]], right[[key]], left[[key]] - right[[key]]))) <= policy$near_zero_gradient) {
+          if (key %in% c("objective_gradient_logK", "projected_gradient_logK") && !is.null(fit) &&
+            offline_fit_matches(fit[[1L]], fit[[2L]]) &&
+            is.numeric(left[[key]]) && is.numeric(right[[key]]) &&
+            max(abs(c(left[[key]], right[[key]], left[[key]] - right[[key]]))) <= policy$near_zero_gradient) {
             next
           }
           compare(left[[key]], right[[key]], paste(path, key, sep = "."), fit)
@@ -166,9 +181,12 @@ offline_compare <- function(root, output, keys) {
           name <- sub("^assessment_(summary|report)\\.series\\.(Assessment [AB][12])\\[.*$", "\\2", path)
           if (name %in% names(titles)) titles[[name]] else NULL
         }
-        if (!is.null(case) && !is.null(direct[[case]]) && offline_fit_matches(direct[[case]][[1L]], direct[[case]][[2L]])) absolute <- policy$assessment_log_residual_absolute
+        if (!is.null(case) && !is.null(direct[[case]]) && offline_fit_matches(direct[[case]][[1L]],
+          direct[[case]][[2L]])) absolute <- policy$assessment_log_residual_absolute
       }
-      if (!is.numeric(right) || length(left) != length(right) || any(abs(left - right) > pmax(absolute, policy$relative * pmax(abs(left), abs(right))))) stop("Numerical output differs: ", path)
+      if (!is.numeric(right) || length(left) != length(right) ||
+        any(abs(left - right) > pmax(absolute, policy$relative * pmax(abs(left),
+        abs(right))))) stop("Numerical output differs: ", path)
     } else if (!identical(left, right)) stop("JSON value differs: ", path)
   }
   if (any(keys %in% c("assessment_summary", "assessment_report"))) {
@@ -185,11 +203,14 @@ offline_compare <- function(root, output, keys) {
       for (side in 1:2) {
         value <- list(left, right)[[side]]
         cases <- vapply(value$diagnostics, function(row) row$case, character(1))
-        if (length(cases) != 4L || !setequal(cases, names(titles)) || !setequal(names(value$series), names(titles))) stop("Invalid copied assessment cases: ", key)
+        if (length(cases) != 4L || !setequal(cases, names(titles)) ||
+          !setequal(names(value$series), names(titles))) stop("Invalid copied assessment cases: ", key)
         for (row in value$diagnostics) {
           source <- direct[[titles[[row$case]]]][[side]]
-          if (!all(c("objective_gradient_logK", "projected_gradient_logK", "convergence", "gradient_check", "active_bound", "fit_method") %in% names(row))) stop("Missing copied diagnostics")
-          for (field in setdiff(names(row), "case")) if (!offline_same(row[[field]], source[[field]])) stop("Assessment copy differs: ", key)
+          if (!all(c("objective_gradient_logK", "projected_gradient_logK", "convergence", "gradient_check",
+            "active_bound", "fit_method") %in% names(row))) stop("Missing copied diagnostics")
+          for (field in setdiff(names(row), "case")) if (!offline_same(row[[field]],
+            source[[field]])) stop("Assessment copy differs: ", key)
           if (!offline_same(value$series[[row$case]], source$series)) stop("Assessment series copy differs: ", key)
         }
       }
@@ -206,11 +227,13 @@ offline_main <- function(args = commandArgs(trailingOnly = TRUE)) {
   source(file.path(root, "R/sources.R"))
   source(file.path(root, "R/runtime.R"))
   source(file.path(root, "scripts/release.R"))
-  if (length(args) && args[[1L]] %in% c("archive-save", "archive-load", "archive-verify") && identical(runtime_mode(), "process")) {
+  if (length(args) && args[[1L]] %in% c("archive-save", "archive-load", "archive-verify") &&
+    identical(runtime_mode(), "process")) {
     stop("Image archives require Docker; run them without PAPER_RUNTIME=process")
   }
   workflow_require()
-  if (!length(args)) stop("Use reproduce [JOB], compare [JOB], run, job JOB, check, or archive-save|archive-load|archive-verify DIRECTORY")
+  if (!length(args))
+    stop("Use reproduce [JOB], compare [JOB], run, job JOB, check, or archive-save|archive-load|archive-verify DIRECTORY")
   command <- args[[1L]]
   args <- args[-1L]
   release_manifest(root)
@@ -234,7 +257,8 @@ offline_main <- function(args = commandArgs(trailingOnly = TRUE)) {
   }
   state <- json_read(file.path(root, "reference/state.json"))
   if (!identical(state$schema_version, 2L)) stop("Preserved run requires R workflow schema 2")
-  if (is.null(selected) && command %in% c("reproduce", "compare") && identical(state$last_plan$scope, "job")) selected <- state$last_plan$start
+  if (is.null(selected) && command %in% c("reproduce", "compare") &&
+    identical(state$last_plan$scope, "job")) selected <- state$last_plan$start
   if (!is.null(selected) && !selected %in% names(state$records)) stop("Unknown saved job: ", selected)
   if (command == "job" && is.null(selected)) stop("Supply JOB")
   catalogue <- offline_catalogue(root)
@@ -264,8 +288,10 @@ offline_main <- function(args = commandArgs(trailingOnly = TRUE)) {
     }
     Sys.setenv(PAPER_OFFLINE = "1", PAPER_DOCKER_PULL = "never")
     cli <- c(
-      "--vanilla", file.path(root, "scripts/run-workflow.R"), "run", "--offline", "--max-workers", "2", "--output", output,
-      "--settings", file.path(root, "settings.json"), "--start", selected %||% "submission", "--scope", if (is.null(selected)) "workflow" else "job"
+      "--vanilla", file.path(root, "scripts/run-workflow.R"), "run", "--offline", "--max-workers", "2",
+      "--output", output,
+      "--settings", file.path(root, "settings.json"), "--start", selected %||% "submission", "--scope",
+      if (is.null(selected)) "workflow" else "job"
     )
     if (isTRUE(state$records$submission$execution$local)) cli <- c(cli, "--local")
     result <- runtime_process(file.path(R.home("bin"), "Rscript"), cli, timeout = 3600)

@@ -8,7 +8,8 @@ source(file.path(root, "scripts/release.R"))
 source(file.path(root, "scripts/offline.R"))
 workflow_require(c("jsonlite", "digest", "DBI", "RSQLite", "httpuv"))
 args <- commandArgs(trailingOnly = TRUE)
-settings <- list(port = 8765L, workspace = file.path(dirname(root), paste0(basename(root), "-local-runs")), check = FALSE)
+settings <- list(port = 8765L, workspace = file.path(dirname(root), paste0(basename(root), "-local-runs")),
+  check = FALSE)
 while (length(args)) {
   key <- sub("^--", "", args[[1L]])
   if (key == "check") {
@@ -16,7 +17,8 @@ while (length(args)) {
     args <- args[-1L]
     next
   }
-  if (!key %in% c("port", "workspace") || length(args) < 2L) stop("Use --port 8765 --workspace /absolute/local-runs [--check]")
+  if (!key %in% c("port", "workspace") ||
+    length(args) < 2L) stop("Use --port 8765 --workspace /absolute/local-runs [--check]")
   settings[[key]] <- args[[2L]]
   args <- args[-c(1L, 2L)]
 }

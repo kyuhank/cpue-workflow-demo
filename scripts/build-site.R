@@ -19,31 +19,39 @@ build_site <- function(root, output, docs) {
     parents <- unlist(job$parents, use.names = FALSE)
     if (length(parents)) paste(parents, job$key, sep = "\t") else character()
   }), use.names = FALSE)
-  if (anyDuplicated(nodes) || !setequal(nodes, names(jobs)) || anyDuplicated(edges) || !setequal(edges, expected)) stop("Diagram must match every declared job and dependency")
+  if (anyDuplicated(nodes) || !setequal(nodes, names(jobs)) || anyDuplicated(edges) ||
+    !setequal(edges, expected)) stop("Diagram must match every declared job and dependency")
   if (!setequal(names(state$records), names(jobs))) stop("The saved site requires every job's completed output")
   values <- list()
   for (key in names(jobs)) {
     record <- state$records[[key]]
     folder <- file.path(output, key)
-    if (!identical(record$schema_version, 2L) || !identical(record$job, key) || !isTRUE(record$report_rendering$quarto_executed) ||
-      !all(c("output.json", "report.html", "report.pdf", "report.qmd", "report-data.json") %in% names(record$outputs))) {
+    if (!identical(record$schema_version, 2L) || !identical(record$job, key) ||
+      !isTRUE(record$report_rendering$quarto_executed) ||
+      !all(c("output.json", "report.html", "report.pdf", "report.qmd",
+      "report-data.json") %in% names(record$outputs))) {
       stop("Incomplete saved result: ", key)
     }
-    if (!identical(json_read(file.path(folder, "record.json")), record)) stop("State and producing record differ: ", key)
-    for (name in names(record$outputs)) if (!identical(file_sha256(source_path(folder, name)), record$outputs[[name]])) stop("Saved artifact checksum differs: ", key, "/", name)
+    if (!identical(json_read(file.path(folder, "record.json")), record)) stop("State and producing record differ: ",
+      key)
+    for (name in names(record$outputs)) if (!identical(file_sha256(source_path(folder, name)),
+      record$outputs[[name]])) stop("Saved artifact checksum differs: ", key, "/", name)
     con <- file(file.path(folder, "report.pdf"), "rb")
     header <- tryCatch(readBin(con, "raw", n = 5L), finally = close(con))
     if (!identical(header, charToRaw("%PDF-"))) stop("Saved result is not a PDF: ", key)
     values[[key]] <- list(
       html = release_text(file.path(folder, "report.html")),
-      pdf_base64 = build_base64(readBin(file.path(folder, "report.pdf"), "raw", n = file.info(file.path(folder, "report.pdf"))$size)),
+      pdf_base64 = build_base64(readBin(file.path(folder, "report.pdf"), "raw",
+      n = file.info(file.path(folder, "report.pdf"))$size)),
       record = record, output = json_read(file.path(folder, "output.json"))
     )
   }
   workflow <- new_workflow(output)
   # Packaging must use the same source bytes that produced the saved records.
   for (key in names(jobs)) {
-    if (!identical(json_order(source_code(workflow$sources, key, state$records[[key]]$execution$hosted, state$records[[key]]$execution$local)), json_order(state$records[[key]]$code))) stop("Current source closure differs from saved calculation: ", key)
+    if (!identical(json_order(source_code(workflow$sources, key, state$records[[key]]$execution$hosted,
+      state$records[[key]]$execution$local)),
+      json_order(state$records[[key]]$code))) stop("Current source closure differs from saved calculation: ", key)
     origin <- source_origin(workflow$sources, key)
     fields <- c("repository", "path", "sha256")
     if (!identical(origin[fields], state$records[[key]]$analysis_source[fields]) ||
@@ -89,7 +97,8 @@ build_site <- function(root, output, docs) {
   if (input_public(source)) release_data_page(input_public_source(workflow), root, docs)
   json_write(list(
     schema_version = 2L, type = "saved-example-build", workflow_schema = state$schema_version,
-    settings = state$settings, producing_runs = as.list(unique(vapply(state$records, function(record) record$run_id, character(1)))),
+    settings = state$settings, producing_runs = as.list(unique(vapply(state$records, function(record) record$run_id,
+    character(1)))),
     jobs = as.list(names(jobs)), source_lock_sha256 = file_sha256(workflow$sources$lock_path),
     builder_sha256 = file_sha256(file.path(root, "scripts/build-site.R")),
     saved_state_sha256 = file_sha256(file.path(output, "state.json")), analysis_executed = FALSE
