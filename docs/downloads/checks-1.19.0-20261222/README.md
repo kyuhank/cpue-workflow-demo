@@ -91,3 +91,10 @@ record labels changed in this version.
 `make check`, `scripts/check-reports.py`, `scripts/check-mse.py` and
 `scripts/check-diagram.py` passed. The report checks now look for the key facts
 of each report rather than exact sentences.
+
+## Strata rule
+
+`python3 -I scripts/check-strata.py`: "PASS: the 6 strata in the extract query
+follow the rule (at least 500,000 hooks in every year from 2000) for data to
+2021, 2022." The check applies the rule to the public source and compares the
+result with the list in `workflow/extract-public.sql`.
