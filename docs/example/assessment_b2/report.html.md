@@ -71,7 +71,7 @@ th { font-weight: 600; color: #243649; border-bottom: 1px solid #8e9ba5; }
 
 
 ```{=html}
-<p class="demo-strip">Teaching example with public data; not management advice</p><header class="report-head kind-analysis"><p class="kind">Analysis note</p><h1>Assessment B2</h1><p class="meta">Assessment analyst · Run 14 (round 1) · Data 2000–2021</p></header>
+<p class="demo-strip">Teaching example with public data; not management advice</p><header class="report-head kind-analysis"><p class="kind">Analysis note</p><h1>Assessment B2</h1><p class="meta">Assessment analyst · Run 13 (round 1) · Data 2000–2021</p></header>
 ```
 
 
@@ -100,8 +100,9 @@ Schaefer surplus-production model with annual steps. Biomass in 2000 is set equa
    <th style="text-align:right;"> r (per year) </th>
    <th style="text-align:right;"> K (t) </th>
    <th style="text-align:right;"> MSY = rK/4 (t) </th>
-   <th style="text-align:left;"> Catchability q </th>
-   <th style="text-align:right;"> B/K 2021 </th>
+   <th style="text-align:right;"> B/K start 2022 </th>
+   <th style="text-align:right;"> H/H_MSY 2021 </th>
+   <th style="text-align:right;"> Log-index SS </th>
   </tr>
  </thead>
 <tbody>
@@ -109,32 +110,36 @@ Schaefer surplus-production model with annual steps. Biomass in 2000 is set equa
    <td style="text-align:right;"> 0.3 </td>
    <td style="text-align:right;"> 823,000 </td>
    <td style="text-align:right;"> 61,700 </td>
-   <td style="text-align:left;"> 1.14e-06 </td>
-   <td style="text-align:right;"> 0.39 </td>
+   <td style="text-align:right;"> 0.38 </td>
+   <td style="text-align:right;"> 1.45 </td>
+   <td style="text-align:right;"> 0.467 </td>
   </tr>
 </tbody>
 </table>
 
+```{=html}
+<p class="caption">B/K at the start of the year after the last catch, where the MSE starts. H/H_MSY: harvest rate (catch / start-of-year biomass) divided by r/2. SS: sum of squared log residuals.</p>
+```
 
-The root-mean-square log residual is 0.15.
+Catch was above MSY in 20 of 22 years. The log residuals form 5 runs of the same sign in 22 years (about 12 expected if random), so the fit misses part of the index pattern; the 2021 residual is +0.30.
 
 
 ## Checks
 
-The fit converged and the numerical checks passed; catch balance error 5e-11 t (tolerance 9e-04 t); gradient for log K 8e-08 (tolerance 1e-04).
+Converged; K not at a bound.
 
 
 ## Next step
 
-This fit goes to the assessment comparison and to the management trials.
+This fit goes to the assessment comparison and to the MSE.
 
-*Inputs:* Prepare inputs B (Assessment analyst, Run 08, round 1).
+*Inputs:* Prepare inputs B (Assessment analyst, Run 08).
 
 ```{=html}
 <footer class="report-record">
 ```
 
-[Saved results](report-data.json) · [Run record](record.json) · [Code 915bdb0e](https://github.com/kyuhank/cpue-workflow-assessment/commit/915bdb0e0e682efc790398ee24ddf664e162f5ea) · [Workflow 09491bc4](https://github.com/kyuhank/cpue-workflow-demo/commit/09491bc4725239f98bf30afade27ee16cd221853) · Image 9dea950a713b.
+[Saved results](report-data.json) · [Run record](record.json) · [Code ab61f8e1](https://github.com/kyuhank/cpue-workflow-assessment/commit/ab61f8e1f2e78fd961eefc4126b9336d20544795) · [Workflow 3ab18258](https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [YB_WCPFC_2026-02-25.zip](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

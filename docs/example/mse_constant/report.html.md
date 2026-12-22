@@ -75,21 +75,21 @@ th { font-weight: 600; color: #243649; border-bottom: 1px solid #8e9ba5; }
 ```
 
 
-## Purpose
+## Rule
 
 Constant catch sets the catch at the reference catch (73,600 t) every year, whatever the index does.
 
 
 ## Method
 
-160 trials, 2022–2036, using the cases and saved errors from Prepare MSE. Each year's catch is capped at 40% of the biomass at the start of that year. No assessment is refitted during the trials.
+160 trials, 2022–2036, using the cases and saved errors from Prepare MSE. Each year's catch is capped at 40% of the biomass at the start of that year. No assessment is refitted in the simulations.
 
 
 ## Results
 
 ![](report_files/figure-html/unnamed-chunk-1-1.svg)
 ```{=html}
-<p class="caption">Median (line) and 10th–90th percentiles (band) across 160 trials. Dotted line: the trial limit, B/K = 0.2.</p>
+<p class="caption">Median (line) and 10th–90th percentiles (band) across 160 trials. Dotted line: the limit (B/K = 0.2).</p>
 ```
 
 
@@ -97,44 +97,49 @@ Constant catch sets the catch at the reference catch (73,600 t) every year, what
 <table>
  <thead>
   <tr>
-   <th style="text-align:left;"> Rule </th>
+   <th style="text-align:left;"> Growth </th>
    <th style="text-align:right;"> Mean catch (t) </th>
-   <th style="text-align:right;"> Median catch (t) </th>
-   <th style="text-align:right;"> Change (%) </th>
-   <th style="text-align:right;"> Below 0.2 (%) </th>
+   <th style="text-align:right;"> AAV (%) </th>
+   <th style="text-align:left;"> Below 0.2 (%) </th>
    <th style="text-align:right;"> B/K 2036 </th>
   </tr>
  </thead>
 <tbody>
   <tr>
-   <td style="text-align:left;"> Constant catch </td>
-   <td style="text-align:right;"> 60,500 </td>
-   <td style="text-align:right;"> 62,100 </td>
-   <td style="text-align:right;"> 4.6 </td>
-   <td style="text-align:right;"> 77 </td>
-   <td style="text-align:right;"> 0.07 </td>
+   <td style="text-align:left;"> Baseline growth </td>
+   <td style="text-align:right;"> 65,000 </td>
+   <td style="text-align:right;"> 3.1 </td>
+   <td style="text-align:left;"> 56 (45 of 80) </td>
+   <td style="text-align:right;"> 0.14 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Growth dip and recovery </td>
+   <td style="text-align:right;"> 56,000 </td>
+   <td style="text-align:right;"> 6.0 </td>
+   <td style="text-align:left;"> 98 (78 of 80) </td>
+   <td style="text-align:right;"> 0.06 </td>
   </tr>
 </tbody>
 </table>
 
 ```{=html}
-<p class="caption">Catch: mean annual catch of each trial, then the mean or median across trials. Change: sum of absolute year-to-year catch changes, from the reference catch on, as % of total catch (mean across trials). Below 0.2: % of trials with B/K below 0.2 (the trial limit) in at least one year. B/K 2036: median at the end of 2036.</p>
+<p class="caption">Mean catch: mean annual catch over trials. AAV: average annual variation, the sum of absolute year-to-year catch changes (from the reference catch) as % of total catch. Below 0.2: % of trials (count in brackets) with B/K below the limit in at least one year. B/K 2036: median at the end of 2036.</p>
 ```
 
-Median catch falls from 73,600 t in 2022 to 28,400 t in 2036. The 40% harvest-rate cap reduced the catch in at least one year in 113 of 160 trials.
+Median catch falls from 73,600 t in 2022 to 28,400 t in 2036. The 40% harvest-rate cap reduced the catch in at least one year in 113 of 160 trials. Under constant catch, all catch variation (AAV) comes from the harvest-rate cap.
 
 
 ## Next step
 
 The results go to the MSE summary, which compares the three rules.
 
-*Inputs:* Prepare MSE (MSE analyst, Run 16, round 1).
+*Inputs:* Prepare MSE (MSE analyst, Run 16).
 
 ```{=html}
 <footer class="report-record">
 ```
 
-[Saved results](report-data.json) · [Run record](record.json) · [Code 09818e31](https://github.com/kyuhank/cpue-workflow-mse/commit/09818e316457165c971cd9fec19f096c6abb6467) · [Workflow 09491bc4](https://github.com/kyuhank/cpue-workflow-demo/commit/09491bc4725239f98bf30afade27ee16cd221853) · Image 9dea950a713b.
+[Saved results](report-data.json) · [Run record](record.json) · [Code 52360215](https://github.com/kyuhank/cpue-workflow-mse/commit/523602152af40b197c57fb5146f969fdbf15d9d4) · [Workflow 3ab18258](https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [YB_WCPFC_2026-02-25.zip](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

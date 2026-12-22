@@ -381,7 +381,7 @@
 #set par(justify: false)
 #show heading: it => block(above: 10pt, below: 5pt, text(size: 10.5pt, weight: "bold", fill: rgb("#1f3a5f"), it.body))
 #text(size: 16pt, weight: "bold", "Albacore stock assessment with a teaching model")
-\ #text(size: 10pt, fill: rgb("#5d6b78"), "Report to the management trials team")
+\ #text(size: 10pt, fill: rgb("#5d6b78"), "Report to the MSE analysts")
 #v(2pt)
 #line(length: 100%, stroke: 1.2pt + rgb("#1f3a5f"))
 #v(-4pt)
@@ -393,11 +393,11 @@
 <summary>
 + Estimated K ranges from 823,000 t to 1,030,000 t. B/K at the start of 2021 ranges from 0.39 to 0.50.
 + With r = 0.25, index B gives a K 8.7% lower than index A, and 2021 B/K of 0.40 against 0.50.
-+ Raising r from 0.25 to 0.30 lowers K by 13.5% (index A) and 12.4% (index B) and changes 2021 B/K by at most 0.006.
++ Raising r from 0.25 to 0.30 lowers K by 13.5% (index A) and 12.4% (index B) and changes 2021 B/K by at most 0.006. The sum of squares hardly changes with r (0.436 against 0.434 for index A; 0.465 against 0.467 for index B), so the fit cannot tell these values of r apart: the change in K is the trade-off between r and K, and MSY changes by 3.8% and 5.1%.
 
 = 1 Data
 <data>
-Each case uses one CPUE index from the CPUE report and the annual catch series (2000--2021), in tonnes. The index comes from one fleet and the catches from the whole stock; stock-wide catches are paired with that index only to show the workflow.
+Each case uses one CPUE index from the CPUE report and the annual catch series (2000--2021), in tonnes. The index comes from one fleet and the catches from the whole stock; stock-wide catches are paired with that index only to show the workflow. The catch series contains nominal estimates; discards enter totals only from 2017.
 
 = 2 Methods
 <methods>
@@ -408,34 +408,34 @@ Schaefer surplus-production model with annual steps. Biomass in 2000 is set equa
 #box(image("report_files/figure-typst/unnamed-chunk-1-1.svg"))
 
 #block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Figure 1. Left: B/K at the start of each year for the four cases. Right: difference in B/K from case A1."))
-#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Table 1. Estimated K, MSY and B/K in the final year."))
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Table 1. Estimated K, MSY, B/K at the start of the final year and the log-index sum of squares (SS)."))
 #table(
-  columns: 6,
-  align: (left,left,right,right,right,right,),
-  table.header([Case], [Index], [r (per year)], [K (t)], [MSY (t)], [B/K 2021],),
+  columns: (7.14%, 8.57%, 18.57%, 14.29%, 11.43%, 21.43%, 18.57%),
+  align: (left,left,right,right,right,right,right,),
+  table.header([Case], [Index], [r (per year)], [K (t)], [MSY (t)], [B/K start 2021], [Log-index SS],),
   table.hline(),
-  [A1], [A], [0.25], [1,030,000], [64,300], [0.50],
-  [A2], [A], [0.30], [890,000], [66,800], [0.49],
-  [B1], [B], [0.25], [939,000], [58,700], [0.40],
-  [B2], [B], [0.30], [823,000], [61,700], [0.39],
+  [A1], [A], [0.25], [1,030,000], [64,300], [0.50], [0.436],
+  [A2], [A], [0.30], [890,000], [66,800], [0.49], [0.434],
+  [B1], [B], [0.25], [939,000], [58,700], [0.40], [0.465],
+  [B2], [B], [0.30], [823,000], [61,700], [0.39], [0.467],
 )
 = Checks
 <checks>
-All fits converged and passed the numerical checks.
+All fits converged with K away from its bounds.
 
 = 4 Limitations
 <limitations>
-This is a teaching model. Biomass in 2000 is assumed equal to K, so B/K is relative to that starting biomass. Growth is fixed rather than estimated. The four cases show how much the results depend on the index and on r; they are a sensitivity analysis, not an uncertainty interval, and no confidence intervals are given. The results differ from the 2024 South Pacific albacore assessment (Teears et al.~2024, WCPFC-SC20-2024/SA-WP-02) and say nothing about the status of the stock.
+This is a teaching model. Biomass in 2000 is assumed equal to K, so B/K is relative to that year's biomass rather than a known unfished level. Growth r is fixed, not estimated, and the fit cannot distinguish the two values tried. The four cases are a sensitivity analysis, not an uncertainty interval. This is not the South Pacific albacore assessment (Teears et al.~2024, WCPFC-SC20-2024/SA-WP-02) and says nothing about the status of the stock.
 
-= 5 Handed to the management trials team
-<handed-to-the-management-trials-team>
-The four fits (r, K, q and the biomass after the last catch) are in this run's saved results; the run record lists checksums of every input and output. The management trials use them, with equal weight, as operating models.
+= 5 Handed to the MSE
+<handed-to-the-mse>
+For each case, r, K, q and the biomass after the last catch. The MSE uses the four fits, with equal weight, as operating models.
 
-#emph[Inputs:] Compare assessments (Assessment analyst, Run 15, round 1).
+#emph[Inputs:] Compare assessments (Assessment analyst, Run 15).
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-assessment/commit/915bdb0e0e682efc790398ee24ddf664e162f5ea")[Code 915bdb0e] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/09491bc4725239f98bf30afade27ee16cd221853")[Workflow 09491bc4] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-assessment/commit/ab61f8e1f2e78fd961eefc4126b9336d20544795")[Code ab61f8e1] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8")[Workflow 3ab18258] · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[WCPFC\_L\_PUBLIC\_BY\_YY\_QTR\_FLAG.zip] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[YB\_WCPFC\_2026-02-25.zip].
 

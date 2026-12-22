@@ -69,9 +69,9 @@ th { font-weight: 600; color: #243649; border-bottom: 1px solid #8e9ba5; }
 </style>
 <p class="demo-strip">Teaching example with public data; not management advice</p><header class="report-head kind-analysis"><p class="kind">Analysis note</p><h1>Prepare MSE</h1><p class="meta">MSE analyst · Run 16 (round 1) · Data to 2021</p></header>
 <h2 id="purpose">Purpose</h2>
-<p>Set up the operating models for the management trials, so that every harvest control rule is tested on the same simulated stocks and the same random errors.</p>
+<p>Set up the operating models for the MSE simulations, so that every harvest control rule is tested on the same simulated stocks and the same random errors.</p>
 <h2 id="operating-models">Operating models</h2>
-<p>The operating models are the four fitted assessments. Each keeps its own K, r and q and starts from its biomass at the start of 2022, after the 2021 catch. Each year, random errors change stock growth (CV 20%) and the index seen by the rule (CV 15%).</p>
+<p>The operating models are the four fitted assessments. Each keeps its own K, r and q and starts from its biomass at the start of 2022, after the 2021 catch. Each year r is multiplied by a lognormal error (CV 20%) and the index seen by the rule has a lognormal observation error (CV 15%). The rule sets each year’s catch from an index that includes that year’s observation, so there is no data lag.</p>
 <table>
 <thead>
 <tr>
@@ -196,12 +196,12 @@ B
 <p>The reference catch, 73,600 t, is the mean catch of 2019–2021; it is above MSY in all four cases (MSY 58,700–66,800 t), so biomass is expected to decline under a constant catch at this level.</p>
 <p>Each rule is tested on 4 models × 2 growth scenarios × 20 replicates = 160 trials, 2022–2036. The growth scenarios are r as estimated and r reduced by 30% in 2022–2027. Each trial has its own seed (160 seeds derived from 20260915). The errors are drawn once and reused for every rule.</p>
 <h2 id="checks">Checks</h2>
-<p>160 saved error streams match the trial design.</p>
+<p>One saved error stream for each of the 160 trials.</p>
 <h2 id="next-step">Next step</h2>
-<p>The constant catch, index and buffered rules run on these same trials.</p>
-<p><em>Inputs:</em> Assessment A1 (Assessment analyst, Run 11, round 1); Assessment A2 (Assessment analyst, Run 12, round 1); Assessment B1 (Assessment analyst, Run 13, round 1); Assessment B2 (Assessment analyst, Run 14, round 1).</p>
+<p>The constant catch, index and buffered rules run on these trials.</p>
+<p><em>Inputs:</em> Assessment A1 (Assessment analyst, Run 10); Assessment A2 (Assessment analyst, Run 11); Assessment B1 (Assessment analyst, Run 12); Assessment B2 (Assessment analyst, Run 13).</p>
 <footer class="report-record">
-<p><a href="report-data.json">Saved results</a> · <a href="record.json">Run record</a> · <a href="https://github.com/kyuhank/cpue-workflow-mse/commit/09818e316457165c971cd9fec19f096c6abb6467">Code 09818e31</a> · <a href="https://github.com/kyuhank/cpue-workflow-demo/commit/09491bc4725239f98bf30afade27ee16cd221853">Workflow 09491bc4</a> · Image 9dea950a713b.</p>
+<p><a href="report-data.json">Saved results</a> · <a href="record.json">Run record</a> · <a href="https://github.com/kyuhank/cpue-workflow-mse/commit/523602152af40b197c57fb5146f969fdbf15d9d4">Code 52360215</a> · <a href="https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8">Workflow 3ab18258</a> · Image 9dea950a713b.</p>
 <p>Data: WCPFC/SPC public statistics. <a href="https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip">WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip</a> · <a href="https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip">YB_WCPFC_2026-02-25.zip</a>.</p>
 </footer>
 

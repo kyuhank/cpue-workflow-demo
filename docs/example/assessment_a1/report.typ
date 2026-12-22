@@ -380,7 +380,7 @@
 #set page(header: align(right, text(size: 7pt, fill: rgb("#7a8794"), "Teaching example with public data; not management advice")))
 #set par(justify: false)
 #show heading: it => block(above: 10pt, below: 5pt, text(size: 10.5pt, weight: "bold", fill: rgb("#17688a"), it.body))
-#block(width: 100%, below: 12pt, inset: (left: 9pt, y: 4pt), stroke: (left: 3pt + rgb("#17688a")))[#text(size: 8pt, weight: "bold", fill: rgb("#17688a"), "Analysis note") \ #text(size: 15pt, weight: "bold", "Assessment A1") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "Assessment analyst · Run 11 (round 1) · Data 2000–2021")]
+#block(width: 100%, below: 12pt, inset: (left: 9pt, y: 4pt), stroke: (left: 3pt + rgb("#17688a")))[#text(size: 8pt, weight: "bold", fill: rgb("#17688a"), "Analysis note") \ #text(size: 15pt, weight: "bold", "Assessment A1") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "Assessment analyst · Run 10 (round 1) · Data 2000–2021")]
 = Purpose
 <purpose>
 Fit a surplus-production model to CPUE index A and the annual catches, with the intrinsic growth rate r fixed at 0.25 per year.
@@ -395,27 +395,28 @@ Schaefer surplus-production model with annual steps. Biomass in 2000 is set equa
 
 #block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Left: index A (points) and the fitted index (line). Right: biomass relative to K."))
 #table(
-  columns: 5,
-  align: (right,right,right,left,right,),
-  table.header([r (per year)], [K (t)], [MSY = rK/4 (t)], [Catchability q], [B/K 2021],),
+  columns: (16.46%, 12.66%, 18.99%, 18.99%, 16.46%, 16.46%),
+  align: (right,right,right,right,right,right,),
+  table.header([r (per year)], [K (t)], [MSY = rK/4 (t)], [B/K start 2022], [H/H\_MSY 2021], [Log-index SS],),
   table.hline(),
-  [0.25], [1,030,000], [64,300], [8.85e-07], [0.50],
+  [0.25], [1,030,000], [64,300], [0.50], [1.09], [0.436],
 )
-The root-mean-square log residual is 0.14.
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "B/K at the start of the year after the last catch, where the MSE starts. H/H_MSY: harvest rate (catch / start-of-year biomass) divided by r/2. SS: sum of squared log residuals."))
+Catch was above MSY in 19 of 22 years. The log residuals form 9 runs of the same sign in 22 years (about 12 expected if random); the 2021 residual is +0.21.
 
 = Checks
 <checks>
-The fit converged and the numerical checks passed; catch balance error 6e-11 t (tolerance 9e-04 t); gradient for log K 2e-09 (tolerance 1e-04).
+Converged; K not at a bound.
 
 = Next step
 <next-step>
-This fit goes to the assessment comparison and to the management trials.
+This fit goes to the assessment comparison and to the MSE.
 
-#emph[Inputs:] Prepare inputs A (Assessment analyst, Run 07, round 1).
+#emph[Inputs:] Prepare inputs A (Assessment analyst, Run 07).
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-assessment/commit/915bdb0e0e682efc790398ee24ddf664e162f5ea")[Code 915bdb0e] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/09491bc4725239f98bf30afade27ee16cd221853")[Workflow 09491bc4] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-assessment/commit/ab61f8e1f2e78fd961eefc4126b9336d20544795")[Code ab61f8e1] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8")[Workflow 3ab18258] · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[WCPFC\_L\_PUBLIC\_BY\_YY\_QTR\_FLAG.zip] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[YB\_WCPFC\_2026-02-25.zip].
 

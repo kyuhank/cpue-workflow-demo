@@ -88,18 +88,20 @@ Quasi-Poisson GLM with year and quarter effects, with log(hooks) as an offset. T
 
 This index assumes effort creep of 1% a year: each hook is taken to catch 1% more than a hook set a year earlier, so a hook in 2021 counts as 1.23 hooks of 2000. Its standardised CPUE is per 1,000 hooks of 2000 fishing power. The rate is assumed, not estimated; it makes the index fall about 1% a year faster than it would without creep.
 
-No effort filter was applied.
-
 
 ## Results
 
 ![](report_files/figure-html/unnamed-chunk-1-1.svg)
+```{=html}
+<p class="caption">Standardised CPUE (solid) and nominal CPUE (dashed), fish per 1,000 hooks.</p>
+```
+
+
 
 <table>
  <thead>
   <tr>
    <th style="text-align:right;"> Records used </th>
-   <th style="text-align:right;"> Records dropped </th>
    <th style="text-align:right;"> Index 2021 (2000 = 1) </th>
    <th style="text-align:right;"> Dispersion </th>
   </tr>
@@ -107,7 +109,6 @@ No effort filter was applied.
 <tbody>
   <tr>
    <td style="text-align:right;"> 132 </td>
-   <td style="text-align:right;"> 0 </td>
    <td style="text-align:right;"> 0.499 </td>
    <td style="text-align:right;"> 3,011 </td>
   </tr>
@@ -115,28 +116,28 @@ No effort filter was applied.
 </table>
 
 ```{=html}
-<p class="caption">Dispersion: Pearson chi-squared divided by the residual degrees of freedom, the quasi-Poisson scale (variance = dispersion × mean).</p>
+<p class="caption">Dispersion: Pearson chi-squared / residual degrees of freedom; the quasi-Poisson fit scales the Poisson variance by this factor. Values far above 1 mean the counts vary much more than Poisson.</p>
 ```
 
-The standardised index falls from 1.00 in 2000 to 0.50 in 2021.
+The index is lowest in 2020 (0.35) and 0.50 in 2021, up 41% on 2020.
 
 
 ## Checks
 
-The model converged; largest absolute score at the estimates 1e-15.
+The model converged in 5 iterations (107 residual degrees of freedom).
 
 
 ## Next step
 
-Index B goes to the assessment team (Prepare inputs B) and to the CPUE comparison.
+Index B goes to Prepare inputs B and to the CPUE comparison.
 
-*Inputs:* Extract (Data analyst, Run 04, round 1).
+*Inputs:* Extract (Data analyst, Run 04).
 
 ```{=html}
 <footer class="report-record">
 ```
 
-[Saved results](report-data.json) · [Run record](record.json) · [Code 14e9cda2](https://github.com/kyuhank/cpue-workflow-cpue/commit/14e9cda23f2db1eef3e4fbb60cb5db71a0732d19) · [Workflow 09491bc4](https://github.com/kyuhank/cpue-workflow-demo/commit/09491bc4725239f98bf30afade27ee16cd221853) · Image 9dea950a713b.
+[Saved results](report-data.json) · [Run record](record.json) · [Code f53975a3](https://github.com/kyuhank/cpue-workflow-cpue/commit/f53975a32435635583c6a9108e9d85502451be6f) · [Workflow 3ab18258](https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [YB_WCPFC_2026-02-25.zip](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

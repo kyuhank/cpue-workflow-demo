@@ -84,6 +84,8 @@ Select, with saved SQL, the records used to estimate CPUE and the annual catches
 
 132 records, 2000–2021 (Fiji fleet; six observed cell–quarter strata). Each record gives the hooks set and the albacore caught (number of fish) for one fleet, 5-degree cell and quarter. Annual catches are in tonnes (source: South Pacific albacore nominal catch estimates; all gears and fleets).
 
+The saved SQL keeps six cell–quarter strata, each with records in every year: 20S 170E Q4, 20S 175E Q1, 20S 175E Q2, 20S 175E Q3, 20S 175E Q4, 25S 175E Q3.
+
 ![](report_files/figure-html/unnamed-chunk-1-1.svg)
 
 <table>
@@ -111,15 +113,15 @@ Select, with saved SQL, the records used to estimate CPUE and the annual catches
 
 ## Next step
 
-CPUE analyses A and B use the records. Assessment input steps A and B use the annual catches. The SQL is kept with the saved results.
+CPUE analyses A and B use the records; the assessment input steps use the annual catches.
 
-*Inputs:* Database (Data curator, Run 03, round 1).
+*Inputs:* Database (Data curator, Run 03).
 
 ```{=html}
 <footer class="report-record">
 ```
 
-[Saved results](report-data.json) · [Run record](record.json) · [Code 14e9cda2](https://github.com/kyuhank/cpue-workflow-cpue/commit/14e9cda23f2db1eef3e4fbb60cb5db71a0732d19) · [Workflow 09491bc4](https://github.com/kyuhank/cpue-workflow-demo/commit/09491bc4725239f98bf30afade27ee16cd221853) · Image 9dea950a713b.
+[Saved results](report-data.json) · [Run record](record.json) · [Code f53975a3](https://github.com/kyuhank/cpue-workflow-cpue/commit/f53975a32435635583c6a9108e9d85502451be6f) · [Workflow 3ab18258](https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [YB_WCPFC_2026-02-25.zip](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

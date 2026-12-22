@@ -80,7 +80,7 @@ th { font-weight: 600; color: #243649; border-bottom: 1px solid #8e9ba5; }
 #v(2pt)
 #line(length: 100%, stroke: 1.2pt + rgb("#1f3a5f"))
 #v(-4pt)
-#grid(columns: (1fr, 1fr, 1fr, 1fr, 1fr), column-gutter: 8pt, [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Prepared by") \ #text(size: 9pt, "CPUE analyst")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Job") \ #text(size: 9pt, "CPUE report")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Run") \ #text(size: 9pt, "Run 10 (round 1)")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Data") \ #text(size: 9pt, "2000–2021")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Date") \ #text(size: 9pt, "22 December 2026")])
+#grid(columns: (1fr, 1fr, 1fr, 1fr, 1fr), column-gutter: 8pt, [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Prepared by") \ #text(size: 9pt, "CPUE analyst")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Job") \ #text(size: 9pt, "CPUE report")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Run") \ #text(size: 9pt, "Run 14 (round 1)")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Data") \ #text(size: 9pt, "2000–2021")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Date") \ #text(size: 9pt, "22 December 2026")])
 #v(-4pt)
 #line(length: 100%, stroke: 0.5pt + rgb("#1f3a5f"))
 #v(4pt)
@@ -89,7 +89,7 @@ th { font-weight: 600; color: #243649; border-bottom: 1px solid #8e9ba5; }
 
 ## Summary
 
-1. Two standardised CPUE indices (A and B) were estimated from 132 aggregated longline records. Both indices fall from 1 in 2000 to 0.56 (index A) and 0.50 (index B) in 2021. The largest difference in any year is 0.08 (2018).
+1. Two standardised CPUE indices (A and B) were estimated from 132 aggregated longline records. Both indices are lowest in 2020 (0.39 and 0.35) and end at 0.56 (A) and 0.50 (B) in 2021, relative to 2000. The largest difference in any year is 0.08 (2018).
 2. Without the assumed creep, index B would be 0.61 in 2021 (index A: 0.56); the creep lowers it by 19% by 2021. The mean absolute difference between the indices is 0.05 with the creep and 0.03 without it. The remaining difference comes from fitting quarter rather than cell–quarter stratum effects.
 
 
@@ -103,8 +103,6 @@ Public aggregated longline records: Fiji fleet; six observed cell–quarter stra
 Index A: Quasi-Poisson GLM with year and cell–quarter stratum effects. Index B: Quasi-Poisson GLM with year and quarter effects. Both use log(hooks) as an offset. The index for each year is the average predicted catch per 1,000 hooks over the six fixed strata, each given equal weight. Nominal CPUE is shown for comparison (nominal = 1,000 × annual fish / annual hooks). The relative index passed to assessment equals 1 in its first year (2000).
 
 Index B assumes effort creep of 1% a year: each hook is taken to catch 1% more than a hook set a year earlier. The rate is assumed, not estimated; it makes the index fall about 1% a year faster than it would without creep.
-
-No effort filter was applied.
 
 
 ## 3 Results
@@ -120,38 +118,38 @@ No effort filter was applied.
 
 
 
-|Index | Records used| Records dropped| Dispersion| Index 2021|
-|:-----|------------:|---------------:|----------:|----------:|
-|A     |          132|               0|      1,213|       0.56|
-|B     |          132|               0|      3,011|       0.50|
+|Index | Records used| Dispersion| Index 2021|
+|:-----|------------:|----------:|----------:|
+|A     |          132|      1,213|       0.56|
+|B     |          132|      3,011|       0.50|
 
 ```{=typst}
-#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Dispersion: Pearson chi-squared divided by the residual degrees of freedom, the quasi-Poisson scale (variance = dispersion × mean)."))
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Dispersion: Pearson chi-squared / residual degrees of freedom; the quasi-Poisson fit scales the Poisson variance by this factor. Values far above 1 mean the counts vary much more than Poisson."))
 ```
 
 
 ## Checks
 
-Both models converged; largest absolute score at the estimates 4e-13.
+Both models converged in 4 and 5 iterations (105 and 107 residual degrees of freedom).
 
 
 ## 4 Limitations
 
-The index covers one fleet in a few fixed areas, not the whole stock. The records are aggregated, so vessel effects cannot be estimated. No confidence intervals are given. The effort creep rate for index B is assumed; the true rate for this fleet is unknown.
+The index covers one fleet in six fixed cell–quarter strata, not the whole stock. The records are aggregated, so vessel effects cannot be estimated, and the indices have no confidence intervals. The creep rate for index B is a choice, not an estimate.
 
 
 ## 5 Handed to the assessment team
 
-Indices A and B, each scaled to 1 in 2000, are in this run's saved results; the run record lists checksums of every input and output. The assessment fits each index with two fixed growth rates.
+Indices A and B, each scaled to 1 in 2000. The assessment fits each index with two fixed growth rates.
 
-*Inputs:* Compare CPUE results (CPUE analyst, Run 09, round 1).
+*Inputs:* Compare CPUE results (CPUE analyst, Run 09).
 
 ```{=typst}
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
 ```
 
-Saved files: report-data.json · record.json · [Code 14e9cda2](https://github.com/kyuhank/cpue-workflow-cpue/commit/14e9cda23f2db1eef3e4fbb60cb5db71a0732d19) · [Workflow 09491bc4](https://github.com/kyuhank/cpue-workflow-demo/commit/09491bc4725239f98bf30afade27ee16cd221853) · Image 9dea950a713b.
+Saved files: report-data.json · record.json · [Code f53975a3](https://github.com/kyuhank/cpue-workflow-cpue/commit/f53975a32435635583c6a9108e9d85502451be6f) · [Workflow 3ab18258](https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [YB_WCPFC_2026-02-25.zip](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

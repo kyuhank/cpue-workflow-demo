@@ -79,7 +79,7 @@ th { font-weight: 600; color: #243649; border-bottom: 1px solid #8e9ba5; }
 
 The data provider sends longline catch and effort records, with annual catch totals, for checking before they are stored.
 
-This is the corrected copy. To show the return step, the workflow set the hooks of the first record (15S_175E_Q1, 2000) to zero; its released value is 5,392.05 hundred hooks. The quality check returned it and the provider resubmitted the released values. The record is outside the six strata used for the CPUE indices, so the indices do not depend on it.
+This is the second submission. In the first, the record for 15S_175E_Q1, 2000 had zero hooks (set for this example); quality checking returned it and the provider resent the published value, 539,205 hooks. The record is outside the six strata used for CPUE, so the indices do not depend on it.
 
 
 ## Data
@@ -113,13 +113,13 @@ This is the corrected copy. To show the return step, the workflow set the hooks 
 
 ## Next step
 
-The records go to the data curator for quality checks.
+The data curator checks the records.
 
 ```{=html}
 <footer class="report-record">
 ```
 
-[Saved results](report-data.json) · [Run record](record.json) · [Code 14e9cda2](https://github.com/kyuhank/cpue-workflow-cpue/commit/14e9cda23f2db1eef3e4fbb60cb5db71a0732d19) · [Workflow 09491bc4](https://github.com/kyuhank/cpue-workflow-demo/commit/09491bc4725239f98bf30afade27ee16cd221853) · Image 9dea950a713b.
+[Saved results](report-data.json) · [Run record](record.json) · [Code f53975a3](https://github.com/kyuhank/cpue-workflow-cpue/commit/f53975a32435635583c6a9108e9d85502451be6f) · [Workflow 3ab18258](https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [YB_WCPFC_2026-02-25.zip](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

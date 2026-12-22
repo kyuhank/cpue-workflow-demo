@@ -391,31 +391,31 @@ Compare the four assessment fits: two CPUE indices (A and B), each with two fixe
 
 #block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Left: B/K for each case. Right: difference in B/K from case A1."))
 #table(
-  columns: 7,
-  align: (left,left,right,right,right,right,right,),
-  table.header([Case], [Index], [r (per year)], [K (t)], [MSY (t)], [B/K 2021], [K vs A1 (%)],),
+  columns: (6.1%, 7.32%, 15.85%, 12.2%, 9.76%, 18.29%, 15.85%, 14.63%),
+  align: (left,left,right,right,right,right,right,right,),
+  table.header([Case], [Index], [r (per year)], [K (t)], [MSY (t)], [B/K start 2021], [Log-index SS], [K vs A1 (%)],),
   table.hline(),
-  [A1], [A], [0.25], [1,030,000], [64,300], [0.50], [0.0],
-  [A2], [A], [0.30], [890,000], [66,800], [0.49], [-13.5],
-  [B1], [B], [0.25], [939,000], [58,700], [0.40], [-8.7],
-  [B2], [B], [0.30], [823,000], [61,700], [0.39], [-20.1],
+  [A1], [A], [0.25], [1,030,000], [64,300], [0.50], [0.436], [0.0],
+  [A2], [A], [0.30], [890,000], [66,800], [0.49], [0.434], [-13.5],
+  [B1], [B], [0.25], [939,000], [58,700], [0.40], [0.465], [-8.7],
+  [B2], [B], [0.30], [823,000], [61,700], [0.39], [0.467], [-20.1],
 )
-#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "MSY = rK/4 for the Schaefer model. Last column: change in K from case A1."))
-With r = 0.25, index B gives a K 8.7% lower than index A, and 2021 B/K of 0.40 against 0.50. Raising r from 0.25 to 0.30 lowers K by 13.5% (index A) and 12.4% (index B) and changes 2021 B/K by at most 0.006.
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "MSY = rK/4 for the Schaefer model. B/K before the last year's catch; the fit notes give it after that catch. Last column: change in K from case A1."))
+With r = 0.25, index B gives a K 8.7% lower than index A, and 2021 B/K of 0.40 against 0.50. Raising r from 0.25 to 0.30 lowers K by 13.5% (index A) and 12.4% (index B) and changes 2021 B/K by at most 0.006. The sum of squares hardly changes with r (0.436 against 0.434 for index A; 0.465 against 0.467 for index B), so the fit cannot tell these values of r apart: the change in K is the trade-off between r and K, and MSY changes by 3.8% and 5.1%.
 
 = Checks
 <checks>
-All fits converged and passed the numerical checks.
+All fits converged with K away from its bounds.
 
 = Next step
 <next-step>
-All four fits go to the management trials. The assessment report sets out the methods and results.
+All four fits go to the MSE as operating models.
 
-#emph[Inputs:] Assessment A1 (Assessment analyst, Run 11, round 1); Assessment A2 (Assessment analyst, Run 12, round 1); Assessment B1 (Assessment analyst, Run 13, round 1); Assessment B2 (Assessment analyst, Run 14, round 1).
+#emph[Inputs:] Assessment A1 (Assessment analyst, Run 10); Assessment A2 (Assessment analyst, Run 11); Assessment B1 (Assessment analyst, Run 12); Assessment B2 (Assessment analyst, Run 13).
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-assessment/commit/915bdb0e0e682efc790398ee24ddf664e162f5ea")[Code 915bdb0e] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/09491bc4725239f98bf30afade27ee16cd221853")[Workflow 09491bc4] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-assessment/commit/ab61f8e1f2e78fd961eefc4126b9336d20544795")[Code ab61f8e1] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8")[Workflow 3ab18258] · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[WCPFC\_L\_PUBLIC\_BY\_YY\_QTR\_FLAG.zip] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[YB\_WCPFC\_2026-02-25.zip].
 

@@ -71,20 +71,20 @@ th { font-weight: 600; color: #243649; border-bottom: 1px solid #8e9ba5; }
 
 
 ```{=html}
-<p class="demo-strip">Teaching example with public data; not management advice</p><header class="report-head kind-report"><h1>Management trials of three harvest control rules</h1><p class="subtitle">Report for discussion of the method</p><dl class="report-meta"><div><dt>Prepared by</dt><dd>MSE analyst</dd></div><div><dt>Job</dt><dd>MSE report</dd></div><div><dt>Run</dt><dd>Run 22 (round 1)</dd></div><div><dt>Date</dt><dd>22 December 2026</dd></div></dl></header>
+<p class="demo-strip">Teaching example with public data; not management advice</p><header class="report-head kind-report"><h1>MSE simulations of three harvest control rules</h1><p class="subtitle">Report for discussion of the method</p><dl class="report-meta"><div><dt>Prepared by</dt><dd>MSE analyst</dd></div><div><dt>Job</dt><dd>MSE report</dd></div><div><dt>Run</dt><dd>Run 22 (round 1)</dd></div><div><dt>Date</dt><dd>22 December 2026</dd></div></dl></header>
 ```
 
 
 ## Summary
 
-1. The reference catch (73,600 t) is above MSY in all four cases. Held constant, it leaves median B/K at 0.07 in 2036, and B/K falls below the trial limit, B/K = 0.2, at least once in 77% of trials. The harvest-rate cap reduces the catch in 113 of 160 trials, and median catch is 28,400 t in 2036.
-2. The index rule and the buffered rule end with median B/K of 0.36 and 0.49, for 4% and 11% less mean catch than constant catch; median catch in 2036 is 53,900 t and 58,900 t.
-3. The buffered rule does not give steadier catches than the index rule (change 7.5% against 7.2%): when the index crosses a step, its catch moves by up to 15% a year. Its buffer lowers the catch level, not its variability.
+1. The reference catch (73,600 t) is above MSY in all four cases. B/K falls below the limit (B/K = 0.2) under constant catch in 45 of 80 trials with baseline growth and 78 of 80 trials with growth dip and recovery; the index rule in 11 of 80 trials with growth dip and recovery; the buffered rule in none.
+2. The buffered rule gives up 7% and 8% of the mean catch of the index rule (baseline growth; growth dip and recovery).
+3. The buffered rule gives steadier catches than the index rule under baseline growth (AAV 6.3% against 6.7%), but not under growth dip and recovery (AAV 8.7% against 7.7%): when the index crosses one of its steps, the catch moves by up to the annual change limit.
 
 
-## 1 Trials
+## 1 Simulations
 
-Each rule is tested on the four fitted assessment cases under two growth scenarios: r as estimated, or r reduced by 30% in 2022–2027. Each combination has 20 replicates, giving 160 trials over 2022–2036. All rules use the same saved errors, so differences come from the rules alone. The reference catch, 73,600 t, is the mean catch of 2019–2021; it is above MSY in all four cases (MSY 58,700–66,800 t), so biomass is expected to decline under a constant catch at this level. Each year's catch is capped at 40% of the biomass at the start of that year. No assessment is refitted during the trials.
+Each rule is tested on the four fitted assessment cases under two growth scenarios: r as estimated, or r reduced by 30% in 2022–2027. Each combination has 20 replicates, giving 160 trials over 2022–2036. All rules use the same saved errors, so differences come from the rules alone. The reference catch, 73,600 t, is the mean catch of 2019–2021; it is above MSY in all four cases (MSY 58,700–66,800 t), so biomass is expected to decline under a constant catch at this level. Each year's catch is capped at 40% of the biomass at the start of that year. No assessment is refitted in the simulations.
 
 
 ## 2 Harvest control rules
@@ -96,11 +96,11 @@ Constant catch sets the catch at the reference catch (73,600 t) every year, what
 
 ![](report_files/figure-html/unnamed-chunk-1-1.svg)
 ```{=html}
-<p class="caption">Figure 1. Medians across 160 trials. Dotted line: the trial limit, B/K = 0.2.</p>
+<p class="caption">Figure 1. Medians across 160 trials. Dotted line: the limit (B/K = 0.2).</p>
 ```
 
 ```{=html}
-<p class="caption">Table 1. Catch and stock status under each rule.</p>
+<p class="caption">Table 1. Catch and stock status under each rule and growth scenario.</p>
 ```
 
 
@@ -108,58 +108,82 @@ Constant catch sets the catch at the reference catch (73,600 t) every year, what
 <table>
  <thead>
   <tr>
+   <th style="text-align:left;"> Growth </th>
    <th style="text-align:left;"> Rule </th>
    <th style="text-align:right;"> Mean catch (t) </th>
-   <th style="text-align:right;"> Median catch (t) </th>
-   <th style="text-align:right;"> Change (%) </th>
-   <th style="text-align:right;"> Below 0.2 (%) </th>
+   <th style="text-align:right;"> AAV (%) </th>
+   <th style="text-align:left;"> Below 0.2 (%) </th>
    <th style="text-align:right;"> B/K 2036 </th>
   </tr>
  </thead>
 <tbody>
   <tr>
+   <td style="text-align:left;"> Baseline growth </td>
    <td style="text-align:left;"> Constant catch </td>
-   <td style="text-align:right;"> 60,500 </td>
-   <td style="text-align:right;"> 62,100 </td>
-   <td style="text-align:right;"> 4.6 </td>
-   <td style="text-align:right;"> 77 </td>
-   <td style="text-align:right;"> 0.07 </td>
+   <td style="text-align:right;"> 65,000 </td>
+   <td style="text-align:right;"> 3.1 </td>
+   <td style="text-align:left;"> 56 (45 of 80) </td>
+   <td style="text-align:right;"> 0.14 </td>
   </tr>
   <tr>
+   <td style="text-align:left;">  </td>
    <td style="text-align:left;"> Index rule </td>
-   <td style="text-align:right;"> 58,000 </td>
-   <td style="text-align:right;"> 58,600 </td>
-   <td style="text-align:right;"> 7.2 </td>
-   <td style="text-align:right;"> 7 </td>
-   <td style="text-align:right;"> 0.36 </td>
+   <td style="text-align:right;"> 62,200 </td>
+   <td style="text-align:right;"> 6.7 </td>
+   <td style="text-align:left;"> 0 (0 of 80) </td>
+   <td style="text-align:right;"> 0.39 </td>
   </tr>
   <tr>
+   <td style="text-align:left;">  </td>
    <td style="text-align:left;"> Buffered rule </td>
-   <td style="text-align:right;"> 53,800 </td>
+   <td style="text-align:right;"> 58,100 </td>
+   <td style="text-align:right;"> 6.3 </td>
+   <td style="text-align:left;"> 0 (0 of 80) </td>
+   <td style="text-align:right;"> 0.48 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Growth dip and recovery </td>
+   <td style="text-align:left;"> Constant catch </td>
    <td style="text-align:right;"> 56,000 </td>
-   <td style="text-align:right;"> 7.5 </td>
-   <td style="text-align:right;"> 0 </td>
+   <td style="text-align:right;"> 6.0 </td>
+   <td style="text-align:left;"> 98 (78 of 80) </td>
+   <td style="text-align:right;"> 0.06 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Index rule </td>
+   <td style="text-align:right;"> 53,700 </td>
+   <td style="text-align:right;"> 7.7 </td>
+   <td style="text-align:left;"> 14 (11 of 80) </td>
+   <td style="text-align:right;"> 0.34 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Buffered rule </td>
+   <td style="text-align:right;"> 49,600 </td>
+   <td style="text-align:right;"> 8.7 </td>
+   <td style="text-align:left;"> 0 (0 of 80) </td>
    <td style="text-align:right;"> 0.49 </td>
   </tr>
 </tbody>
 </table>
 
 ```{=html}
-<p class="caption">Catch: mean annual catch of each trial, then the mean or median across trials. Change: sum of absolute year-to-year catch changes, from the reference catch on, as % of total catch (mean across trials). Below 0.2: % of trials with B/K below 0.2 (the trial limit) in at least one year. B/K 2036: median at the end of 2036.</p>
+<p class="caption">Mean catch: mean annual catch over trials. AAV: average annual variation, the sum of absolute year-to-year catch changes (from the reference catch) as % of total catch. Below 0.2: % of trials (count in brackets) with B/K below the limit in at least one year. B/K 2036: median at the end of 2036.</p>
 ```
 
 
 ## 4 Limitations
 
-The trials use a simple model with assumed error levels (growth CV 20%, index CV 15%). The four cases are not weighted by how likely they are, so the trial percentages are not calibrated risks. The results differ from the 2024 South Pacific albacore assessment (Teears et al. 2024, WCPFC-SC20-2024/SA-WP-02) and say nothing about the status of the stock.
+The trials use a simple model with assumed error levels (growth CV 20%, index CV 15%). The four cases and two growth scenarios are not weighted by how likely they are, so the percentages of trials are not calibrated probabilities. The results say nothing about the status of the stock.
 
-*Inputs:* Compare MSE results (MSE analyst, Run 21, round 1).
+*Inputs:* Compare MSE results (MSE analyst, Run 21).
 
 ```{=html}
 <footer class="report-record">
 ```
 
-[Saved results](report-data.json) · [Run record](record.json) · [Code 09818e31](https://github.com/kyuhank/cpue-workflow-mse/commit/09818e316457165c971cd9fec19f096c6abb6467) · [Workflow 09491bc4](https://github.com/kyuhank/cpue-workflow-demo/commit/09491bc4725239f98bf30afade27ee16cd221853) · Image 9dea950a713b.
+[Saved results](report-data.json) · [Run record](record.json) · [Code 52360215](https://github.com/kyuhank/cpue-workflow-mse/commit/523602152af40b197c57fb5146f969fdbf15d9d4) · [Workflow 3ab18258](https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [YB_WCPFC_2026-02-25.zip](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

@@ -97,9 +97,7 @@ Check the submitted records before they are stored. Any record that fails goes b
 |No duplicate records |Pass   |
 
 
-One record failed on first submission and went back to the provider (wcpfc_ll_row_44348). The workflow set its hooks to zero to show this step; the data submission report gives the released value. The corrected submission passed every check. 639 records were accepted.
-
-Zero catches that were reported stay in the data as real observations. Missing or suppressed values are not treated as zero catch.
+One record failed on first submission (zero hooks, set for this example) and went back to the provider (wcpfc_ll_row_44348). The resubmitted data passed every check. 639 records were accepted. Reported zero catches are kept; suppressed cells are not treated as zero catch.
 
 
 
@@ -111,16 +109,16 @@ Zero catches that were reported stay in the data as real observations. Missing o
 
 ## Next step
 
-The accepted records are loaded into the database snapshot.
+The accepted records go into the database snapshot.
 
-*Inputs:* Data submission (Data provider, Run 01, round 1).
+*Inputs:* Data submission (Data provider, Run 01).
 
 ```{=typst}
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
 ```
 
-Saved files: report-data.json · record.json · [Code 14e9cda2](https://github.com/kyuhank/cpue-workflow-cpue/commit/14e9cda23f2db1eef3e4fbb60cb5db71a0732d19) · [Workflow 09491bc4](https://github.com/kyuhank/cpue-workflow-demo/commit/09491bc4725239f98bf30afade27ee16cd221853) · Image 9dea950a713b.
+Saved files: report-data.json · record.json · [Code f53975a3](https://github.com/kyuhank/cpue-workflow-cpue/commit/f53975a32435635583c6a9108e9d85502451be6f) · [Workflow 3ab18258](https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [YB_WCPFC_2026-02-25.zip](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

@@ -90,41 +90,44 @@ Data: Fiji fleet; six observed cell–quarter strata, 2000–2021. The public re
 
 Quasi-Poisson GLM with year and cell–quarter stratum effects, with log(hooks) as an offset. The index for each year is the average predicted catch per 1,000 hooks over the six fixed strata, each given equal weight. Nominal CPUE is shown for comparison (nominal = 1,000 × annual fish / annual hooks). The relative index passed to assessment equals 1 in its first year (2000).
 
-No effort filter was applied.
-
 
 ## Results
 
 ![](report_files/figure-typst/unnamed-chunk-1-1.svg)
-
-| Records used| Records dropped| Index 2021 (2000 = 1)| Dispersion|
-|------------:|---------------:|---------------------:|----------:|
-|          132|               0|                 0.563|      1,213|
-
 ```{=typst}
-#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Dispersion: Pearson chi-squared divided by the residual degrees of freedom, the quasi-Poisson scale (variance = dispersion × mean)."))
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Standardised CPUE (solid) and nominal CPUE (dashed), fish per 1,000 hooks."))
 ```
 
-The standardised index falls from 1.00 in 2000 to 0.56 in 2021.
+
+
+| Records used| Index 2021 (2000 = 1)| Dispersion|
+|------------:|---------------------:|----------:|
+|          132|                 0.563|      1,213|
+
+```{=typst}
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Dispersion: Pearson chi-squared / residual degrees of freedom; the quasi-Poisson fit scales the Poisson variance by this factor. Values far above 1 mean the counts vary much more than Poisson."))
+```
+
+The index is lowest in 2020 (0.39) and 0.56 in 2021, up 42% on 2020.
 
 
 ## Checks
 
-The model converged; largest absolute score at the estimates 4e-13.
+The model converged in 4 iterations (105 residual degrees of freedom).
 
 
 ## Next step
 
-Index A goes to the assessment team (Prepare inputs A) and to the CPUE comparison.
+Index A goes to Prepare inputs A and to the CPUE comparison.
 
-*Inputs:* Extract (Data analyst, Run 04, round 1).
+*Inputs:* Extract (Data analyst, Run 04).
 
 ```{=typst}
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
 ```
 
-Saved files: report-data.json · record.json · [Code 14e9cda2](https://github.com/kyuhank/cpue-workflow-cpue/commit/14e9cda23f2db1eef3e4fbb60cb5db71a0732d19) · [Workflow 09491bc4](https://github.com/kyuhank/cpue-workflow-demo/commit/09491bc4725239f98bf30afade27ee16cd221853) · Image 9dea950a713b.
+Saved files: report-data.json · record.json · [Code f53975a3](https://github.com/kyuhank/cpue-workflow-cpue/commit/f53975a32435635583c6a9108e9d85502451be6f) · [Workflow 3ab18258](https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [YB_WCPFC_2026-02-25.zip](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

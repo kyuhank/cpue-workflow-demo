@@ -77,12 +77,12 @@ th { font-weight: 600; color: #243649; border-bottom: 1px solid #8e9ba5; }
 
 ## Purpose
 
-Set up the operating models for the management trials, so that every harvest control rule is tested on the same simulated stocks and the same random errors.
+Set up the operating models for the MSE simulations, so that every harvest control rule is tested on the same simulated stocks and the same random errors.
 
 
 ## Operating models
 
-The operating models are the four fitted assessments. Each keeps its own K, r and q and starts from its biomass at the start of 2022, after the 2021 catch. Each year, random errors change stock growth (CV 20%) and the index seen by the rule (CV 15%).
+The operating models are the four fitted assessments. Each keeps its own K, r and q and starts from its biomass at the start of 2022, after the 2021 catch. Each year r is multiplied by a lognormal error (CV 20%) and the index seen by the rule has a lognormal observation error (CV 15%). The rule sets each year's catch from an index that includes that year's observation, so there is no data lag.
 
 
 
@@ -146,20 +146,20 @@ Each rule is tested on 4 models × 2 growth scenarios × 20 replicates = 160 tri
 
 ## Checks
 
-160 saved error streams match the trial design.
+One saved error stream for each of the 160 trials.
 
 
 ## Next step
 
-The constant catch, index and buffered rules run on these same trials.
+The constant catch, index and buffered rules run on these trials.
 
-*Inputs:* Assessment A1 (Assessment analyst, Run 11, round 1); Assessment A2 (Assessment analyst, Run 12, round 1); Assessment B1 (Assessment analyst, Run 13, round 1); Assessment B2 (Assessment analyst, Run 14, round 1).
+*Inputs:* Assessment A1 (Assessment analyst, Run 10); Assessment A2 (Assessment analyst, Run 11); Assessment B1 (Assessment analyst, Run 12); Assessment B2 (Assessment analyst, Run 13).
 
 ```{=html}
 <footer class="report-record">
 ```
 
-[Saved results](report-data.json) · [Run record](record.json) · [Code 09818e31](https://github.com/kyuhank/cpue-workflow-mse/commit/09818e316457165c971cd9fec19f096c6abb6467) · [Workflow 09491bc4](https://github.com/kyuhank/cpue-workflow-demo/commit/09491bc4725239f98bf30afade27ee16cd221853) · Image 9dea950a713b.
+[Saved results](report-data.json) · [Run record](record.json) · [Code 52360215](https://github.com/kyuhank/cpue-workflow-mse/commit/523602152af40b197c57fb5146f969fdbf15d9d4) · [Workflow 3ab18258](https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [YB_WCPFC_2026-02-25.zip](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

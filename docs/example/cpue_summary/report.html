@@ -84,9 +84,6 @@ Index
 Records used
 </th>
 <th style="text-align:right;">
-Records dropped
-</th>
-<th style="text-align:right;">
 Dispersion
 </th>
 <th style="text-align:right;">
@@ -103,9 +100,6 @@ A
 132
 </td>
 <td style="text-align:right;">
-0
-</td>
-<td style="text-align:right;">
 1,213
 </td>
 <td style="text-align:right;">
@@ -120,9 +114,6 @@ B
 132
 </td>
 <td style="text-align:right;">
-0
-</td>
-<td style="text-align:right;">
 3,011
 </td>
 <td style="text-align:right;">
@@ -131,15 +122,15 @@ B
 </tr>
 </tbody>
 </table>
-<p class="caption">Dispersion: Pearson chi-squared divided by the residual degrees of freedom, the quasi-Poisson scale (variance = dispersion × mean).</p>
-<p>Both indices fall from 1 in 2000 to 0.56 (index A) and 0.50 (index B) in 2021. The largest difference in any year is 0.08 (2018). Without the assumed creep, index B would be 0.61 in 2021 (index A: 0.56); the creep lowers it by 19% by 2021. The mean absolute difference between the indices is 0.05 with the creep and 0.03 without it. The remaining difference comes from fitting quarter rather than cell–quarter stratum effects.</p>
+<p class="caption">Dispersion: Pearson chi-squared / residual degrees of freedom; the quasi-Poisson fit scales the Poisson variance by this factor. Values far above 1 mean the counts vary much more than Poisson.</p>
+<p>Both indices are lowest in 2020 (0.39 and 0.35) and end at 0.56 (A) and 0.50 (B) in 2021, relative to 2000. The largest difference in any year is 0.08 (2018). Without the assumed creep, index B would be 0.61 in 2021 (index A: 0.56); the creep lowers it by 19% by 2021. The mean absolute difference between the indices is 0.05 with the creep and 0.03 without it. The remaining difference comes from fitting quarter rather than cell–quarter stratum effects.</p>
 <h2 id="checks">Checks</h2>
-<p>Both models converged; largest absolute score at the estimates 4e-13.</p>
+<p>Both models converged in 4 and 5 iterations (105 and 107 residual degrees of freedom).</p>
 <h2 id="next-step">Next step</h2>
-<p>Both indices go to the assessment team. The CPUE report sets out the methods and results.</p>
-<p><em>Inputs:</em> CPUE analysis A (CPUE analyst, Run 05, round 1); CPUE analysis B (CPUE analyst, Run 06, round 1).</p>
+<p>Both indices go to the assessment.</p>
+<p><em>Inputs:</em> CPUE analysis A (CPUE analyst, Run 05); CPUE analysis B (CPUE analyst, Run 06).</p>
 <footer class="report-record">
-<p><a href="report-data.json">Saved results</a> · <a href="record.json">Run record</a> · <a href="https://github.com/kyuhank/cpue-workflow-cpue/commit/14e9cda23f2db1eef3e4fbb60cb5db71a0732d19">Code 14e9cda2</a> · <a href="https://github.com/kyuhank/cpue-workflow-demo/commit/09491bc4725239f98bf30afade27ee16cd221853">Workflow 09491bc4</a> · Image 9dea950a713b.</p>
+<p><a href="report-data.json">Saved results</a> · <a href="record.json">Run record</a> · <a href="https://github.com/kyuhank/cpue-workflow-cpue/commit/f53975a32435635583c6a9108e9d85502451be6f">Code f53975a3</a> · <a href="https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8">Workflow 3ab18258</a> · Image 9dea950a713b.</p>
 <p>Data: WCPFC/SPC public statistics. <a href="https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip">WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip</a> · <a href="https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip">YB_WCPFC_2026-02-25.zip</a>.</p>
 </footer>
 

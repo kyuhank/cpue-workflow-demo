@@ -381,38 +381,39 @@
 #set par(justify: false)
 #show heading: it => block(above: 10pt, below: 5pt, text(size: 10.5pt, weight: "bold", fill: rgb("#17688a"), it.body))
 #block(width: 100%, below: 12pt, inset: (left: 9pt, y: 4pt), stroke: (left: 3pt + rgb("#17688a")))[#text(size: 8pt, weight: "bold", fill: rgb("#17688a"), "Analysis note") \ #text(size: 15pt, weight: "bold", "Buffered rule") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "MSE analyst · Run 20 (round 1) · Trial years 2022–2036")]
-= Purpose
-<purpose>
+= Rule
+<rule>
 The buffered rule multiplies the reference catch (73,600 t) by 0.5, 1 and 1.25 when the index ratio is below 0.8, between 0.8 and 1.1, or above 1.1; it then takes 80% of that target and limits changes in advised catch to 15% a year.
 
 = Method
 <method>
-160 trials, 2022--2036, using the cases and saved errors from Prepare MSE. Each year's catch is capped at 40% of the biomass at the start of that year. No assessment is refitted during the trials.
+160 trials, 2022--2036, using the cases and saved errors from Prepare MSE. Each year's catch is capped at 40% of the biomass at the start of that year. No assessment is refitted in the simulations.
 
 = Results
 <results>
 #box(image("report_files/figure-typst/unnamed-chunk-1-1.svg"))
 
-#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Median (line) and 10th–90th percentiles (band) across 160 trials. Dotted line: the trial limit, B/K = 0.2."))
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Median (line) and 10th–90th percentiles (band) across 160 trials. Dotted line: the limit (B/K = 0.2)."))
 #table(
-  columns: (17.5%, 18.75%, 21.25%, 13.75%, 17.5%, 11.25%),
-  align: (left,right,right,right,right,right,),
-  table.header([Rule], [Mean catch (t)], [Median catch (t)], [Change (%)], [Below 0.2 (%)], [B/K 2036],),
+  columns: (34.29%, 21.43%, 11.43%, 20%, 12.86%),
+  align: (left,right,right,left,right,),
+  table.header([Growth], [Mean catch (t)], [AAV (%)], [Below 0.2 (%)], [B/K 2036],),
   table.hline(),
-  [Buffered rule], [53,800], [56,000], [7.5], [0], [0.49],
+  [Baseline growth], [58,100], [6.3], [0 (0 of 80)], [0.48],
+  [Growth dip and recovery], [49,600], [8.7], [0 (0 of 80)], [0.49],
 )
-#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Catch: mean annual catch of each trial, then the mean or median across trials. Change: sum of absolute year-to-year catch changes, from the reference catch on, as % of total catch (mean across trials). Below 0.2: % of trials with B/K below 0.2 (the trial limit) in at least one year. B/K 2036: median at the end of 2036."))
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Mean catch: mean annual catch over trials. AAV: average annual variation, the sum of absolute year-to-year catch changes (from the reference catch) as % of total catch. Below 0.2: % of trials (count in brackets) with B/K below the limit in at least one year. B/K 2036: median at the end of 2036."))
 Median catch falls from 62,500 t in 2022 to 58,900 t in 2036. The harvest-rate cap never reduced the catch.
 
 = Next step
 <next-step>
 The results go to the MSE summary, which compares the three rules.
 
-#emph[Inputs:] Prepare MSE (MSE analyst, Run 16, round 1).
+#emph[Inputs:] Prepare MSE (MSE analyst, Run 16).
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-mse/commit/09818e316457165c971cd9fec19f096c6abb6467")[Code 09818e31] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/09491bc4725239f98bf30afade27ee16cd221853")[Workflow 09491bc4] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-mse/commit/523602152af40b197c57fb5146f969fdbf15d9d4")[Code 52360215] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8")[Workflow 3ab18258] · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[WCPFC\_L\_PUBLIC\_BY\_YY\_QTR\_FLAG.zip] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[YB\_WCPFC\_2026-02-25.zip].
 

@@ -393,35 +393,34 @@ Quasi-Poisson GLM with year and quarter effects, with log(hooks) as an offset. T
 
 This index assumes effort creep of 1% a year: each hook is taken to catch 1% more than a hook set a year earlier, so a hook in 2021 counts as 1.23 hooks of 2000. Its standardised CPUE is per 1,000 hooks of 2000 fishing power. The rate is assumed, not estimated; it makes the index fall about 1% a year faster than it would without creep.
 
-No effort filter was applied.
-
 = Results
 <results>
 #box(image("report_files/figure-typst/unnamed-chunk-1-1.svg"))
 
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Standardised CPUE (solid) and nominal CPUE (dashed), fish per 1,000 hooks."))
 #table(
-  columns: 4,
-  align: (right,right,right,right,),
-  table.header([Records used], [Records dropped], [Index 2021 (2000 = 1)], [Dispersion],),
+  columns: 3,
+  align: (right,right,right,),
+  table.header([Records used], [Index 2021 (2000 = 1)], [Dispersion],),
   table.hline(),
-  [132], [0], [0.499], [3,011],
+  [132], [0.499], [3,011],
 )
-#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Dispersion: Pearson chi-squared divided by the residual degrees of freedom, the quasi-Poisson scale (variance = dispersion × mean)."))
-The standardised index falls from 1.00 in 2000 to 0.50 in 2021.
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Dispersion: Pearson chi-squared / residual degrees of freedom; the quasi-Poisson fit scales the Poisson variance by this factor. Values far above 1 mean the counts vary much more than Poisson."))
+The index is lowest in 2020 (0.35) and 0.50 in 2021, up 41% on 2020.
 
 = Checks
 <checks>
-The model converged; largest absolute score at the estimates 1e-15.
+The model converged in 5 iterations (107 residual degrees of freedom).
 
 = Next step
 <next-step>
-Index B goes to the assessment team (Prepare inputs B) and to the CPUE comparison.
+Index B goes to Prepare inputs B and to the CPUE comparison.
 
-#emph[Inputs:] Extract (Data analyst, Run 04, round 1).
+#emph[Inputs:] Extract (Data analyst, Run 04).
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-cpue/commit/14e9cda23f2db1eef3e4fbb60cb5db71a0732d19")[Code 14e9cda2] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/09491bc4725239f98bf30afade27ee16cd221853")[Workflow 09491bc4] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-cpue/commit/f53975a32435635583c6a9108e9d85502451be6f")[Code f53975a3] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8")[Workflow 3ab18258] · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[WCPFC\_L\_PUBLIC\_BY\_YY\_QTR\_FLAG.zip] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[YB\_WCPFC\_2026-02-25.zip].
 

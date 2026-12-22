@@ -71,11 +71,11 @@ th { font-weight: 600; color: #243649; border-bottom: 1px solid #8e9ba5; }
 
 
 ```{=typst}
-#set document(title: "Management trials of three harvest control rules", author: "MSE analyst")
+#set document(title: "MSE simulations of three harvest control rules", author: "MSE analyst")
 #set page(header: align(right, text(size: 7pt, fill: rgb("#7a8794"), "Teaching example with public data; not management advice")))
 #set par(justify: false)
 #show heading: it => block(above: 10pt, below: 5pt, text(size: 10.5pt, weight: "bold", fill: rgb("#1f3a5f"), it.body))
-#text(size: 16pt, weight: "bold", "Management trials of three harvest control rules")
+#text(size: 16pt, weight: "bold", "MSE simulations of three harvest control rules")
 \ #text(size: 10pt, fill: rgb("#5d6b78"), "Report for discussion of the method")
 #v(2pt)
 #line(length: 100%, stroke: 1.2pt + rgb("#1f3a5f"))
@@ -89,14 +89,14 @@ th { font-weight: 600; color: #243649; border-bottom: 1px solid #8e9ba5; }
 
 ## Summary
 
-1. The reference catch (73,600 t) is above MSY in all four cases. Held constant, it leaves median B/K at 0.07 in 2036, and B/K falls below the trial limit, B/K = 0.2, at least once in 77% of trials. The harvest-rate cap reduces the catch in 113 of 160 trials, and median catch is 28,400 t in 2036.
-2. The index rule and the buffered rule end with median B/K of 0.36 and 0.49, for 4% and 11% less mean catch than constant catch; median catch in 2036 is 53,900 t and 58,900 t.
-3. The buffered rule does not give steadier catches than the index rule (change 7.5% against 7.2%): when the index crosses a step, its catch moves by up to 15% a year. Its buffer lowers the catch level, not its variability.
+1. The reference catch (73,600 t) is above MSY in all four cases. B/K falls below the limit (B/K = 0.2) under constant catch in 45 of 80 trials with baseline growth and 78 of 80 trials with growth dip and recovery; the index rule in 11 of 80 trials with growth dip and recovery; the buffered rule in none.
+2. The buffered rule gives up 7% and 8% of the mean catch of the index rule (baseline growth; growth dip and recovery).
+3. The buffered rule gives steadier catches than the index rule under baseline growth (AAV 6.3% against 6.7%), but not under growth dip and recovery (AAV 8.7% against 7.7%): when the index crosses one of its steps, the catch moves by up to the annual change limit.
 
 
-## 1 Trials
+## 1 Simulations
 
-Each rule is tested on the four fitted assessment cases under two growth scenarios: r as estimated, or r reduced by 30% in 2022–2027. Each combination has 20 replicates, giving 160 trials over 2022–2036. All rules use the same saved errors, so differences come from the rules alone. The reference catch, 73,600 t, is the mean catch of 2019–2021; it is above MSY in all four cases (MSY 58,700–66,800 t), so biomass is expected to decline under a constant catch at this level. Each year's catch is capped at 40% of the biomass at the start of that year. No assessment is refitted during the trials.
+Each rule is tested on the four fitted assessment cases under two growth scenarios: r as estimated, or r reduced by 30% in 2022–2027. Each combination has 20 replicates, giving 160 trials over 2022–2036. All rules use the same saved errors, so differences come from the rules alone. The reference catch, 73,600 t, is the mean catch of 2019–2021; it is above MSY in all four cases (MSY 58,700–66,800 t), so biomass is expected to decline under a constant catch at this level. Each year's catch is capped at 40% of the biomass at the start of that year. No assessment is refitted in the simulations.
 
 
 ## 2 Harvest control rules
@@ -108,38 +108,41 @@ Constant catch sets the catch at the reference catch (73,600 t) every year, what
 
 ![](report_files/figure-typst/unnamed-chunk-1-1.svg)
 ```{=typst}
-#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Figure 1. Medians across 160 trials. Dotted line: the trial limit, B/K = 0.2."))
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Figure 1. Medians across 160 trials. Dotted line: the limit (B/K = 0.2)."))
 ```
 
 ```{=typst}
-#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Table 1. Catch and stock status under each rule."))
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Table 1. Catch and stock status under each rule and growth scenario."))
 ```
 
 
 
-|Rule           | Mean catch (t)| Median catch (t)| Change (%)| Below 0.2 (%)| B/K 2036|
-|:--------------|--------------:|----------------:|----------:|-------------:|--------:|
-|Constant catch |         60,500|           62,100|        4.6|            77|     0.07|
-|Index rule     |         58,000|           58,600|        7.2|             7|     0.36|
-|Buffered rule  |         53,800|           56,000|        7.5|             0|     0.49|
+|Growth                  |Rule           | Mean catch (t)| AAV (%)|Below 0.2 (%) | B/K 2036|
+|:-----------------------|:--------------|--------------:|-------:|:-------------|--------:|
+|Baseline growth         |Constant catch |         65,000|     3.1|56 (45 of 80) |     0.14|
+|                        |Index rule     |         62,200|     6.7|0 (0 of 80)   |     0.39|
+|                        |Buffered rule  |         58,100|     6.3|0 (0 of 80)   |     0.48|
+|Growth dip and recovery |Constant catch |         56,000|     6.0|98 (78 of 80) |     0.06|
+|                        |Index rule     |         53,700|     7.7|14 (11 of 80) |     0.34|
+|                        |Buffered rule  |         49,600|     8.7|0 (0 of 80)   |     0.49|
 
 ```{=typst}
-#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Catch: mean annual catch of each trial, then the mean or median across trials. Change: sum of absolute year-to-year catch changes, from the reference catch on, as % of total catch (mean across trials). Below 0.2: % of trials with B/K below 0.2 (the trial limit) in at least one year. B/K 2036: median at the end of 2036."))
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Mean catch: mean annual catch over trials. AAV: average annual variation, the sum of absolute year-to-year catch changes (from the reference catch) as % of total catch. Below 0.2: % of trials (count in brackets) with B/K below the limit in at least one year. B/K 2036: median at the end of 2036."))
 ```
 
 
 ## 4 Limitations
 
-The trials use a simple model with assumed error levels (growth CV 20%, index CV 15%). The four cases are not weighted by how likely they are, so the trial percentages are not calibrated risks. The results differ from the 2024 South Pacific albacore assessment (Teears et al. 2024, WCPFC-SC20-2024/SA-WP-02) and say nothing about the status of the stock.
+The trials use a simple model with assumed error levels (growth CV 20%, index CV 15%). The four cases and two growth scenarios are not weighted by how likely they are, so the percentages of trials are not calibrated probabilities. The results say nothing about the status of the stock.
 
-*Inputs:* Compare MSE results (MSE analyst, Run 21, round 1).
+*Inputs:* Compare MSE results (MSE analyst, Run 21).
 
 ```{=typst}
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
 ```
 
-Saved files: report-data.json · record.json · [Code 09818e31](https://github.com/kyuhank/cpue-workflow-mse/commit/09818e316457165c971cd9fec19f096c6abb6467) · [Workflow 09491bc4](https://github.com/kyuhank/cpue-workflow-demo/commit/09491bc4725239f98bf30afade27ee16cd221853) · Image 9dea950a713b.
+Saved files: report-data.json · record.json · [Code 52360215](https://github.com/kyuhank/cpue-workflow-mse/commit/523602152af40b197c57fb5146f969fdbf15d9d4) · [Workflow 3ab18258](https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [YB_WCPFC_2026-02-25.zip](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

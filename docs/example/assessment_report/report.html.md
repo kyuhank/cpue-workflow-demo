@@ -71,7 +71,7 @@ th { font-weight: 600; color: #243649; border-bottom: 1px solid #8e9ba5; }
 
 
 ```{=html}
-<p class="demo-strip">Teaching example with public data; not management advice</p><header class="report-head kind-report"><h1>Albacore stock assessment with a teaching model</h1><p class="subtitle">Report to the management trials team</p><dl class="report-meta"><div><dt>Prepared by</dt><dd>Assessment analyst</dd></div><div><dt>Job</dt><dd>Assessment report</dd></div><div><dt>Run</dt><dd>Run 17 (round 1)</dd></div><div><dt>Data</dt><dd>2000–2021</dd></div><div><dt>Date</dt><dd>22 December 2026</dd></div></dl></header>
+<p class="demo-strip">Teaching example with public data; not management advice</p><header class="report-head kind-report"><h1>Albacore stock assessment with a teaching model</h1><p class="subtitle">Report to the MSE analysts</p><dl class="report-meta"><div><dt>Prepared by</dt><dd>Assessment analyst</dd></div><div><dt>Job</dt><dd>Assessment report</dd></div><div><dt>Run</dt><dd>Run 17 (round 1)</dd></div><div><dt>Data</dt><dd>2000–2021</dd></div><div><dt>Date</dt><dd>22 December 2026</dd></div></dl></header>
 ```
 
 
@@ -79,12 +79,12 @@ th { font-weight: 600; color: #243649; border-bottom: 1px solid #8e9ba5; }
 
 1. Estimated K ranges from 823,000 t to 1,030,000 t. B/K at the start of 2021 ranges from 0.39 to 0.50.
 2. With r = 0.25, index B gives a K 8.7% lower than index A, and 2021 B/K of 0.40 against 0.50.
-3. Raising r from 0.25 to 0.30 lowers K by 13.5% (index A) and 12.4% (index B) and changes 2021 B/K by at most 0.006.
+3. Raising r from 0.25 to 0.30 lowers K by 13.5% (index A) and 12.4% (index B) and changes 2021 B/K by at most 0.006. The sum of squares hardly changes with r (0.436 against 0.434 for index A; 0.465 against 0.467 for index B), so the fit cannot tell these values of r apart: the change in K is the trade-off between r and K, and MSY changes by 3.8% and 5.1%.
 
 
 ## 1 Data
 
-Each case uses one CPUE index from the CPUE report and the annual catch series (2000–2021), in tonnes. The index comes from one fleet and the catches from the whole stock; stock-wide catches are paired with that index only to show the workflow.
+Each case uses one CPUE index from the CPUE report and the annual catch series (2000–2021), in tonnes. The index comes from one fleet and the catches from the whole stock; stock-wide catches are paired with that index only to show the workflow. The catch series contains nominal estimates; discards enter totals only from 2017.
 
 
 ## 2 Methods
@@ -100,7 +100,7 @@ Schaefer surplus-production model with annual steps. Biomass in 2000 is set equa
 ```
 
 ```{=html}
-<p class="caption">Table 1. Estimated K, MSY and B/K in the final year.</p>
+<p class="caption">Table 1. Estimated K, MSY, B/K at the start of the final year and the log-index sum of squares (SS).</p>
 ```
 
 
@@ -113,7 +113,8 @@ Schaefer surplus-production model with annual steps. Biomass in 2000 is set equa
    <th style="text-align:right;"> r (per year) </th>
    <th style="text-align:right;"> K (t) </th>
    <th style="text-align:right;"> MSY (t) </th>
-   <th style="text-align:right;"> B/K 2021 </th>
+   <th style="text-align:right;"> B/K start 2021 </th>
+   <th style="text-align:right;"> Log-index SS </th>
   </tr>
  </thead>
 <tbody>
@@ -124,6 +125,7 @@ Schaefer surplus-production model with annual steps. Biomass in 2000 is set equa
    <td style="text-align:right;"> 1,030,000 </td>
    <td style="text-align:right;"> 64,300 </td>
    <td style="text-align:right;"> 0.50 </td>
+   <td style="text-align:right;"> 0.436 </td>
   </tr>
   <tr>
    <td style="text-align:left;"> A2 </td>
@@ -132,6 +134,7 @@ Schaefer surplus-production model with annual steps. Biomass in 2000 is set equa
    <td style="text-align:right;"> 890,000 </td>
    <td style="text-align:right;"> 66,800 </td>
    <td style="text-align:right;"> 0.49 </td>
+   <td style="text-align:right;"> 0.434 </td>
   </tr>
   <tr>
    <td style="text-align:left;"> B1 </td>
@@ -140,6 +143,7 @@ Schaefer surplus-production model with annual steps. Biomass in 2000 is set equa
    <td style="text-align:right;"> 939,000 </td>
    <td style="text-align:right;"> 58,700 </td>
    <td style="text-align:right;"> 0.40 </td>
+   <td style="text-align:right;"> 0.465 </td>
   </tr>
   <tr>
    <td style="text-align:left;"> B2 </td>
@@ -148,6 +152,7 @@ Schaefer surplus-production model with annual steps. Biomass in 2000 is set equa
    <td style="text-align:right;"> 823,000 </td>
    <td style="text-align:right;"> 61,700 </td>
    <td style="text-align:right;"> 0.39 </td>
+   <td style="text-align:right;"> 0.467 </td>
   </tr>
 </tbody>
 </table>
@@ -156,25 +161,25 @@ Schaefer surplus-production model with annual steps. Biomass in 2000 is set equa
 
 ## Checks
 
-All fits converged and passed the numerical checks.
+All fits converged with K away from its bounds.
 
 
 ## 4 Limitations
 
-This is a teaching model. Biomass in 2000 is assumed equal to K, so B/K is relative to that starting biomass. Growth is fixed rather than estimated. The four cases show how much the results depend on the index and on r; they are a sensitivity analysis, not an uncertainty interval, and no confidence intervals are given. The results differ from the 2024 South Pacific albacore assessment (Teears et al. 2024, WCPFC-SC20-2024/SA-WP-02) and say nothing about the status of the stock.
+This is a teaching model. Biomass in 2000 is assumed equal to K, so B/K is relative to that year's biomass rather than a known unfished level. Growth r is fixed, not estimated, and the fit cannot distinguish the two values tried. The four cases are a sensitivity analysis, not an uncertainty interval. This is not the South Pacific albacore assessment (Teears et al. 2024, WCPFC-SC20-2024/SA-WP-02) and says nothing about the status of the stock.
 
 
-## 5 Handed to the management trials team
+## 5 Handed to the MSE
 
-The four fits (r, K, q and the biomass after the last catch) are in this run's saved results; the run record lists checksums of every input and output. The management trials use them, with equal weight, as operating models.
+For each case, r, K, q and the biomass after the last catch. The MSE uses the four fits, with equal weight, as operating models.
 
-*Inputs:* Compare assessments (Assessment analyst, Run 15, round 1).
+*Inputs:* Compare assessments (Assessment analyst, Run 15).
 
 ```{=html}
 <footer class="report-record">
 ```
 
-[Saved results](report-data.json) · [Run record](record.json) · [Code 915bdb0e](https://github.com/kyuhank/cpue-workflow-assessment/commit/915bdb0e0e682efc790398ee24ddf664e162f5ea) · [Workflow 09491bc4](https://github.com/kyuhank/cpue-workflow-demo/commit/09491bc4725239f98bf30afade27ee16cd221853) · Image 9dea950a713b.
+[Saved results](report-data.json) · [Run record](record.json) · [Code ab61f8e1](https://github.com/kyuhank/cpue-workflow-assessment/commit/ab61f8e1f2e78fd961eefc4126b9336d20544795) · [Workflow 3ab18258](https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8) · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. [WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [YB_WCPFC_2026-02-25.zip](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

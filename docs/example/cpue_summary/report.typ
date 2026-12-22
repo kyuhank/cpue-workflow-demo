@@ -393,29 +393,29 @@ Data: Fiji fleet; six observed cell--quarter strata, 2000--2021. The public reco
 
 #block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Standardised indices, each scaled to 1 in its first year."))
 #table(
-  columns: 5,
-  align: (left,right,right,right,right,),
-  table.header([Index], [Records used], [Records dropped], [Dispersion], [Index 2021],),
+  columns: 4,
+  align: (left,right,right,right,),
+  table.header([Index], [Records used], [Dispersion], [Index 2021],),
   table.hline(),
-  [A], [132], [0], [1,213], [0.56],
-  [B], [132], [0], [3,011], [0.50],
+  [A], [132], [1,213], [0.56],
+  [B], [132], [3,011], [0.50],
 )
-#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Dispersion: Pearson chi-squared divided by the residual degrees of freedom, the quasi-Poisson scale (variance = dispersion × mean)."))
-Both indices fall from 1 in 2000 to 0.56 (index A) and 0.50 (index B) in 2021. The largest difference in any year is 0.08 (2018). Without the assumed creep, index B would be 0.61 in 2021 (index A: 0.56); the creep lowers it by 19% by 2021. The mean absolute difference between the indices is 0.05 with the creep and 0.03 without it. The remaining difference comes from fitting quarter rather than cell--quarter stratum effects.
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Dispersion: Pearson chi-squared / residual degrees of freedom; the quasi-Poisson fit scales the Poisson variance by this factor. Values far above 1 mean the counts vary much more than Poisson."))
+Both indices are lowest in 2020 (0.39 and 0.35) and end at 0.56 (A) and 0.50 (B) in 2021, relative to 2000. The largest difference in any year is 0.08 (2018). Without the assumed creep, index B would be 0.61 in 2021 (index A: 0.56); the creep lowers it by 19% by 2021. The mean absolute difference between the indices is 0.05 with the creep and 0.03 without it. The remaining difference comes from fitting quarter rather than cell--quarter stratum effects.
 
 = Checks
 <checks>
-Both models converged; largest absolute score at the estimates 4e-13.
+Both models converged in 4 and 5 iterations (105 and 107 residual degrees of freedom).
 
 = Next step
 <next-step>
-Both indices go to the assessment team. The CPUE report sets out the methods and results.
+Both indices go to the assessment.
 
-#emph[Inputs:] CPUE analysis A (CPUE analyst, Run 05, round 1); CPUE analysis B (CPUE analyst, Run 06, round 1).
+#emph[Inputs:] CPUE analysis A (CPUE analyst, Run 05); CPUE analysis B (CPUE analyst, Run 06).
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-cpue/commit/14e9cda23f2db1eef3e4fbb60cb5db71a0732d19")[Code 14e9cda2] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/09491bc4725239f98bf30afade27ee16cd221853")[Workflow 09491bc4] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-cpue/commit/f53975a32435635583c6a9108e9d85502451be6f")[Code f53975a3] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8")[Workflow 3ab18258] · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[WCPFC\_L\_PUBLIC\_BY\_YY\_QTR\_FLAG.zip] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[YB\_WCPFC\_2026-02-25.zip].
 

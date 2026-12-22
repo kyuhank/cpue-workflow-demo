@@ -398,9 +398,7 @@ Check the submitted records before they are stored. Any record that fails goes b
   [Catch not negative], [Pass],
   [No duplicate records], [Pass],
 )
-One record failed on first submission and went back to the provider (wcpfc\_ll\_row\_44348). The workflow set its hooks to zero to show this step; the data submission report gives the released value. The corrected submission passed every check. 639 records were accepted.
-
-Zero catches that were reported stay in the data as real observations. Missing or suppressed values are not treated as zero catch.
+One record failed on first submission (zero hooks, set for this example) and went back to the provider (wcpfc\_ll\_row\_44348). The resubmitted data passed every check. 639 records were accepted. Reported zero catches are kept; suppressed cells are not treated as zero catch.
 
 #table(
   columns: 2,
@@ -411,13 +409,13 @@ Zero catches that were reported stay in the data as real observations. Missing o
 )
 = Next step
 <next-step>
-The accepted records are loaded into the database snapshot.
+The accepted records go into the database snapshot.
 
-#emph[Inputs:] Data submission (Data provider, Run 01, round 1).
+#emph[Inputs:] Data submission (Data provider, Run 01).
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-cpue/commit/14e9cda23f2db1eef3e4fbb60cb5db71a0732d19")[Code 14e9cda2] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/09491bc4725239f98bf30afade27ee16cd221853")[Workflow 09491bc4] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-cpue/commit/f53975a32435635583c6a9108e9d85502451be6f")[Code f53975a3] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8")[Workflow 3ab18258] · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[WCPFC\_L\_PUBLIC\_BY\_YY\_QTR\_FLAG.zip] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[YB\_WCPFC\_2026-02-25.zip].
 

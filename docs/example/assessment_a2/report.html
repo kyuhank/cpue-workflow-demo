@@ -67,7 +67,7 @@ th { font-weight: 600; color: #243649; border-bottom: 1px solid #8e9ba5; }
 .cell-output-display { overflow-x: auto; }
 @media (max-width: 600px) { body { margin: 16px auto; padding: 0 14px; } th, td { padding: 5px; } .report-meta { justify-content: flex-start; } }
 </style>
-<p class="demo-strip">Teaching example with public data; not management advice</p><header class="report-head kind-analysis"><p class="kind">Analysis note</p><h1>Assessment A2</h1><p class="meta">Assessment analyst · Run 12 (round 1) · Data 2000–2021</p></header>
+<p class="demo-strip">Teaching example with public data; not management advice</p><header class="report-head kind-analysis"><p class="kind">Analysis note</p><h1>Assessment A2</h1><p class="meta">Assessment analyst · Run 11 (round 1) · Data 2000–2021</p></header>
 <h2 id="purpose">Purpose</h2>
 <p>Fit a surplus-production model to CPUE index A and the annual catches, with the intrinsic growth rate r fixed at 0.3 per year.</p>
 <h2 id="method">Method</h2>
@@ -87,11 +87,14 @@ K (t)
 <th style="text-align:right;">
 MSY = rK/4 (t)
 </th>
-<th style="text-align:left;">
-Catchability q
+<th style="text-align:right;">
+B/K start 2022
 </th>
 <th style="text-align:right;">
-B/K 2021
+H/H_MSY 2021
+</th>
+<th style="text-align:right;">
+Log-index SS
 </th>
 </tr>
 </thead>
@@ -106,23 +109,27 @@ B/K 2021
 <td style="text-align:right;">
 66,800
 </td>
-<td style="text-align:left;">
-1.04e-06
-</td>
 <td style="text-align:right;">
 0.49
+</td>
+<td style="text-align:right;">
+1.06
+</td>
+<td style="text-align:right;">
+0.434
 </td>
 </tr>
 </tbody>
 </table>
-<p>The root-mean-square log residual is 0.14.</p>
+<p class="caption">B/K at the start of the year after the last catch, where the MSE starts. H/H_MSY: harvest rate (catch / start-of-year biomass) divided by r/2. SS: sum of squared log residuals.</p>
+<p>Catch was above MSY in 15 of 22 years. The log residuals form 9 runs of the same sign in 22 years (about 12 expected if random); the 2021 residual is +0.21.</p>
 <h2 id="checks">Checks</h2>
-<p>The fit converged and the numerical checks passed; catch balance error 6e-11 t (tolerance 9e-04 t); gradient for log K 3e-09 (tolerance 1e-04).</p>
+<p>Converged; K not at a bound.</p>
 <h2 id="next-step">Next step</h2>
-<p>This fit goes to the assessment comparison and to the management trials.</p>
-<p><em>Inputs:</em> Prepare inputs A (Assessment analyst, Run 07, round 1).</p>
+<p>This fit goes to the assessment comparison and to the MSE.</p>
+<p><em>Inputs:</em> Prepare inputs A (Assessment analyst, Run 07).</p>
 <footer class="report-record">
-<p><a href="report-data.json">Saved results</a> · <a href="record.json">Run record</a> · <a href="https://github.com/kyuhank/cpue-workflow-assessment/commit/915bdb0e0e682efc790398ee24ddf664e162f5ea">Code 915bdb0e</a> · <a href="https://github.com/kyuhank/cpue-workflow-demo/commit/09491bc4725239f98bf30afade27ee16cd221853">Workflow 09491bc4</a> · Image 9dea950a713b.</p>
+<p><a href="report-data.json">Saved results</a> · <a href="record.json">Run record</a> · <a href="https://github.com/kyuhank/cpue-workflow-assessment/commit/ab61f8e1f2e78fd961eefc4126b9336d20544795">Code ab61f8e1</a> · <a href="https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8">Workflow 3ab18258</a> · Image 9dea950a713b.</p>
 <p>Data: WCPFC/SPC public statistics. <a href="https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip">WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip</a> · <a href="https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip">YB_WCPFC_2026-02-25.zip</a>.</p>
 </footer>
 

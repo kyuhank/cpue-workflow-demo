@@ -109,8 +109,7 @@ Pass
 </tr>
 </tbody>
 </table>
-<p>One record failed on first submission and went back to the provider (wcpfc_ll_row_44348). The workflow set its hooks to zero to show this step; the data submission report gives the released value. The corrected submission passed every check. 639 records were accepted.</p>
-<p>Zero catches that were reported stay in the data as real observations. Missing or suppressed values are not treated as zero catch.</p>
+<p>One record failed on first submission (zero hooks, set for this example) and went back to the provider (wcpfc_ll_row_44348). The resubmitted data passed every check. 639 records were accepted. Reported zero catches are kept; suppressed cells are not treated as zero catch.</p>
 <table>
 <thead>
 <tr>
@@ -134,10 +133,10 @@ Returned for correction
 </tbody>
 </table>
 <h2 id="next-step">Next step</h2>
-<p>The accepted records are loaded into the database snapshot.</p>
-<p><em>Inputs:</em> Data submission (Data provider, Run 01, round 1).</p>
+<p>The accepted records go into the database snapshot.</p>
+<p><em>Inputs:</em> Data submission (Data provider, Run 01).</p>
 <footer class="report-record">
-<p><a href="report-data.json">Saved results</a> · <a href="record.json">Run record</a> · <a href="https://github.com/kyuhank/cpue-workflow-cpue/commit/14e9cda23f2db1eef3e4fbb60cb5db71a0732d19">Code 14e9cda2</a> · <a href="https://github.com/kyuhank/cpue-workflow-demo/commit/09491bc4725239f98bf30afade27ee16cd221853">Workflow 09491bc4</a> · Image 9dea950a713b.</p>
+<p><a href="report-data.json">Saved results</a> · <a href="record.json">Run record</a> · <a href="https://github.com/kyuhank/cpue-workflow-cpue/commit/f53975a32435635583c6a9108e9d85502451be6f">Code f53975a3</a> · <a href="https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8">Workflow 3ab18258</a> · Image 9dea950a713b.</p>
 <p>Data: WCPFC/SPC public statistics. <a href="https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip">WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip</a> · <a href="https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip">YB_WCPFC_2026-02-25.zip</a>.</p>
 </footer>
 

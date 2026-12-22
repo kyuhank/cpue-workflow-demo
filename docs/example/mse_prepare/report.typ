@@ -383,11 +383,11 @@
 #block(width: 100%, below: 12pt, inset: (left: 9pt, y: 4pt), stroke: (left: 3pt + rgb("#17688a")))[#text(size: 8pt, weight: "bold", fill: rgb("#17688a"), "Analysis note") \ #text(size: 15pt, weight: "bold", "Prepare MSE") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "MSE analyst · Run 16 (round 1) · Data to 2021")]
 = Purpose
 <purpose>
-Set up the operating models for the management trials, so that every harvest control rule is tested on the same simulated stocks and the same random errors.
+Set up the operating models for the MSE simulations, so that every harvest control rule is tested on the same simulated stocks and the same random errors.
 
 = Operating models
 <operating-models>
-The operating models are the four fitted assessments. Each keeps its own K, r and q and starts from its biomass at the start of 2022, after the 2021 catch. Each year, random errors change stock growth (CV 20%) and the index seen by the rule (CV 15%).
+The operating models are the four fitted assessments. Each keeps its own K, r and q and starts from its biomass at the start of 2022, after the 2021 catch. Each year r is multiplied by a lognormal error (CV 20%) and the index seen by the rule has a lognormal observation error (CV 15%). The rule sets each year's catch from an index that includes that year's observation, so there is no data lag.
 
 #table(
   columns: (7.23%, 7.23%, 15.66%, 12.05%, 9.64%, 21.69%, 26.51%),
@@ -405,17 +405,17 @@ Each rule is tested on 4 models × 2 growth scenarios × 20 replicates = 160 tri
 
 = Checks
 <checks>
-160 saved error streams match the trial design.
+One saved error stream for each of the 160 trials.
 
 = Next step
 <next-step>
-The constant catch, index and buffered rules run on these same trials.
+The constant catch, index and buffered rules run on these trials.
 
-#emph[Inputs:] Assessment A1 (Assessment analyst, Run 11, round 1); Assessment A2 (Assessment analyst, Run 12, round 1); Assessment B1 (Assessment analyst, Run 13, round 1); Assessment B2 (Assessment analyst, Run 14, round 1).
+#emph[Inputs:] Assessment A1 (Assessment analyst, Run 10); Assessment A2 (Assessment analyst, Run 11); Assessment B1 (Assessment analyst, Run 12); Assessment B2 (Assessment analyst, Run 13).
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-mse/commit/09818e316457165c971cd9fec19f096c6abb6467")[Code 09818e31] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/09491bc4725239f98bf30afade27ee16cd221853")[Workflow 09491bc4] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-mse/commit/523602152af40b197c57fb5146f969fdbf15d9d4")[Code 52360215] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8")[Workflow 3ab18258] · Image 9dea950a713b.
 
 Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[WCPFC\_L\_PUBLIC\_BY\_YY\_QTR\_FLAG.zip] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[YB\_WCPFC\_2026-02-25.zip].
 
