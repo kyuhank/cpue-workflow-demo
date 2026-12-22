@@ -134,8 +134,20 @@ failed_setting <- tryCatch(
 )
 stopifnot(failed_setting)
 old_records <- lapply(workflow$records, json_encode)
+# The CPUE handover is confirmed only after the CPUE report of this round has its run record, so
+# the test checks that a waiting handover does not hold back jobs that do not depend on it,
+# whatever the machine's speed.
+report_record <- file.path(output, "cpue_report", "record.json")
 workflow$handover <- function(boundary, group) {
-  Sys.sleep(if (boundary == "cpue") 1 else 0.01)
+  if (boundary == "cpue") {
+    deadline <- Sys.time() + 120
+    repeat {
+      done <- file.exists(report_record) && isTRUE(tryCatch(grepl("(round 2)", json_read(report_record)$run_id, fixed = TRUE), error = function(error) FALSE))
+      if (done) break
+      if (Sys.time() > deadline) stop("The CPUE report did not finish while the handover waited")
+      Sys.sleep(0.05)
+    }
+  }
   list(connected = FALSE, counter = (workflow$handover_state$counter %||% 0L) + 1L)
 }
 manual <- workflow_run(workflow)
