@@ -1,13 +1,16 @@
 name: Check live service
-# Weekly read-only request to the hosted paper API. It keeps the free Supabase
-# project from pausing, and a paused or misconfigured project fails here first.
-# It commits nothing and opens no issues.
+# Twice-weekly read-only request to the hosted paper API. It keeps the free
+# Supabase project from pausing (it pauses after 7 days without requests), and a
+# paused or misconfigured project fails here first. GitHub turns scheduled
+# workflows off after 60 days without commits, so the job also turns this
+# workflow and the cleanup workflow on again. It commits nothing and opens no issues.
 on:
   schedule:
-    - cron: '23 5 * * 1'
+    - cron: '23 5 * * 1,4'
   workflow_dispatch:
 permissions:
   contents: read
+  actions: write
 concurrency:
   group: fisheries-workflow-health
   cancel-in-progress: false
@@ -22,3 +25,11 @@ jobs:
           persist-credentials: false
       - name: Request the paper API
         run: python3 scripts/check-service.py
+      - name: Keep the scheduled workflows on
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for workflow in health.yml cleanup.yml; do
+            gh api --method PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/${workflow}/enable"
+          done
