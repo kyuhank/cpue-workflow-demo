@@ -1,0 +1,246 @@
+{
+ "unchanged_outputs": [
+  "assessment_a1",
+  "assessment_a2",
+  "cpue_a",
+  "database",
+  "extract",
+  "prepare_a",
+  "qc",
+  "submission"
+ ],
+ "changed_outputs": [
+  "assessment_b1",
+  "assessment_b2",
+  "assessment_report",
+  "assessment_summary",
+  "cpue_b",
+  "cpue_report",
+  "cpue_summary",
+  "mse_buffered",
+  "mse_constant",
+  "mse_index",
+  "mse_prepare",
+  "mse_report",
+  "mse_summary",
+  "prepare_b"
+ ],
+ "final_B_over_K": {
+  "assessment_a1": {
+   "year": 2021,
+   "B_over_K": 0.501073513624414
+  },
+  "assessment_a2": {
+   "year": 2021,
+   "B_over_K": 0.494905615921663
+  },
+  "assessment_b1": {
+   "year": 2021,
+   "B_over_K": 0.484488113479134
+  },
+  "assessment_b2": {
+   "year": 2021,
+   "B_over_K": 0.479216514165984
+  }
+ },
+ "mse_overall": [
+  {
+   "below_threshold_percent": 57.5,
+   "catch_change_percent": 1.7693872710595,
+   "final_B_over_K": 0.154804475011116,
+   "mean_catch_t": 69874.2198326497,
+   "median_catch_t": 73585.3333333333,
+   "name": "Constant catch",
+   "trials": 160
+  },
+  {
+   "below_threshold_percent": 0,
+   "catch_change_percent": 6.7073983912075,
+   "final_B_over_K": 0.423912650075727,
+   "mean_catch_t": 62659.3837626483,
+   "median_catch_t": 62755.460207652,
+   "name": "Index rule",
+   "trials": 160
+  },
+  {
+   "below_threshold_percent": 0,
+   "catch_change_percent": 6.38783201611994,
+   "final_B_over_K": 0.527613736515918,
+   "mean_catch_t": 57497.8282322026,
+   "median_catch_t": 59113.5511111111,
+   "name": "Buffered rule",
+   "trials": 160
+  }
+ ],
+ "mse_cases_B": [
+  {
+   "below_threshold_percent": 25,
+   "case": "Assessment B1",
+   "catch_change_percent": 0.140893297378722,
+   "final_B_over_K": 0.254390506837358,
+   "mean_catch_t": 73463.5737407957,
+   "median_catch_t": 73585.3333333333,
+   "rule": "Constant catch",
+   "scenario": "Baseline growth",
+   "shortfall_trials": 3,
+   "trials": 20
+  },
+  {
+   "below_threshold_percent": 95,
+   "case": "Assessment B1",
+   "catch_change_percent": 4.33279485607866,
+   "final_B_over_K": 0.0548269468104145,
+   "mean_catch_t": 64578.7984579652,
+   "median_catch_t": 63616.9564572245,
+   "rule": "Constant catch",
+   "scenario": "Growth dip and recovery",
+   "shortfall_trials": 19,
+   "trials": 20
+  },
+  {
+   "below_threshold_percent": 25,
+   "case": "Assessment B2",
+   "catch_change_percent": 0.157472996919526,
+   "final_B_over_K": 0.256200182865277,
+   "mean_catch_t": 73454.831610711,
+   "median_catch_t": 73585.3333333333,
+   "rule": "Constant catch",
+   "scenario": "Baseline growth",
+   "shortfall_trials": 4,
+   "trials": 20
+  },
+  {
+   "below_threshold_percent": 100,
+   "case": "Assessment B2",
+   "catch_change_percent": 4.54613926081243,
+   "final_B_over_K": 0.077344692756986,
+   "mean_catch_t": 62444.0847425684,
+   "median_catch_t": 61968.1681145423,
+   "rule": "Constant catch",
+   "scenario": "Growth dip and recovery",
+   "shortfall_trials": 20,
+   "trials": 20
+  },
+  {
+   "below_threshold_percent": 0,
+   "case": "Assessment B1",
+   "catch_change_percent": 6.47562988814168,
+   "final_B_over_K": 0.436411758678127,
+   "mean_catch_t": 64322.5277177632,
+   "median_catch_t": 64588.718464008,
+   "rule": "Index rule",
+   "scenario": "Baseline growth",
+   "shortfall_trials": 0,
+   "trials": 20
+  },
+  {
+   "below_threshold_percent": 0,
+   "case": "Assessment B1",
+   "catch_change_percent": 6.96825947855308,
+   "final_B_over_K": 0.379416453601078,
+   "mean_catch_t": 56820.4080803334,
+   "median_catch_t": 56297.7871556953,
+   "rule": "Index rule",
+   "scenario": "Growth dip and recovery",
+   "shortfall_trials": 0,
+   "trials": 20
+  },
+  {
+   "below_threshold_percent": 0,
+   "case": "Assessment B2",
+   "catch_change_percent": 6.33929605944789,
+   "final_B_over_K": 0.436301765386378,
+   "mean_catch_t": 66517.56544959,
+   "median_catch_t": 66419.9898521176,
+   "rule": "Index rule",
+   "scenario": "Baseline growth",
+   "shortfall_trials": 0,
+   "trials": 20
+  },
+  {
+   "below_threshold_percent": 0,
+   "case": "Assessment B2",
+   "catch_change_percent": 7.07632601377891,
+   "final_B_over_K": 0.42202727857035,
+   "mean_catch_t": 58247.6301337181,
+   "median_catch_t": 58762.8434046055,
+   "rule": "Index rule",
+   "scenario": "Growth dip and recovery",
+   "shortfall_trials": 0,
+   "trials": 20
+  },
+  {
+   "below_threshold_percent": 0,
+   "case": "Assessment B1",
+   "catch_change_percent": 4.18557936977025,
+   "final_B_over_K": 0.527138378478982,
+   "mean_catch_t": 59403.7773308903,
+   "median_catch_t": 59407.8924444444,
+   "rule": "Buffered rule",
+   "scenario": "Baseline growth",
+   "shortfall_trials": 0,
+   "trials": 20
+  },
+  {
+   "below_threshold_percent": 0,
+   "case": "Assessment B1",
+   "catch_change_percent": 9.48572488776188,
+   "final_B_over_K": 0.519066980313887,
+   "mean_catch_t": 50674.7299035482,
+   "median_catch_t": 50111.3771249674,
+   "rule": "Buffered rule",
+   "scenario": "Growth dip and recovery",
+   "shortfall_trials": 0,
+   "trials": 20
+  },
+  {
+   "below_threshold_percent": 0,
+   "case": "Assessment B2",
+   "catch_change_percent": 5.48977556864884,
+   "final_B_over_K": 0.532851672919148,
+   "mean_catch_t": 61303.4073312014,
+   "median_catch_t": 60999.1752777778,
+   "rule": "Buffered rule",
+   "scenario": "Baseline growth",
+   "shortfall_trials": 0,
+   "trials": 20
+  },
+  {
+   "below_threshold_percent": 0,
+   "case": "Assessment B2",
+   "catch_change_percent": 8.20089164237308,
+   "final_B_over_K": 0.542536804557922,
+   "mean_catch_t": 53006.5516087037,
+   "median_catch_t": 52325.0327033542,
+   "rule": "Buffered rule",
+   "scenario": "Growth dip and recovery",
+   "shortfall_trials": 0,
+   "trials": 20
+  }
+ ],
+ "cpue_b_effort_creep_per_year": null,
+ "output_sha256": {
+  "assessment_a1": "53b68124738d7abc5d7204ec88db718c091cb8b1448e0d982d33efd18d4aaa65",
+  "assessment_a2": "dc2e0ae4ff30b62c97fd08e5c89ffd618ca69c7b1ea7434b908d3860d1aa0964",
+  "assessment_b1": "ff332bcb9e2ad3f36e25920af82efc679071e3b5a561c873d5fe8c9870cf5058",
+  "assessment_b2": "b05abc33699faffbc8aaf21434647607f6918ddf9cf7ad26d5edc3e24d87a818",
+  "assessment_report": "9b1f859265e720ea42d38c88dd8f0d6428992b9bc0f5295ff03a23aa668a7eec",
+  "assessment_summary": "9b1f859265e720ea42d38c88dd8f0d6428992b9bc0f5295ff03a23aa668a7eec",
+  "cpue_a": "7fda65c3050d87224d40e78015c35f3c85e5cf5ae12e26da7469e65af5775116",
+  "cpue_b": "9bc321b420051dd17979fcb379204973ea980b4fc6c7bd2a0e6cf2db1be1b2df",
+  "cpue_report": "f0240e0f35851b9c3d28a166407d83760dbb772d1d933f713fb42e18e1b33a94",
+  "cpue_summary": "f0240e0f35851b9c3d28a166407d83760dbb772d1d933f713fb42e18e1b33a94",
+  "database": "4f1cd0076d591652c2a7e9ed2371c32fcd4f90b4f5072ce9935334c61ff1116e",
+  "extract": "91d950a377003c6fcf1b33c935b7ea822eb4bcd77397fa0e2edc87dd622ec9fa",
+  "mse_buffered": "cc9ccdd10a559c4fdc8cbda6032ea5780f65cb55db368185a52996d5fd49d1e0",
+  "mse_constant": "1ddf4eaa59822e75cef8b91f6f35bc82786b403591a396cd7824517171d8f813",
+  "mse_index": "a847fbe143bd77e34fee71eecd3e37f9d40e0bd660cd963bc5ddbc53f831777f",
+  "mse_prepare": "7a145d16baecb1df27645cdb3a2a088dcf146a34ec191215cc089f54d2a1cbe1",
+  "mse_report": "c2f3e209e457890e3f17f8c854e2f6cadbae55b2e3261f9dc6dc2ac92f90f676",
+  "mse_summary": "c2f3e209e457890e3f17f8c854e2f6cadbae55b2e3261f9dc6dc2ac92f90f676",
+  "prepare_a": "904b5e1f6f00b34defb9c83d7199126a3595a5fa50d189c3599243526e316fdd",
+  "prepare_b": "70b6c1cf6f483581fbc7e2e4c1e6fe326bf656da7ebffe0d7c7a5bd91a06a0ea",
+  "qc": "cae5a3dcfb55a930e759bf98edfdcd7058d38deb1bf0505d83438a2099407025",
+  "submission": "c3c2435fa25ec18dbd13e4d89cc7370e0340f5ee9c7314d0dd86d0c2d95a3bf2"
+ }
+}

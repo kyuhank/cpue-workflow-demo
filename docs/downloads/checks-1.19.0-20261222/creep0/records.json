@@ -1,0 +1,519 @@
+{
+ "assessment_a1": {
+  "run_id": "Run 10 (round 1)",
+  "source": {
+   "commit": "43556644cc27e2cfcc146aa7df809a04acc0cb91",
+   "repository": "https://github.com/kyuhank/cpue-workflow-demo"
+  },
+  "analysis_source": {
+   "commit": "82b206dce4b55ba9ff7e4f941e5e272a8ea77c56",
+   "path": "jobs/assessment_a1/run.R",
+   "repository": "https://github.com/kyuhank/cpue-workflow-assessment",
+   "sha256": "8076d304436a57dc2dd2374618d36a040df9659918289c7de69465223ef7e08a"
+  },
+  "settings": {
+   "r": 0.25
+  },
+  "inputs": {
+   "prepare_a": {
+    "run_id": "Run 07 (round 1)",
+    "checksum": "904b5e1f6f00b34defb9c83d7199126a3595a5fa50d189c3599243526e316fdd"
+   }
+  },
+  "output_sha256": "53b68124738d7abc5d7204ec88db718c091cb8b1448e0d982d33efd18d4aaa65"
+ },
+ "assessment_a2": {
+  "run_id": "Run 11 (round 1)",
+  "source": {
+   "commit": "43556644cc27e2cfcc146aa7df809a04acc0cb91",
+   "repository": "https://github.com/kyuhank/cpue-workflow-demo"
+  },
+  "analysis_source": {
+   "commit": "82b206dce4b55ba9ff7e4f941e5e272a8ea77c56",
+   "path": "jobs/assessment_a2/run.R",
+   "repository": "https://github.com/kyuhank/cpue-workflow-assessment",
+   "sha256": "7892d48f728611645826db33fbde3511ada04d518c06a1977dd60d5fe370df47"
+  },
+  "settings": {
+   "r": 0.3
+  },
+  "inputs": {
+   "prepare_a": {
+    "run_id": "Run 07 (round 1)",
+    "checksum": "904b5e1f6f00b34defb9c83d7199126a3595a5fa50d189c3599243526e316fdd"
+   }
+  },
+  "output_sha256": "dc2e0ae4ff30b62c97fd08e5c89ffd618ca69c7b1ea7434b908d3860d1aa0964"
+ },
+ "assessment_b1": {
+  "run_id": "Run 12 (round 1)",
+  "source": {
+   "commit": "43556644cc27e2cfcc146aa7df809a04acc0cb91",
+   "repository": "https://github.com/kyuhank/cpue-workflow-demo"
+  },
+  "analysis_source": {
+   "commit": "82b206dce4b55ba9ff7e4f941e5e272a8ea77c56",
+   "path": "jobs/assessment_b1/run.R",
+   "repository": "https://github.com/kyuhank/cpue-workflow-assessment",
+   "sha256": "e8f10d732e5e233dfa1707a6f0d7379d2cb01a9d2bd7f476b0dec68c01fec4ff"
+  },
+  "settings": {
+   "r": 0.25
+  },
+  "inputs": {
+   "prepare_b": {
+    "run_id": "Run 08 (round 1)",
+    "checksum": "70b6c1cf6f483581fbc7e2e4c1e6fe326bf656da7ebffe0d7c7a5bd91a06a0ea"
+   }
+  },
+  "output_sha256": "ff332bcb9e2ad3f36e25920af82efc679071e3b5a561c873d5fe8c9870cf5058"
+ },
+ "assessment_b2": {
+  "run_id": "Run 13 (round 1)",
+  "source": {
+   "commit": "43556644cc27e2cfcc146aa7df809a04acc0cb91",
+   "repository": "https://github.com/kyuhank/cpue-workflow-demo"
+  },
+  "analysis_source": {
+   "commit": "82b206dce4b55ba9ff7e4f941e5e272a8ea77c56",
+   "path": "jobs/assessment_b2/run.R",
+   "repository": "https://github.com/kyuhank/cpue-workflow-assessment",
+   "sha256": "bdc313361eeee533d77eea41f7dd297205c51151c7c857ba6f2f711eedcd1f24"
+  },
+  "settings": {
+   "r": 0.3
+  },
+  "inputs": {
+   "prepare_b": {
+    "run_id": "Run 08 (round 1)",
+    "checksum": "70b6c1cf6f483581fbc7e2e4c1e6fe326bf656da7ebffe0d7c7a5bd91a06a0ea"
+   }
+  },
+  "output_sha256": "b05abc33699faffbc8aaf21434647607f6918ddf9cf7ad26d5edc3e24d87a818"
+ },
+ "assessment_report": {
+  "run_id": "Run 17 (round 1)",
+  "source": {
+   "commit": "43556644cc27e2cfcc146aa7df809a04acc0cb91",
+   "repository": "https://github.com/kyuhank/cpue-workflow-demo"
+  },
+  "analysis_source": {
+   "commit": "82b206dce4b55ba9ff7e4f941e5e272a8ea77c56",
+   "path": "jobs/assessment_report/run.R",
+   "repository": "https://github.com/kyuhank/cpue-workflow-assessment",
+   "sha256": "2d7054dfee0b4b029c4db2f2d847e1ce5c4a6e97c7d4b7f77189f119b9448baa"
+  },
+  "settings": {},
+  "inputs": {
+   "assessment_summary": {
+    "run_id": "Run 15 (round 1)",
+    "checksum": "9b1f859265e720ea42d38c88dd8f0d6428992b9bc0f5295ff03a23aa668a7eec"
+   }
+  },
+  "output_sha256": "9b1f859265e720ea42d38c88dd8f0d6428992b9bc0f5295ff03a23aa668a7eec"
+ },
+ "assessment_summary": {
+  "run_id": "Run 15 (round 1)",
+  "source": {
+   "commit": "43556644cc27e2cfcc146aa7df809a04acc0cb91",
+   "repository": "https://github.com/kyuhank/cpue-workflow-demo"
+  },
+  "analysis_source": {
+   "commit": "82b206dce4b55ba9ff7e4f941e5e272a8ea77c56",
+   "path": "jobs/assessment_summary/run.R",
+   "repository": "https://github.com/kyuhank/cpue-workflow-assessment",
+   "sha256": "53197ec03051c810073b4fd23ec11bb2f5093efa1020250615ef8e0cb73d97ae"
+  },
+  "settings": {},
+  "inputs": {
+   "assessment_a1": {
+    "run_id": "Run 10 (round 1)",
+    "checksum": "53b68124738d7abc5d7204ec88db718c091cb8b1448e0d982d33efd18d4aaa65"
+   },
+   "assessment_a2": {
+    "run_id": "Run 11 (round 1)",
+    "checksum": "dc2e0ae4ff30b62c97fd08e5c89ffd618ca69c7b1ea7434b908d3860d1aa0964"
+   },
+   "assessment_b1": {
+    "run_id": "Run 12 (round 1)",
+    "checksum": "ff332bcb9e2ad3f36e25920af82efc679071e3b5a561c873d5fe8c9870cf5058"
+   },
+   "assessment_b2": {
+    "run_id": "Run 13 (round 1)",
+    "checksum": "b05abc33699faffbc8aaf21434647607f6918ddf9cf7ad26d5edc3e24d87a818"
+   }
+  },
+  "output_sha256": "9b1f859265e720ea42d38c88dd8f0d6428992b9bc0f5295ff03a23aa668a7eec"
+ },
+ "cpue_a": {
+  "run_id": "Run 05 (round 1)",
+  "source": {
+   "commit": "43556644cc27e2cfcc146aa7df809a04acc0cb91",
+   "repository": "https://github.com/kyuhank/cpue-workflow-demo"
+  },
+  "analysis_source": {
+   "commit": "583a0fc8fcbd5768a068a79716d96964cc9c5069",
+   "path": "jobs/cpue_a/run.R",
+   "repository": "https://github.com/kyuhank/cpue-workflow-cpue",
+   "sha256": "b3077be9fa282c54d4769dc8142659cf6b1ae28c53155641651b4ed97af6d51e"
+  },
+  "settings": {
+   "min_hooks": 0
+  },
+  "inputs": {
+   "extract": {
+    "run_id": "Run 04 (round 1)",
+    "checksum": "91d950a377003c6fcf1b33c935b7ea822eb4bcd77397fa0e2edc87dd622ec9fa"
+   }
+  },
+  "output_sha256": "7fda65c3050d87224d40e78015c35f3c85e5cf5ae12e26da7469e65af5775116"
+ },
+ "cpue_b": {
+  "run_id": "Run 06 (round 1)",
+  "source": {
+   "commit": "43556644cc27e2cfcc146aa7df809a04acc0cb91",
+   "repository": "https://github.com/kyuhank/cpue-workflow-demo"
+  },
+  "analysis_source": {
+   "commit": "583a0fc8fcbd5768a068a79716d96964cc9c5069",
+   "path": "jobs/cpue_b/run.R",
+   "repository": "https://github.com/kyuhank/cpue-workflow-cpue",
+   "sha256": "48ba82bef00c150a1f59b2ab437e7a7ba5e65d76daf767edb0a2156b76970fff"
+  },
+  "settings": {
+   "effort_creep": 0
+  },
+  "inputs": {
+   "extract": {
+    "run_id": "Run 04 (round 1)",
+    "checksum": "91d950a377003c6fcf1b33c935b7ea822eb4bcd77397fa0e2edc87dd622ec9fa"
+   }
+  },
+  "output_sha256": "9bc321b420051dd17979fcb379204973ea980b4fc6c7bd2a0e6cf2db1be1b2df"
+ },
+ "cpue_report": {
+  "run_id": "Run 14 (round 1)",
+  "source": {
+   "commit": "43556644cc27e2cfcc146aa7df809a04acc0cb91",
+   "repository": "https://github.com/kyuhank/cpue-workflow-demo"
+  },
+  "analysis_source": {
+   "commit": "583a0fc8fcbd5768a068a79716d96964cc9c5069",
+   "path": "jobs/cpue_report/run.R",
+   "repository": "https://github.com/kyuhank/cpue-workflow-cpue",
+   "sha256": "71deefbab947d096f044d675691d1640e6a2b16276ce100017ee4d91a32d3694"
+  },
+  "settings": {},
+  "inputs": {
+   "cpue_summary": {
+    "run_id": "Run 09 (round 1)",
+    "checksum": "f0240e0f35851b9c3d28a166407d83760dbb772d1d933f713fb42e18e1b33a94"
+   }
+  },
+  "output_sha256": "f0240e0f35851b9c3d28a166407d83760dbb772d1d933f713fb42e18e1b33a94"
+ },
+ "cpue_summary": {
+  "run_id": "Run 09 (round 1)",
+  "source": {
+   "commit": "43556644cc27e2cfcc146aa7df809a04acc0cb91",
+   "repository": "https://github.com/kyuhank/cpue-workflow-demo"
+  },
+  "analysis_source": {
+   "commit": "583a0fc8fcbd5768a068a79716d96964cc9c5069",
+   "path": "jobs/cpue_summary/run.R",
+   "repository": "https://github.com/kyuhank/cpue-workflow-cpue",
+   "sha256": "c5034f2d8c16433cea975939eae287a39e348b5373776df8057268f696815aed"
+  },
+  "settings": {},
+  "inputs": {
+   "cpue_a": {
+    "run_id": "Run 05 (round 1)",
+    "checksum": "7fda65c3050d87224d40e78015c35f3c85e5cf5ae12e26da7469e65af5775116"
+   },
+   "cpue_b": {
+    "run_id": "Run 06 (round 1)",
+    "checksum": "9bc321b420051dd17979fcb379204973ea980b4fc6c7bd2a0e6cf2db1be1b2df"
+   }
+  },
+  "output_sha256": "f0240e0f35851b9c3d28a166407d83760dbb772d1d933f713fb42e18e1b33a94"
+ },
+ "database": {
+  "run_id": "Run 03 (round 1)",
+  "source": {
+   "commit": "43556644cc27e2cfcc146aa7df809a04acc0cb91",
+   "repository": "https://github.com/kyuhank/cpue-workflow-demo"
+  },
+  "analysis_source": {
+   "commit": "583a0fc8fcbd5768a068a79716d96964cc9c5069",
+   "path": "jobs/database/run.R",
+   "repository": "https://github.com/kyuhank/cpue-workflow-cpue",
+   "sha256": "915ca2f3d3252bfd6a73b6569734ff709648afcb557b15a6f5dab6bbb6a688be"
+  },
+  "settings": {},
+  "inputs": {
+   "qc": {
+    "run_id": "Run 02 (round 1)",
+    "checksum": "cae5a3dcfb55a930e759bf98edfdcd7058d38deb1bf0505d83438a2099407025"
+   }
+  },
+  "output_sha256": "4f1cd0076d591652c2a7e9ed2371c32fcd4f90b4f5072ce9935334c61ff1116e"
+ },
+ "extract": {
+  "run_id": "Run 04 (round 1)",
+  "source": {
+   "commit": "43556644cc27e2cfcc146aa7df809a04acc0cb91",
+   "repository": "https://github.com/kyuhank/cpue-workflow-demo"
+  },
+  "analysis_source": {
+   "commit": "583a0fc8fcbd5768a068a79716d96964cc9c5069",
+   "path": "jobs/extract/run.R",
+   "repository": "https://github.com/kyuhank/cpue-workflow-cpue",
+   "sha256": "8c94e3379ec3360fb77c6fa216fa4ab67f0392040ddb842fc96e90a3a69759ce"
+  },
+  "settings": {},
+  "inputs": {
+   "database": {
+    "run_id": "Run 03 (round 1)",
+    "checksum": "4f1cd0076d591652c2a7e9ed2371c32fcd4f90b4f5072ce9935334c61ff1116e"
+   }
+  },
+  "output_sha256": "91d950a377003c6fcf1b33c935b7ea822eb4bcd77397fa0e2edc87dd622ec9fa"
+ },
+ "mse_buffered": {
+  "run_id": "Run 20 (round 1)",
+  "source": {
+   "commit": "43556644cc27e2cfcc146aa7df809a04acc0cb91",
+   "repository": "https://github.com/kyuhank/cpue-workflow-demo"
+  },
+  "analysis_source": {
+   "commit": "7ac83a3124e3120e465692ef565e9c957c51da84",
+   "path": "jobs/mse_buffered/run.R",
+   "repository": "https://github.com/kyuhank/cpue-workflow-mse",
+   "sha256": "db2b1a36dbbe4a60dffbe52fbb407e958f8d6c0282ae30fb5e5f62f10614919d"
+  },
+  "settings": {
+   "buffer": 0.8
+  },
+  "inputs": {
+   "mse_prepare": {
+    "run_id": "Run 16 (round 1)",
+    "checksum": "7a145d16baecb1df27645cdb3a2a088dcf146a34ec191215cc089f54d2a1cbe1"
+   }
+  },
+  "output_sha256": "cc9ccdd10a559c4fdc8cbda6032ea5780f65cb55db368185a52996d5fd49d1e0"
+ },
+ "mse_constant": {
+  "run_id": "Run 18 (round 1)",
+  "source": {
+   "commit": "43556644cc27e2cfcc146aa7df809a04acc0cb91",
+   "repository": "https://github.com/kyuhank/cpue-workflow-demo"
+  },
+  "analysis_source": {
+   "commit": "7ac83a3124e3120e465692ef565e9c957c51da84",
+   "path": "jobs/mse_constant/run.R",
+   "repository": "https://github.com/kyuhank/cpue-workflow-mse",
+   "sha256": "46cfef42dfdde27d8373c99aedea76133ae3529dc7284e24ed6c94536b616ee7"
+  },
+  "settings": {},
+  "inputs": {
+   "mse_prepare": {
+    "run_id": "Run 16 (round 1)",
+    "checksum": "7a145d16baecb1df27645cdb3a2a088dcf146a34ec191215cc089f54d2a1cbe1"
+   }
+  },
+  "output_sha256": "1ddf4eaa59822e75cef8b91f6f35bc82786b403591a396cd7824517171d8f813"
+ },
+ "mse_index": {
+  "run_id": "Run 19 (round 1)",
+  "source": {
+   "commit": "43556644cc27e2cfcc146aa7df809a04acc0cb91",
+   "repository": "https://github.com/kyuhank/cpue-workflow-demo"
+  },
+  "analysis_source": {
+   "commit": "7ac83a3124e3120e465692ef565e9c957c51da84",
+   "path": "jobs/mse_index/run.R",
+   "repository": "https://github.com/kyuhank/cpue-workflow-mse",
+   "sha256": "d741a44bc969af921f6ab385bd5ed0a1569d80336770634b9f3d90ef99f938d5"
+  },
+  "settings": {},
+  "inputs": {
+   "mse_prepare": {
+    "run_id": "Run 16 (round 1)",
+    "checksum": "7a145d16baecb1df27645cdb3a2a088dcf146a34ec191215cc089f54d2a1cbe1"
+   }
+  },
+  "output_sha256": "a847fbe143bd77e34fee71eecd3e37f9d40e0bd660cd963bc5ddbc53f831777f"
+ },
+ "mse_prepare": {
+  "run_id": "Run 16 (round 1)",
+  "source": {
+   "commit": "43556644cc27e2cfcc146aa7df809a04acc0cb91",
+   "repository": "https://github.com/kyuhank/cpue-workflow-demo"
+  },
+  "analysis_source": {
+   "commit": "7ac83a3124e3120e465692ef565e9c957c51da84",
+   "path": "jobs/mse_prepare/run.R",
+   "repository": "https://github.com/kyuhank/cpue-workflow-mse",
+   "sha256": "dae23c4c405f5ac70aa64947d5a8c503e2c3e765d176d4c7fe7fe68d64a18cae"
+  },
+  "settings": {},
+  "inputs": {
+   "assessment_a1": {
+    "run_id": "Run 10 (round 1)",
+    "checksum": "53b68124738d7abc5d7204ec88db718c091cb8b1448e0d982d33efd18d4aaa65"
+   },
+   "assessment_a2": {
+    "run_id": "Run 11 (round 1)",
+    "checksum": "dc2e0ae4ff30b62c97fd08e5c89ffd618ca69c7b1ea7434b908d3860d1aa0964"
+   },
+   "assessment_b1": {
+    "run_id": "Run 12 (round 1)",
+    "checksum": "ff332bcb9e2ad3f36e25920af82efc679071e3b5a561c873d5fe8c9870cf5058"
+   },
+   "assessment_b2": {
+    "run_id": "Run 13 (round 1)",
+    "checksum": "b05abc33699faffbc8aaf21434647607f6918ddf9cf7ad26d5edc3e24d87a818"
+   }
+  },
+  "output_sha256": "7a145d16baecb1df27645cdb3a2a088dcf146a34ec191215cc089f54d2a1cbe1"
+ },
+ "mse_report": {
+  "run_id": "Run 22 (round 1)",
+  "source": {
+   "commit": "43556644cc27e2cfcc146aa7df809a04acc0cb91",
+   "repository": "https://github.com/kyuhank/cpue-workflow-demo"
+  },
+  "analysis_source": {
+   "commit": "7ac83a3124e3120e465692ef565e9c957c51da84",
+   "path": "jobs/mse_report/run.R",
+   "repository": "https://github.com/kyuhank/cpue-workflow-mse",
+   "sha256": "0e4bc6fe0a570a0316bbea5bb6a1bcd375dc6c150f5b5e4c7b702cb24e4ad174"
+  },
+  "settings": {},
+  "inputs": {
+   "mse_summary": {
+    "run_id": "Run 21 (round 1)",
+    "checksum": "c2f3e209e457890e3f17f8c854e2f6cadbae55b2e3261f9dc6dc2ac92f90f676"
+   }
+  },
+  "output_sha256": "c2f3e209e457890e3f17f8c854e2f6cadbae55b2e3261f9dc6dc2ac92f90f676"
+ },
+ "mse_summary": {
+  "run_id": "Run 21 (round 1)",
+  "source": {
+   "commit": "43556644cc27e2cfcc146aa7df809a04acc0cb91",
+   "repository": "https://github.com/kyuhank/cpue-workflow-demo"
+  },
+  "analysis_source": {
+   "commit": "7ac83a3124e3120e465692ef565e9c957c51da84",
+   "path": "jobs/mse_summary/run.R",
+   "repository": "https://github.com/kyuhank/cpue-workflow-mse",
+   "sha256": "09719a18af53a22a4fce05e5f6d833e6adeedaa1dd2d4461b76e8cd7861627bc"
+  },
+  "settings": {},
+  "inputs": {
+   "mse_buffered": {
+    "run_id": "Run 20 (round 1)",
+    "checksum": "cc9ccdd10a559c4fdc8cbda6032ea5780f65cb55db368185a52996d5fd49d1e0"
+   },
+   "mse_constant": {
+    "run_id": "Run 18 (round 1)",
+    "checksum": "1ddf4eaa59822e75cef8b91f6f35bc82786b403591a396cd7824517171d8f813"
+   },
+   "mse_index": {
+    "run_id": "Run 19 (round 1)",
+    "checksum": "a847fbe143bd77e34fee71eecd3e37f9d40e0bd660cd963bc5ddbc53f831777f"
+   }
+  },
+  "output_sha256": "c2f3e209e457890e3f17f8c854e2f6cadbae55b2e3261f9dc6dc2ac92f90f676"
+ },
+ "prepare_a": {
+  "run_id": "Run 07 (round 1)",
+  "source": {
+   "commit": "43556644cc27e2cfcc146aa7df809a04acc0cb91",
+   "repository": "https://github.com/kyuhank/cpue-workflow-demo"
+  },
+  "analysis_source": {
+   "commit": "82b206dce4b55ba9ff7e4f941e5e272a8ea77c56",
+   "path": "jobs/prepare_a/run.R",
+   "repository": "https://github.com/kyuhank/cpue-workflow-assessment",
+   "sha256": "2c83b270a73eae3e39fb30bd6bc9a0cefe299c68a00186134b71ba1d6feb0bc9"
+  },
+  "settings": {},
+  "inputs": {
+   "cpue_a": {
+    "run_id": "Run 05 (round 1)",
+    "checksum": "7fda65c3050d87224d40e78015c35f3c85e5cf5ae12e26da7469e65af5775116"
+   },
+   "extract": {
+    "run_id": "Run 04 (round 1)",
+    "checksum": "91d950a377003c6fcf1b33c935b7ea822eb4bcd77397fa0e2edc87dd622ec9fa"
+   }
+  },
+  "output_sha256": "904b5e1f6f00b34defb9c83d7199126a3595a5fa50d189c3599243526e316fdd"
+ },
+ "prepare_b": {
+  "run_id": "Run 08 (round 1)",
+  "source": {
+   "commit": "43556644cc27e2cfcc146aa7df809a04acc0cb91",
+   "repository": "https://github.com/kyuhank/cpue-workflow-demo"
+  },
+  "analysis_source": {
+   "commit": "82b206dce4b55ba9ff7e4f941e5e272a8ea77c56",
+   "path": "jobs/prepare_b/run.R",
+   "repository": "https://github.com/kyuhank/cpue-workflow-assessment",
+   "sha256": "f014a6e0133069991570cd0b5f3458b287652a915b198a50c7a3f247cf1243c4"
+  },
+  "settings": {},
+  "inputs": {
+   "cpue_b": {
+    "run_id": "Run 06 (round 1)",
+    "checksum": "9bc321b420051dd17979fcb379204973ea980b4fc6c7bd2a0e6cf2db1be1b2df"
+   },
+   "extract": {
+    "run_id": "Run 04 (round 1)",
+    "checksum": "91d950a377003c6fcf1b33c935b7ea822eb4bcd77397fa0e2edc87dd622ec9fa"
+   }
+  },
+  "output_sha256": "70b6c1cf6f483581fbc7e2e4c1e6fe326bf656da7ebffe0d7c7a5bd91a06a0ea"
+ },
+ "qc": {
+  "run_id": "Run 02 (round 1)",
+  "source": {
+   "commit": "43556644cc27e2cfcc146aa7df809a04acc0cb91",
+   "repository": "https://github.com/kyuhank/cpue-workflow-demo"
+  },
+  "analysis_source": {
+   "commit": "583a0fc8fcbd5768a068a79716d96964cc9c5069",
+   "path": "jobs/qc/run.R",
+   "repository": "https://github.com/kyuhank/cpue-workflow-cpue",
+   "sha256": "9737e611cdc352101b32c8b7e829e9fedb6842a5a2365da48735ba021a2c71bc"
+  },
+  "settings": {},
+  "inputs": {
+   "submission": {
+    "run_id": "Run 01 (round 1)",
+    "checksum": "c3c2435fa25ec18dbd13e4d89cc7370e0340f5ee9c7314d0dd86d0c2d95a3bf2"
+   }
+  },
+  "output_sha256": "cae5a3dcfb55a930e759bf98edfdcd7058d38deb1bf0505d83438a2099407025"
+ },
+ "submission": {
+  "run_id": "Run 01 (round 1)",
+  "source": {
+   "commit": "43556644cc27e2cfcc146aa7df809a04acc0cb91",
+   "repository": "https://github.com/kyuhank/cpue-workflow-demo"
+  },
+  "analysis_source": {
+   "commit": "583a0fc8fcbd5768a068a79716d96964cc9c5069",
+   "path": "jobs/submission/run.R",
+   "repository": "https://github.com/kyuhank/cpue-workflow-cpue",
+   "sha256": "265e9b83beb85e729b168f3939365bdd28e7b514e2eb90438a09c705491a2472"
+  },
+  "settings": {
+   "last_year": 2021
+  },
+  "inputs": {},
+  "output_sha256": "c3c2435fa25ec18dbd13e4d89cc7370e0340f5ee9c7314d0dd86d0c2d95a3bf2"
+ }
+}

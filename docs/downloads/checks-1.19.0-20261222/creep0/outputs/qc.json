@@ -1,0 +1,1 @@
+{"checks":[{"check":"Positive effort","result":"Pass"},{"check":"Non-negative released catch","result":"Pass"},{"check":"Unique aggregate source-row IDs","result":"Pass"}],"returned":["wcpfc_ll_row_44348"],"rows":639}

@@ -1,0 +1,13 @@
+started: 2026-12-22T00:24:49Z
+cpus: 2
+job_ad_image: DockerImage = "ghcr.io/pacificcommunity/fisheries-workflow@sha256:9dea950a713b87daad728517138bcb664a151f0f5b44a1d5370623734a5bca9d"
+R version 4.6.0 (2026-04-24) -- "Because it was There"
+1.9.37
+make: /usr/bin/make
+archive: 0a7af6b1d8fd2b478e92b705b8bdfb613ed3d32e64632998fc7d5d2971878159
+reproduce_exit: 0
+reproduce_seconds: 70
+finished: 2026-12-22T00:25:59Z
+mse_report activity Saving the results and the run record. 
+mse_report complete MSE report complete.  
+22 numerical outputs agree (relative 1e-8; absolute 1e-9; recorded diagnostic exceptions).

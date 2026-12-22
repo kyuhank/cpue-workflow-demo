@@ -1,0 +1,9 @@
+--- a/jobs/cpue_b/run.R
++++ b/jobs/cpue_b/run.R
+@@ -2,5 +2,5 @@
+ # synthetic fixtures retain year only.
+ calculate <- function(context) {
+   cpue(context$parents$extract$sets, vessel_effect = FALSE, stratum_effect = FALSE,
+-       effort_creep = 0.01)
++       effort_creep = 0)
+ }

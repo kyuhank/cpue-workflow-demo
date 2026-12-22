@@ -80,6 +80,10 @@ falls from about 0.10 to about 0.02. Over all 160 trials, median final B/K
 becomes 0.155, 0.424 and 0.528 for the three rules, and the share of trials
 below B/K = 0.2 under constant catch falls from 76.9% to 57.5%.
 
+The case was run again from patch files on 22 December 2026, with the same
+results; the patches, the script, every job's `output.json` and a summary are
+in `creep0/` (see its README).
+
 ## Supplement Figure S1
 
 Recaptured from the 1.19.0 saved example, served locally, with
@@ -98,3 +102,12 @@ of each report rather than exact sentences.
 follow the rule (at least 500,000 hooks in every year from 2000) for data to
 2021, 2022." The check applies the rule to the public source and compares the
 result with the list in `workflow/extract-public.sql`.
+
+## Evidence files
+
+- `live/`: for each live case, the request (`*-case.json`) and the check's
+  summary (`*-report.json`), with the GitHub Actions run number.
+- `htcondor/`: the batch job script and, for each of the two sites, the job
+  information and the last line of `make reproduce` from the 1.19.0 archive in
+  process mode. Machine names are removed.
+- `creep0/`: the check case without effort creep.

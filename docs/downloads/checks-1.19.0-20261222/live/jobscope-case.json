@@ -1,0 +1,1 @@
+{"body":{"handover":"connected","scope":"job","settings":{"growth_rate_2":0.3,"last_year":2021,"min_hooks_a":0,"mse":true,"mse_buffer":0.8},"start":"cpue_a"},"boundaries":[],"connect":false,"name":"jobscope","retained":[],"run":["submission","qc","database","extract","cpue_a"]}
