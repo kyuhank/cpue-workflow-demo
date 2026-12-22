@@ -27,7 +27,9 @@ live_request <- function(gate, path, body = NULL, reader = TRUE) {
     headers$Authorization <- paste("Bearer", gate$session$token)
   }
   payload <- if (is.null(body)) NULL else charToRaw(json_encode(body))
-  for (attempt in seq_len(if (is.null(body)) 3L else 1L)) {
+  # Reads are retried for about 30 s, which covers a brief outage of the hosted service.
+  attempts <- if (is.null(body)) 6L else 1L
+  for (attempt in seq_len(attempts)) {
     timeout <- min(30, live_remaining(gate))
     response <- tryCatch(gate$http(paste0(gate$api, path), headers, payload, timeout = timeout), error = function(error) {
       if (!is.null(body)) live_unknown("POST connection interrupted; do not repeat this write")
@@ -39,7 +41,7 @@ live_request <- function(gate, path, body = NULL, reader = TRUE) {
     }
     if (!is.null(body)) live_unknown("POST response is uncertain; do not repeat this write")
     transient <- is.na(code) || code %in% c(0L, 408L, 429L, 500L, 502L, 503L, 504L) || (code >= 200L && code < 300L)
-    if (!isTRUE(transient) || attempt == 3L) stop("Hosted GET failed (HTTP ", code, ")", call. = FALSE)
+    if (!isTRUE(transient) || attempt == attempts) stop("Hosted GET failed (HTTP ", code, ")", call. = FALSE)
     gate$sleep(min(2^(attempt - 1L), live_remaining(gate)))
   }
 }

@@ -20,6 +20,17 @@ export function observationUpdate(run: any, remote: any) {
   return update;
 }
 
+// Reading a run's state must not depend on GitHub answering: the runner saves
+// its own progress, and the GitHub observation only refreshes a queued or
+// running status. When GitHub fails or is rate limited, keep the saved run.
+export async function observeOrKeep<T>(run: T, observe: (run: T) => Promise<T>): Promise<T> {
+  try {
+    return await observe(run);
+  } catch {
+    return run;
+  }
+}
+
 export const base64url = (data: Uint8Array) =>
   btoa(String.fromCharCode(...data))
     .replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");

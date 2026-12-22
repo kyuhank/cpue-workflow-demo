@@ -1,4 +1,4 @@
-import { observationUpdate } from "./github.ts";
+import { observationUpdate, observeOrKeep } from "./github.ts";
 import { publishedBundle } from "./publication.ts";
 
 const session = "00000000-0000-4000-8000-000000000001";
@@ -247,4 +247,14 @@ Deno.test("observationUpdate is pure and an empty cached delta preserves newer r
     ...original,
     status: "handover",
   }, "An empty cached observation overwrote newer database progress");
+});
+
+Deno.test("a failed GitHub observation keeps the saved run", async () => {
+  const saved = { id: "r", status: "running" };
+  for (const failure of [Error("HTTP 403"), Error("HTTP 503"), new TypeError("network")]) {
+    const kept = await observeOrKeep(saved, () => Promise.reject(failure));
+    equal(kept, saved, "saved run returned after " + failure.message);
+  }
+  const updated = await observeOrKeep(saved, (run) => Promise.resolve({ ...run, status: "completed" }));
+  equal(updated.status, "completed", "a successful observation still updates the run");
 });

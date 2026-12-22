@@ -1,6 +1,7 @@
 import {
   createGitHub,
   observationUpdate,
+  observeOrKeep,
   OWNER_ID,
   REPOSITORY as REPO,
   REPOSITORY_ID,
@@ -306,7 +307,7 @@ export async function handle(request: Request) {
       );
       let run = rows[0] || null;
       if (run && ["queued", "running", "handover"].includes(run.status)) {
-        run = await observeRun(run);
+        run = await observeOrKeep(run, observeRun);
       }
       const after = Number(u.searchParams.get("after") || 0);
       if (!Number.isSafeInteger(after) || after < 0) {
