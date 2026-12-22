@@ -7,6 +7,7 @@ hold across all of them.
 | File | Purpose |
 | --- | --- |
 | `grid.py` | writes `grid.json`: settings, the one change made at each point, and the point that change leads to |
+| `run-lanes.sh` | runs the points of one batch job in two lanes side by side |
 | `run-points.sh` | runs points inside the pinned image (process mode, one worker): full run, the change rerun from the last job, record check, tamper test |
 | `check_records.py` | the standalone record check: every output against its run record, every input against its producer |
 | `tamper.py` | flips one byte of one recorded output and checks that the record check names that file |

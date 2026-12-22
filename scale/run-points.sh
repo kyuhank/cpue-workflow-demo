@@ -3,7 +3,7 @@
 # For each point: a full workflow run with one worker, then the point's one setting
 # change rerun from the last job (the planner decides what reruns), then the record
 # check on both folders and a one-byte tamper test. Heavy folders are summarised
-# and removed; results go to out/<point>/.
+# and removed; results go to $SCALE_OUT/<point>/ (default out/), packed in $SCALE_OUT.tar.gz.
 #
 #   sh workflow/scale/run-points.sh p00000 p00001 ...   (from the folder holding workflow/)
 set -u
@@ -12,11 +12,12 @@ scale="$here/workflow/scale"
 export PAPER_RUNTIME=process
 export PAPER_RUNTIME_DECLARED_IMAGE="${DECLARED_IMAGE:?}"
 [ -d "$here/hostlib" ] && export R_LIBS_USER="$here/hostlib"
-mkdir -p out
-{ echo "host_cpus: $(nproc)"; echo "started: $(date -u +%Y-%m-%dT%H:%M:%SZ)"; } > out/job-info.txt
+out_root="$here/${SCALE_OUT:-out}"
+mkdir -p "$out_root"
+{ echo "host_cpus: $(nproc)"; echo "started: $(date -u +%Y-%m-%dT%H:%M:%SZ)"; } > "$out_root/job-info.txt"
 failed=0
 for point in "$@"; do
-  o="$here/out/$point"; w="$here/work/$point"
+  o="$out_root/$point"; w="$here/work/$point"
   mkdir -p "$o" "$w"
   python3 - "$scale/grid.json" "$point" "$o" <<'PY'
 import json, sys
@@ -50,9 +51,9 @@ PY
   rm -f "$o/fresh-run.log" "$o/changed-run.log"
   grep -q "_exit: [^0]" "$o/times.txt" && failed=$((failed + 1))
   rm -rf "$w"
-  echo "$point done $(date -u +%H:%M:%S)" >> out/job-info.txt
+  echo "$point done $(date -u +%H:%M:%S)" >> "$out_root/job-info.txt"
 done
-echo "finished: $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> out/job-info.txt
-echo "points_failed: $failed" >> out/job-info.txt
-tar czf result.tar.gz out
+echo "finished: $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$out_root/job-info.txt"
+echo "points_failed: $failed" >> "$out_root/job-info.txt"
+tar czf "$out_root.tar.gz" -C "$here" "${SCALE_OUT:-out}"
 [ "$failed" -eq 0 ]

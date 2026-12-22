@@ -3,7 +3,7 @@
 Expectations come from the grid, workflow/jobs.json and the table below of which
 job records which setting; none comes from the coordinator's own plan.
 
-    python3 scale/check-grid.py RESULTS > grid-check.json   (RESULTS holds */out/<point>/)
+    python3 scale/check-grid.py RESULTS > grid-check.json   (RESULTS holds */out*/<point>/)
 """
 from collections import defaultdict
 import json
@@ -66,7 +66,7 @@ def main(results):
     grid = load(ROOT / "scale/grid.json")
     parents, children = graph()
     keys = set(parents)
-    found = {d.name: d for d in results.glob("*/out/*") if (d / "times.txt").is_file()}
+    found = {d.name: d for d in results.glob("*/out*/*") if (d / "times.txt").is_file()}
     report = {"points": len(grid["points"]), "points_found": len(found), "problems": [], "reruns": defaultdict(list),
               "tamper_files": set(), "distinct_outputs": {}}
     fresh = {}
@@ -126,7 +126,7 @@ def main(results):
         timing.append({"wall": wall, "inside_jobs": inside, "outside_per_job": (wall - inside) / len(keys),
                        "changed_wall": int(point["_times"]["changed_ms"]) / 1000})
     stamps = []
-    for info in results.glob("*/out/job-info.txt"):
+    for info in results.glob("*/out*/job-info.txt"):
         lines = dict(line.split(": ", 1) for line in info.read_text().split("\n") if ": " in line)
         if "started" in lines and "finished" in lines:
             stamps += [datetime.fromisoformat(lines["started"].replace("Z", "+00:00")),
