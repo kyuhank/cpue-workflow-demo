@@ -3,12 +3,12 @@
 ## Unreleased
 
 - Job reports read more like an analyst's notes (analysis repositories cpue
-  1758028, assessment ccba502, mse fddceaa). CPUE notes give the lowest year
+  bc96c27, assessment 1075218, mse 28b7bdd). CPUE notes give the lowest year
   and the last year's change, iterations and residual degrees of freedom.
   Assessment notes give B/K at the start of the next year, harvest rate over
   r/2, the log-index sum of squares, catch against MSY and a runs test of the
   residuals; the comparison says when the fit cannot tell the two r values apart. MSE tables are split by growth
-  scenario, use AAV and show trial counts. Data notes name the extracted
+  scenario, use AAV and give trial counts beside percentages. Data notes name the extracted
   strata and the number of strata fished per year. Plumbing lines and repeated
   caveats removed. Only report text changed: all 22 `output.json` files are
   byte-identical to 1.20.0.

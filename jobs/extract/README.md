@@ -18,7 +18,7 @@ To run this job, and any jobs it needs, from the repository root:
 make job JOB=extract
 ```
 
-The code is in [run.R](https://github.com/kyuhank/cpue-workflow-cpue/blob/1758028d6458d301d703b16ede750f30dafddcbe/jobs/extract/run.R). It takes the `context` passed by the coordinator and uses
+The code is in [run.R](https://github.com/kyuhank/cpue-workflow-cpue/blob/bc96c27d84f7526f40abd096c97a5351dc6ee29e/jobs/extract/run.R). It takes the `context` passed by the coordinator and uses
 the repository's shared libraries, so a copied `run.R` does not run on its own.
 See the [job guide](../README.md) for output options.
 
@@ -26,7 +26,7 @@ See the [job guide](../README.md) for output options.
 | --- | --- |
 | `runs/extract/output.json` | result values |
 | `runs/extract/report.pdf` | report (Quarto PDF) |
-| `runs/extract/report.html` | result page, made by the [renderer](https://github.com/kyuhank/cpue-workflow-cpue/blob/1758028d6458d301d703b16ede750f30dafddcbe/R/render.R) |
+| `runs/extract/report.html` | result page, made by the [renderer](https://github.com/kyuhank/cpue-workflow-cpue/blob/bc96c27d84f7526f40abd096c97a5351dc6ee29e/R/render.R) |
 | `runs/extract/record.json` | run record: inputs and the jobs that made them, settings, code and software |
 
 **Used by:** [CPUE analysis A (`cpue_a`)](../cpue_a/README.md), [CPUE analysis B (`cpue_b`)](../cpue_b/README.md), [Prepare inputs A (`prepare_a`)](../prepare_a/README.md), [Prepare inputs B (`prepare_b`)](../prepare_b/README.md).

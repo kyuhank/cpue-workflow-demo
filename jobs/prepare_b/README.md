@@ -16,7 +16,7 @@ To run this job, and any jobs it needs, from the repository root:
 make job JOB=prepare_b
 ```
 
-The code is in [run.R](https://github.com/kyuhank/cpue-workflow-assessment/blob/ccba502a7851f101e8659bedc7d7295c39fdf8c1/jobs/prepare_b/run.R). It takes the `context` passed by the coordinator and uses
+The code is in [run.R](https://github.com/kyuhank/cpue-workflow-assessment/blob/1075218749c73a937adf3fb1acb4f5ec31d2ed5f/jobs/prepare_b/run.R). It takes the `context` passed by the coordinator and uses
 the repository's shared libraries, so a copied `run.R` does not run on its own.
 See the [job guide](../README.md) for output options.
 
@@ -24,7 +24,7 @@ See the [job guide](../README.md) for output options.
 | --- | --- |
 | `runs/prepare_b/output.json` | result values |
 | `runs/prepare_b/report.pdf` | report (Quarto PDF) |
-| `runs/prepare_b/report.html` | result page, made by the [renderer](https://github.com/kyuhank/cpue-workflow-assessment/blob/ccba502a7851f101e8659bedc7d7295c39fdf8c1/R/render.R) |
+| `runs/prepare_b/report.html` | result page, made by the [renderer](https://github.com/kyuhank/cpue-workflow-assessment/blob/1075218749c73a937adf3fb1acb4f5ec31d2ed5f/R/render.R) |
 | `runs/prepare_b/record.json` | run record: inputs and the jobs that made them, settings, code and software |
 
 **Used by:** [Assessment B1 (`assessment_b1`)](../assessment_b1/README.md), [Assessment B2 (`assessment_b2`)](../assessment_b2/README.md).

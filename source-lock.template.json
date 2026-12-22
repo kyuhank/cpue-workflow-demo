@@ -3,7 +3,7 @@
   "repositories": {
     "cpue": {
       "repository": "https://github.com/kyuhank/cpue-workflow-cpue",
-      "commit": "1758028d6458d301d703b16ede750f30dafddcbe",
+      "commit": "bc96c27d84f7526f40abd096c97a5351dc6ee29e",
       "checkout": "components/cpue",
       "jobs": [
         "submission",
@@ -18,7 +18,7 @@
     },
     "assessment": {
       "repository": "https://github.com/kyuhank/cpue-workflow-assessment",
-      "commit": "ccba502a7851f101e8659bedc7d7295c39fdf8c1",
+      "commit": "1075218749c73a937adf3fb1acb4f5ec31d2ed5f",
       "checkout": "components/assessment",
       "jobs": [
         "prepare_a",
@@ -33,7 +33,7 @@
     },
     "mse": {
       "repository": "https://github.com/kyuhank/cpue-workflow-mse",
-      "commit": "fddceaa2220ead85bd6a9a56478dc418612d7b59",
+      "commit": "28b7bdd062cb2f51ec529ddeca9c3a78a9c766c4",
       "checkout": "components/mse",
       "jobs": [
         "mse_prepare",
