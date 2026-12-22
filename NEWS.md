@@ -1,5 +1,15 @@
 # cpue-workflow-demo NEWS
 
+## Unreleased
+
+- Code layout: R lines wrapped at 120 characters in the coordinator and the
+  analysis repositories; folder map in README; `scripts/README.md` lists every
+  script. Unused files removed (`diagnostics/`, two one-off page scripts).
+- Analysis repositories (cpue 14e9cda, assessment 915bdb0, mse 09818e3): shorter
+  READMEs and job guides, `make test`, and the job runner loads the R files that
+  `SOURCE.json` declares. No calculation code changed: all 22 `output.json`
+  files are byte-identical to the 1.19.0 saved example.
+
 ## 1.19.0 (2026-12-22)
 
 - Reports: statements corrected and computed from the saved results (the
