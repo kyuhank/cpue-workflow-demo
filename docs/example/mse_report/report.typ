@@ -352,7 +352,6 @@
   inset: 6pt,
   stroke: none
 )
-#set page(background: image("report-watermark.svg", width: 100%, height: 100%), header: align(right, text(size: 7pt, weight: "bold", tracking: 0.8pt, fill: rgb("#a6442e"), "DEMONSTRATION – NOT FOR MANAGEMENT USE")))
 #set text(fill: rgb("#243649"), hyphenate: false)
 #set par(leading: 0.62em, justify: false)
 #show link: set text(fill: rgb("#17688a"))
@@ -377,70 +376,60 @@
   doc,
 )
 
+#set document(title: "Management trials of three harvest control rules", author: "MSE analyst")
+#set page(header: align(right, text(size: 7pt, fill: rgb("#7a8794"), "Teaching example with public data; not management advice")))
+#set par(justify: false)
 #show heading: it => block(above: 10pt, below: 5pt, text(size: 10.5pt, weight: "bold", fill: rgb("#1f3a5f"), it.body))
-#align(center)[#text(size: 7.5pt, weight: "bold", tracking: 1.2pt, fill: rgb("#1f3a5f"), "STAGE REPORT · MSE TEAM TO MANAGERS")]
+#text(size: 16pt, weight: "bold", "Management trials of three harvest control rules")
+\ #text(size: 10pt, fill: rgb("#5d6b78"), "Report for discussion of the method")
 #v(2pt)
-#align(center)[#text(size: 17pt, weight: "bold", "Management trials of three harvest rules")]
-#align(center)[#text(size: 10pt, fill: rgb("#5d6b78"), "A short report for managers, for discussion")]
-#v(4pt)
-#line(length: 100%, stroke: 1.5pt + rgb("#1f3a5f"))
+#line(length: 100%, stroke: 1.2pt + rgb("#1f3a5f"))
 #v(-4pt)
-#grid(columns: (1fr, 1fr, 1fr, 1fr), column-gutter: 8pt, [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Prepared by") \ #text(size: 9pt, "MSE analyst")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Job") \ #text(size: 9pt, "MSE report")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Run") \ #text(size: 9pt, "Run 22 (round 1)")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Date") \ #text(size: 9pt, "15 December 2026")])
+#grid(columns: (1fr, 1fr, 1fr, 1fr), column-gutter: 8pt, [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Prepared by") \ #text(size: 9pt, "MSE analyst")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Job") \ #text(size: 9pt, "MSE report")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Run") \ #text(size: 9pt, "Run 22 (round 1)")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Date") \ #text(size: 9pt, "22 December 2026")])
 #v(-4pt)
 #line(length: 100%, stroke: 0.5pt + rgb("#1f3a5f"))
 #v(4pt)
-#block(width: 100%, breakable: false, inset: (x: 10pt, y: 8pt), radius: 2pt, below: 10pt, fill: rgb("#eef2f7"))[#text(weight: "bold", "Key results")
-+ #text("Three harvest rules were tested on the same 160 simulated futures of 15 years.")
-+ #text("Constant catch gives the most catch (mean 60,500 t a year) but leaves the stock lowest (final B/K 0.07). Buffered rule leaves the stock highest (final B/K 0.49) for 11% less catch. Constant catch also has the steadiest catches, but in 77% of trials B/K falls below 0.2 at least once.")
-+ #text("The trials show the trade-off between catch and stock status; they are not advice.")
-]
+= Summary
+<summary>
++ The reference catch (73,600 t) is above MSY in all four cases. Held constant, it leaves median B/K at 0.07 in 2036, and B/K falls below the trial limit, B/K = 0.2, at least once in 77% of trials. The harvest-rate cap reduces the catch in 113 of 160 trials, and median catch is 28,400 t in 2036.
++ The index rule and the buffered rule end with median B/K of 0.36 and 0.49, for 4% and 11% less mean catch than constant catch; median catch in 2036 is 53,900 t and 58,900 t.
++ The buffered rule does not give steadier catches than the index rule (change 7.5% against 7.2%): when the index crosses a step, its catch moves by up to 15% a year. Its buffer lowers the catch level, not its variability.
+
 = 1 Trials
 <trials>
-Each rule starts from the four fitted assessment cases, under two growth scenarios. All rules use the same saved errors and cases, so differences come from the rules alone. Each year's catch is capped at 40% of starting biomass. No assessment is refitted during the trials.
+Each rule is tested on the four fitted assessment cases under two growth scenarios: r as estimated, or r reduced by 30% in 2022--2027. Each combination has 20 replicates, giving 160 trials over 2022--2036. All rules use the same saved errors, so differences come from the rules alone. The reference catch, 73,600 t, is the mean catch of 2019--2021; it is above MSY in all four cases (MSY 58,700--66,800 t), so biomass is expected to decline under a constant catch at this level. Each year's catch is capped at 40% of the biomass at the start of that year. No assessment is refitted during the trials.
 
-= 2 Harvest rules
-<harvest-rules>
-Constant catch keeps the catch at the reference catch (73,600 t) every year, whatever the index does. Index rule scales the reference catch by the mean observed index over the last three years divided by its reference level, up to 2 times the reference catch. Buffered rule multiplies the reference catch by 0.5, 1 and 1.25 when the index ratio is below 0.8, between 0.8 and 1.1, or above 1.1; it then takes 80% of that target and limits changes in advised catch to 15% a year.
+= 2 Harvest control rules
+<harvest-control-rules>
+Constant catch sets the catch at the reference catch (73,600 t) every year, whatever the index does. The index rule scales the reference catch by the mean observed index over the last three years divided by its 2019--2021 mean (the reference level), up to twice the reference catch. The buffered rule multiplies the reference catch by 0.5, 1 and 1.25 when the index ratio is below 0.8, between 0.8 and 1.1, or above 1.1; it then takes 80% of that target and limits changes in advised catch to 15% a year.
 
 = 3 Results
 <results>
-#box(image("report_files/figure-typst/unnamed-chunk-1-1.svg"))Lines are medians across trials; the dotted line is the limit, B/K = 0.2.
+#box(image("report_files/figure-typst/unnamed-chunk-1-1.svg"))
 
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Figure 1. Medians across 160 trials. Dotted line: the trial limit, B/K = 0.2."))
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Table 1. Catch and stock status under each rule."))
 #table(
-  columns: (18.29%, 20.73%, 15.85%, 13.41%, 19.51%, 12.2%),
+  columns: (18.52%, 18.52%, 20.99%, 13.58%, 17.28%, 11.11%),
   align: (left,right,right,right,right,right,),
-  table.header([Rule], [Mean catch (t/y)], [Median (t/y)], [Change (%)], [Above limit (%)], [Final B/K],),
+  table.header([Rule], [Mean catch (t)], [Median catch (t)], [Change (%)], [Below 0.2 (%)], [B/K 2036],),
   table.hline(),
-  [Constant catch], [60,500], [62,100], [4.56], [23], [0.074],
-  [Index rule], [58,000], [58,600], [7.23], [93], [0.359],
-  [Buffered rule], [53,800], [56,000], [7.50], [100], [0.487],
+  [Constant catch], [60,500], [62,100], [4.6], [77], [0.07],
+  [Index rule], [58,000], [58,600], [7.2], [7], [0.36],
+  [Buffered rule], [53,800], [56,000], [7.5], [0], [0.49],
 )
-#emph[Reading the table:] mean and median catch are per year, across trials. Change is the total year-to-year change in catch as a percentage of total catch, a measure of catch variability. Above limit is the share of trials in which B/K never fell below the limit reference point of 0.2. Final B/K is the median in the last trial year.
-
-= Checks
-<checks>
-The calculation finished without errors.
-
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Catch: mean annual catch of each trial, then the mean or median across trials. Change: sum of absolute year-to-year catch changes, from the reference catch on, as % of total catch (mean across trials). Below 0.2: % of trials with B/K below 0.2 (the trial limit) in at least one year. B/K 2036: median at the end of 2036."))
 = 4 Limitations
 <limitations>
-The trials use a simple teaching model with made-up error levels. The four cases are not weighted by how likely they are, and the trial fractions are not calibrated management risks.
+The trials use a simple model with assumed error levels (growth CV 20%, index CV 15%). The four cases are not weighted by how likely they are, so the trial percentages are not calibrated risks. The results differ from the 2024 South Pacific albacore assessment (Teears et al.~2024, WCPFC-SC20-2024/SA-WP-02) and say nothing about the status of the stock.
 
-= 5 Handover
-<handover>
-#block(width: 100%, breakable: false, inset: (x: 10pt, y: 8pt), radius: 2pt, below: 10pt, stroke: 1pt + rgb("#1f3a5f"))[#text(weight: "bold", "Handover")
-- #text("These results are for discussing how harvest rules can be compared.")
-- #text("Checksums of every input and output are in the run record.")
-- #text("Demonstration only: not for management use.")
-]
-Data: public aggregated WCPFC/SPC statistics; see the record below for sources.
-
-#emph[Inputs:] MSE results summary (MSE analyst, Run 21 (round 1)).
+#emph[Inputs:] Compare MSE results (MSE analyst, Run 21, round 1).
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-mse/commit/c4e21b4e51358b1bfa717d8b218f26c8c0fcffce")[Code c4e21b4e] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/2a2a0b45f05ca56bd045dc38cecdbe6fb4570902")[Workflow 2a2a0b45] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-mse/commit/7ac83a3124e3120e465692ef565e9c957c51da84")[Code 7ac83a31] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/f25ba871f10fb7ebaf7a56d3021f674f07a8f5e1")[Workflow f25ba871] · Image 9dea950a713b.
 
-Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[Source 1] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[Source 2].
+Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[WCPFC\_L\_PUBLIC\_BY\_YY\_QTR\_FLAG.zip] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[YB\_WCPFC\_2026-02-25.zip].
 
 ]
 

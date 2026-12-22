@@ -352,7 +352,6 @@
   inset: 6pt,
   stroke: none
 )
-#set page(background: image("report-watermark.svg", width: 100%, height: 100%), header: align(right, text(size: 7pt, weight: "bold", tracking: 0.8pt, fill: rgb("#a6442e"), "DEMONSTRATION – NOT FOR MANAGEMENT USE")))
 #set text(fill: rgb("#243649"), hyphenate: false)
 #set par(leading: 0.62em, justify: false)
 #show link: set text(fill: rgb("#17688a"))
@@ -377,44 +376,43 @@
   doc,
 )
 
+#set document(title: "Compare MSE results", author: "MSE analyst")
+#set page(header: align(right, text(size: 7pt, fill: rgb("#7a8794"), "Teaching example with public data; not management advice")))
+#set par(justify: false)
 #show heading: it => block(above: 10pt, below: 5pt, text(size: 10.5pt, weight: "bold", fill: rgb("#6b4f8a"), it.body))
-#block(width: 100%, below: 12pt, inset: (x: 10pt, y: 8pt), radius: 3pt, fill: rgb("#f3f0f7"))[#text(size: 7.5pt, weight: "bold", tracking: 0.9pt, fill: rgb("#6b4f8a"), "COMPARISON NOTE") \ #text(size: 15pt, weight: "bold", "MSE results summary") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "MSE analyst · Run 21 (round 1) · Trial years 2022–2036")]
+#block(width: 100%, below: 12pt, inset: (x: 10pt, y: 8pt), radius: 3pt, fill: rgb("#f3f0f7"))[#text(size: 8pt, weight: "bold", fill: rgb("#6b4f8a"), "Comparison note") \ #text(size: 15pt, weight: "bold", "Compare MSE results") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "MSE analyst · Run 21 (round 1) · Trial years 2022–2036")]
 = Purpose
 <purpose>
-Compare the three harvest rules on the same simulated futures.
+Compare the three harvest control rules on the same simulated futures.
 
 = Results
 <results>
-#box(image("report_files/figure-typst/unnamed-chunk-1-1.svg"))Lines are medians across trials. The dotted line is the limit, B/K = 0.2.
+#box(image("report_files/figure-typst/unnamed-chunk-1-1.svg"))
 
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Medians across 160 trials. Dotted line: the trial limit, B/K = 0.2."))
 #table(
-  columns: (18.29%, 20.73%, 15.85%, 13.41%, 19.51%, 12.2%),
+  columns: (18.52%, 18.52%, 20.99%, 13.58%, 17.28%, 11.11%),
   align: (left,right,right,right,right,right,),
-  table.header([Rule], [Mean catch (t/y)], [Median (t/y)], [Change (%)], [Above limit (%)], [Final B/K],),
+  table.header([Rule], [Mean catch (t)], [Median catch (t)], [Change (%)], [Below 0.2 (%)], [B/K 2036],),
   table.hline(),
-  [Constant catch], [60,500], [62,100], [4.56], [23], [0.074],
-  [Index rule], [58,000], [58,600], [7.23], [93], [0.359],
-  [Buffered rule], [53,800], [56,000], [7.50], [100], [0.487],
+  [Constant catch], [60,500], [62,100], [4.6], [77], [0.07],
+  [Index rule], [58,000], [58,600], [7.2], [7], [0.36],
+  [Buffered rule], [53,800], [56,000], [7.5], [0], [0.49],
 )
-Constant catch gives the most catch (mean 60,500 t a year) but leaves the stock lowest (final B/K 0.07). Buffered rule leaves the stock highest (final B/K 0.49) for 11% less catch. Constant catch also has the steadiest catches, but in 77% of trials B/K falls below 0.2 at least once.
-
-#emph[Reading the table:] mean and median catch are per year, across trials. Change is the total year-to-year change in catch as a percentage of total catch, a measure of catch variability. Above limit is the share of trials in which B/K never fell below the limit reference point of 0.2. Final B/K is the median in the last trial year.
-
-= Checks
-<checks>
-The calculation finished without errors.
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Catch: mean annual catch of each trial, then the mean or median across trials. Change: sum of absolute year-to-year catch changes, from the reference catch on, as % of total catch (mean across trials). Below 0.2: % of trials with B/K below 0.2 (the trial limit) in at least one year. B/K 2036: median at the end of 2036."))
+The reference catch (73,600 t) is above MSY in all four cases. Held constant, it leaves median B/K at 0.07 in 2036, and B/K falls below the trial limit, B/K = 0.2, at least once in 77% of trials. The harvest-rate cap reduces the catch in 113 of 160 trials, and median catch is 28,400 t in 2036. The index rule and the buffered rule end with median B/K of 0.36 and 0.49, for 4% and 11% less mean catch than constant catch; median catch in 2036 is 53,900 t and 58,900 t. The buffered rule does not give steadier catches than the index rule (change 7.5% against 7.2%): when the index crosses a step, its catch moves by up to 15% a year. Its buffer lowers the catch level, not its variability.
 
 = Next step
 <next-step>
 The MSE report sets out these results for discussion.
 
-#emph[Inputs:] Buffered rule (MSE analyst, Run 20 (round 1)); Constant catch (MSE analyst, Run 18 (round 1)); Index rule (MSE analyst, Run 19 (round 1)).
+#emph[Inputs:] Buffered rule (MSE analyst, Run 20, round 1); Constant catch (MSE analyst, Run 18, round 1); Index rule (MSE analyst, Run 19, round 1).
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-mse/commit/c4e21b4e51358b1bfa717d8b218f26c8c0fcffce")[Code c4e21b4e] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/2a2a0b45f05ca56bd045dc38cecdbe6fb4570902")[Workflow 2a2a0b45] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-mse/commit/7ac83a3124e3120e465692ef565e9c957c51da84")[Code 7ac83a31] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/f25ba871f10fb7ebaf7a56d3021f674f07a8f5e1")[Workflow f25ba871] · Image 9dea950a713b.
 
-Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[Source 1] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[Source 2].
+Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[WCPFC\_L\_PUBLIC\_BY\_YY\_QTR\_FLAG.zip] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[YB\_WCPFC\_2026-02-25.zip].
 
 ]
 

@@ -352,7 +352,6 @@
   inset: 6pt,
   stroke: none
 )
-#set page(background: image("report-watermark.svg", width: 100%, height: 100%), header: align(right, text(size: 7pt, weight: "bold", tracking: 0.8pt, fill: rgb("#a6442e"), "DEMONSTRATION – NOT FOR MANAGEMENT USE")))
 #set text(fill: rgb("#243649"), hyphenate: false)
 #set par(leading: 0.62em, justify: false)
 #show link: set text(fill: rgb("#17688a"))
@@ -377,30 +376,31 @@
   doc,
 )
 
+#set document(title: "Albacore longline CPUE indices, 2000–2021", author: "CPUE analyst")
+#set page(header: align(right, text(size: 7pt, fill: rgb("#7a8794"), "Teaching example with public data; not management advice")))
+#set par(justify: false)
 #show heading: it => block(above: 10pt, below: 5pt, text(size: 10.5pt, weight: "bold", fill: rgb("#1f3a5f"), it.body))
-#align(center)[#text(size: 7.5pt, weight: "bold", tracking: 1.2pt, fill: rgb("#1f3a5f"), "STAGE REPORT · CPUE TEAM TO ASSESSMENT TEAM")]
+#text(size: 16pt, weight: "bold", "Albacore longline CPUE indices, 2000–2021")
+\ #text(size: 10pt, fill: rgb("#5d6b78"), "Report to the assessment team")
 #v(2pt)
-#align(center)[#text(size: 17pt, weight: "bold", "Albacore longline CPUE indices, 2000–2021")]
-#align(center)[#text(size: 10pt, fill: rgb("#5d6b78"), "A short report for the assessment team")]
-#v(4pt)
-#line(length: 100%, stroke: 1.5pt + rgb("#1f3a5f"))
+#line(length: 100%, stroke: 1.2pt + rgb("#1f3a5f"))
 #v(-4pt)
-#grid(columns: (1fr, 1fr, 1fr, 1fr, 1fr), column-gutter: 8pt, [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Prepared by") \ #text(size: 9pt, "CPUE analyst")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Job") \ #text(size: 9pt, "CPUE report")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Run") \ #text(size: 9pt, "Run 14 (round 1)")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Data") \ #text(size: 9pt, "2000–2021")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Date") \ #text(size: 9pt, "15 December 2026")])
+#grid(columns: (1fr, 1fr, 1fr, 1fr, 1fr), column-gutter: 8pt, [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Prepared by") \ #text(size: 9pt, "CPUE analyst")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Job") \ #text(size: 9pt, "CPUE report")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Run") \ #text(size: 9pt, "Run 14 (round 1)")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Data") \ #text(size: 9pt, "2000–2021")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Date") \ #text(size: 9pt, "22 December 2026")])
 #v(-4pt)
 #line(length: 100%, stroke: 0.5pt + rgb("#1f3a5f"))
 #v(4pt)
-#block(width: 100%, breakable: false, inset: (x: 10pt, y: 8pt), radius: 2pt, below: 10pt, fill: rgb("#eef2f7"))[#text(weight: "bold", "Key results")
-+ #text("Two standardised CPUE indices (A and B) were estimated from 132 aggregated longline records.")
-+ #text("Both indices equal 1 in their first year. In 2021 index A is 0.56 and index B is 0.50. The largest difference in any year is 0.08 (2018). Most of the gap comes from the 1% a year effort creep assumed for index B.")
-+ #text("Both models converged and passed the numerical checks.")
-]
+= Summary
+<summary>
++ Two standardised CPUE indices (A and B) were estimated from 132 aggregated longline records. Both indices fall from 1 in 2000 to 0.56 (index A) and 0.50 (index B) in 2021. The largest difference in any year is 0.08 (2018).
++ Without the assumed creep, index B would be 0.61 in 2021 (index A: 0.56); the creep lowers it by 19% by 2021. The mean absolute difference between the indices is 0.05 with the creep and 0.03 without it. The remaining difference comes from fitting quarter rather than cell--quarter stratum effects.
+
 = 1 Data
 <data>
 Public aggregated longline records: Fiji fleet; six observed cell--quarter strata, 2000--2021. Catch is the number of albacore caught; effort is the number of hooks set.
 
 = 2 Methods
 <methods>
-Index A: Quasipoisson GLM with year and cell--quarter stratum effects. Index B: Quasipoisson GLM with year and quarter effects. Both use log(hooks) as an offset. The index for each year is the average predicted catch per 1,000 hooks over the six fixed strata, each given equal weight. Nominal CPUE is shown for comparison (nominal = 1,000 × annual fish / annual hooks). The relative index passed to assessment equals 1 in its first year (2000).
+Index A: Quasi-Poisson GLM with year and cell--quarter stratum effects. Index B: Quasi-Poisson GLM with year and quarter effects. Both use log(hooks) as an offset. The index for each year is the average predicted catch per 1,000 hooks over the six fixed strata, each given equal weight. Nominal CPUE is shown for comparison (nominal = 1,000 × annual fish / annual hooks). The relative index passed to assessment equals 1 in its first year (2000).
 
 Index B assumes effort creep of 1% a year: each hook is taken to catch 1% more than a hook set a year earlier. The rate is assumed, not estimated; it makes the index fall about 1% a year faster than it would without creep.
 
@@ -410,41 +410,36 @@ No effort filter was applied.
 <results>
 #box(image("report_files/figure-typst/unnamed-chunk-1-1.svg"))
 
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Figure 1. Standardised index (solid) and nominal CPUE (dashed), each relative to 2000. Index B includes the assumed effort creep; nominal CPUE does not."))
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Table 1. Records used and the final-year relative index for each analysis."))
 #table(
   columns: 5,
   align: (left,right,right,right,right,),
-  table.header([Index], [Records used], [Records dropped], [Dispersion], [Final-year index],),
+  table.header([Index], [Records used], [Records dropped], [Dispersion], [Index 2021],),
   table.hline(),
-  [A], [132], [0], [1,213], [0.563],
-  [B], [132], [0], [3,011], [0.499],
+  [A], [132], [0], [1,213], [0.56],
+  [B], [132], [0], [3,011], [0.50],
 )
-Dispersion (Pearson statistic divided by residual degrees of freedom) is 1,213 and 3,011. Values far above 1 mean much more variation than a Poisson model assumes; the quasipoisson fit allows for this.
-
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Dispersion: Pearson chi-squared divided by the residual degrees of freedom, the quasi-Poisson scale (variance = dispersion × mean)."))
 = Checks
 <checks>
-Both models converged; largest score residual 4.241e-13 (should be near zero); the calculation finished without errors.
+Both models converged; largest absolute score at the estimates 4e-13.
 
 = 4 Limitations
 <limitations>
-The index covers one fleet in a few fixed areas, not the whole stock. The records are aggregated, so vessel effects cannot be estimated. No confidence intervals are given. The effort creep rate for index B is a teaching assumption; the true rate for this fleet is unknown. Data used: Fiji fleet; six observed cell--quarter strata, 2000--2021.
+The index covers one fleet in a few fixed areas, not the whole stock. The records are aggregated, so vessel effects cannot be estimated. No confidence intervals are given. The effort creep rate for index B is assumed; the true rate for this fleet is unknown.
 
-= 5 Handover to the assessment team
-<handover-to-the-assessment-team>
-#block(width: 100%, breakable: false, inset: (x: 10pt, y: 8pt), radius: 2pt, below: 10pt, stroke: 1pt + rgb("#1f3a5f"))[#text(weight: "bold", "Handover")
-- #text("Indices A and B are handed over in this run's saved results, each scaled to 1 in its first year.")
-- #text("The assessment fits each index with two fixed growth rates.")
-- #text("Checksums of every input and output are in the run record.")
-- #text("Demonstration only: not for management use.")
-]
-Data: public aggregated WCPFC/SPC statistics; see the record below for sources.
+= 5 Handed to the assessment team
+<handed-to-the-assessment-team>
+Indices A and B, each scaled to 1 in 2000, are in this run's saved results; the run record lists checksums of every input and output. The assessment fits each index with two fixed growth rates.
 
-#emph[Inputs:] Compare CPUE results (CPUE analyst, Run 09 (round 1)).
+#emph[Inputs:] Compare CPUE results (CPUE analyst, Run 09, round 1).
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-cpue/commit/4009d908f69b7e8fdd4a775c7ca936acd2566a77")[Code 4009d908] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/2a2a0b45f05ca56bd045dc38cecdbe6fb4570902")[Workflow 2a2a0b45] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-cpue/commit/54dc3728b8434442faa52cfc5f9d58889ef114d3")[Code 54dc3728] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/f25ba871f10fb7ebaf7a56d3021f674f07a8f5e1")[Workflow f25ba871] · Image 9dea950a713b.
 
-Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[Source 1] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[Source 2].
+Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[WCPFC\_L\_PUBLIC\_BY\_YY\_QTR\_FLAG.zip] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[YB\_WCPFC\_2026-02-25.zip].
 
 ]
 

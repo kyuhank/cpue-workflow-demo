@@ -20,7 +20,6 @@ format:
     toc: false
     include-in-header:
       text: |
-        #set page(background: image("report-watermark.svg", width: 100%, height: 100%), header: align(right, text(size: 7pt, weight: "bold", tracking: 0.8pt, fill: rgb("#a6442e"), "DEMONSTRATION – NOT FOR MANAGEMENT USE")))
         #set text(fill: rgb("#243649"), hyphenate: false)
         #set par(leading: 0.62em, justify: false)
         #show link: set text(fill: rgb("#17688a"))
@@ -38,10 +37,9 @@ execute:
 
 <style>
 body { max-width: 860px; margin: 24px auto; padding: 0 22px; font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #243649; background: #fff; }
-body::before { content: "DEMONSTRATION – not for management use"; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-50deg); font-size: 44px; font-weight: 700; color: rgba(166, 68, 46, 0.13); white-space: nowrap; pointer-events: none; z-index: 10; }
-.demo-strip { margin: 0 0 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #a6442e; text-align: right; }
+.demo-strip { margin: 0 0 10px; font-size: 12px; color: #7a8794; text-align: right; }
 .report-head { margin: 0 0 16px; }
-.report-head .kind { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+.report-head .kind { margin: 0; font-size: 12px; font-weight: 700; }
 .report-head h1 { font-size: 23px; font-weight: 650; line-height: 1.25; margin: 2px 0 0; }
 .report-head .meta { font-size: 13px; color: #5d6b78; margin: 3px 0 0; }
 .kind-data { border-bottom: 2px solid #2f6b4f; padding-bottom: 7px; }
@@ -50,17 +48,13 @@ body::before { content: "DEMONSTRATION – not for management use"; position: fi
 .kind-analysis .kind, .kind-analysis ~ h2 { color: #17688a; }
 .kind-summary { background: #f3f0f7; border-radius: 4px; padding: 10px 14px; }
 .kind-summary .kind, .kind-summary ~ h2 { color: #6b4f8a; }
-.kind-report { text-align: center; }
 .kind-report .kind, .kind-report ~ h2 { color: #1f3a5f; }
-.kind-report h1 { font-size: 27px; }
+.kind-report h1 { font-size: 25px; }
 .kind-report .subtitle { margin: 4px 0 10px; color: #5d6b78; }
 .report-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; margin: 0; padding: 7px 0; border-top: 2px solid #1f3a5f; border-bottom: 1px solid #1f3a5f; text-align: left; }
 .report-meta dt { font-size: 11px; color: #5d6b78; }
 .report-meta dd { margin: 0; font-size: 13px; }
-.report-box { background: #eef2f7; border-radius: 3px; padding: 9px 14px; margin: 12px 0; }
-.report-box.outline { background: none; border: 1.5px solid #1f3a5f; }
-.report-box .box-title { font-weight: 700; margin: 0 0 4px; }
-.report-box ol, .report-box ul { margin: 0; padding-left: 20px; }
+.caption { margin: 2px 0 12px; font-size: 13px; color: #4d5b68; }
 h2 { font-size: 16px; font-weight: 700; margin: 18px 0 6px; }
 p { margin: 8px 0; }
 a { color: #17688a; overflow-wrap: anywhere; }
@@ -72,13 +66,16 @@ th { font-weight: 600; color: #243649; border-bottom: 1px solid #8e9ba5; }
 .report-record p { margin: 4px 0; }
 .report-record a { color: #637485; }
 .cell-output-display { overflow-x: auto; }
-@media (max-width: 600px) { body { margin: 16px auto; padding: 0 14px; } body::before { font-size: 22px; } th, td { padding: 5px; } .report-meta { justify-content: flex-start; } }
+@media (max-width: 600px) { body { margin: 16px auto; padding: 0 14px; } th, td { padding: 5px; } .report-meta { justify-content: flex-start; } }
 </style>
 
 
 ```{=typst}
+#set document(title: "Database", author: "Data curator")
+#set page(header: align(right, text(size: 7pt, fill: rgb("#7a8794"), "Teaching example with public data; not management advice")))
+#set par(justify: false)
 #show heading: it => block(above: 10pt, below: 5pt, text(size: 10.5pt, weight: "bold", fill: rgb("#2f6b4f"), it.body))
-#block(width: 100%, below: 12pt)[#text(size: 7.5pt, weight: "bold", tracking: 0.9pt, fill: rgb("#2f6b4f"), "DATA STEP") \ #text(size: 15pt, weight: "bold", "Prepare and load") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "Data curator · Run 03 (round 1) · Data 2000–2021")
+#block(width: 100%, below: 12pt)[#text(size: 8pt, weight: "bold", fill: rgb("#2f6b4f"), "Data step") \ #text(size: 15pt, weight: "bold", "Database") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "Data curator · Run 03 (round 1) · Data 2000–2021")
 #v(-3pt)
 #line(length: 100%, stroke: 1.4pt + rgb("#2f6b4f"))]
 ```
@@ -91,35 +88,30 @@ Load the accepted records and the annual catches into a fixed database snapshot,
 
 ## Data
 
-The snapshot holds 639 records for 2000–2021 (fleet FJ) and the annual catch series in tonnes.
+The snapshot holds 639 records for 2000–2021 (flag code FJ) and the annual catch series in tonnes.
 
 ![](report_files/figure-typst/unnamed-chunk-1-1.svg)
 
-| Records| First year| Last year| Strata|
-|-------:|----------:|---------:|------:|
-|     639|      2,000|     2,021|     79|
+| Records|Years     | Strata|
+|-------:|:---------|------:|
+|     639|2000–2021 |     79|
 
-
-
-## Checks
-
-The calculation finished without errors.
 
 
 ## Next step
 
 The data analyst selects the CPUE records from this snapshot with saved SQL.
 
-*Inputs:* Quality check (Data curator, Run 02 (round 1)).
+*Inputs:* Quality check (Data curator, Run 02, round 1).
 
 ```{=typst}
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
 ```
 
-Saved files: report-data.json · record.json · [Code 4009d908](https://github.com/kyuhank/cpue-workflow-cpue/commit/4009d908f69b7e8fdd4a775c7ca936acd2566a77) · [Workflow 2a2a0b45](https://github.com/kyuhank/cpue-workflow-demo/commit/2a2a0b45f05ca56bd045dc38cecdbe6fb4570902) · Image 9dea950a713b.
+Saved files: report-data.json · record.json · [Code 54dc3728](https://github.com/kyuhank/cpue-workflow-cpue/commit/54dc3728b8434442faa52cfc5f9d58889ef114d3) · [Workflow f25ba871](https://github.com/kyuhank/cpue-workflow-demo/commit/f25ba871f10fb7ebaf7a56d3021f674f07a8f5e1) · Image 9dea950a713b.
 
-Data: WCPFC/SPC public statistics. [Source 1](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [Source 2](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
+Data: WCPFC/SPC public statistics. [WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [YB_WCPFC_2026-02-25.zip](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 
 ```{=typst}
 ]

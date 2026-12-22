@@ -352,7 +352,6 @@
   inset: 6pt,
   stroke: none
 )
-#set page(background: image("report-watermark.svg", width: 100%, height: 100%), header: align(right, text(size: 7pt, weight: "bold", tracking: 0.8pt, fill: rgb("#a6442e"), "DEMONSTRATION – NOT FOR MANAGEMENT USE")))
 #set text(fill: rgb("#243649"), hyphenate: false)
 #set par(leading: 0.62em, justify: false)
 #show link: set text(fill: rgb("#17688a"))
@@ -377,73 +376,68 @@
   doc,
 )
 
+#set document(title: "Albacore stock assessment with a teaching model", author: "Assessment analyst")
+#set page(header: align(right, text(size: 7pt, fill: rgb("#7a8794"), "Teaching example with public data; not management advice")))
+#set par(justify: false)
 #show heading: it => block(above: 10pt, below: 5pt, text(size: 10.5pt, weight: "bold", fill: rgb("#1f3a5f"), it.body))
-#align(center)[#text(size: 7.5pt, weight: "bold", tracking: 1.2pt, fill: rgb("#1f3a5f"), "STAGE REPORT · ASSESSMENT TEAM TO MSE TEAM")]
+#text(size: 16pt, weight: "bold", "Albacore stock assessment with a teaching model")
+\ #text(size: 10pt, fill: rgb("#5d6b78"), "Report to the management trials team")
 #v(2pt)
-#align(center)[#text(size: 17pt, weight: "bold", "Albacore stock assessment with a teaching model")]
-#align(center)[#text(size: 10pt, fill: rgb("#5d6b78"), "A short report for the management trials team")]
-#v(4pt)
-#line(length: 100%, stroke: 1.5pt + rgb("#1f3a5f"))
+#line(length: 100%, stroke: 1.2pt + rgb("#1f3a5f"))
 #v(-4pt)
-#grid(columns: (1fr, 1fr, 1fr, 1fr, 1fr), column-gutter: 8pt, [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Prepared by") \ #text(size: 9pt, "Assessment analyst")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Job") \ #text(size: 9pt, "Assessment report")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Run") \ #text(size: 9pt, "Run 17 (round 1)")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Data") \ #text(size: 9pt, "2000–2021")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Date") \ #text(size: 9pt, "15 December 2026")])
+#grid(columns: (1fr, 1fr, 1fr, 1fr, 1fr), column-gutter: 8pt, [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Prepared by") \ #text(size: 9pt, "Assessment analyst")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Job") \ #text(size: 9pt, "Assessment report")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Run") \ #text(size: 9pt, "Run 17 (round 1)")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Data") \ #text(size: 9pt, "2000–2021")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Date") \ #text(size: 9pt, "22 December 2026")])
 #v(-4pt)
 #line(length: 100%, stroke: 0.5pt + rgb("#1f3a5f"))
 #v(4pt)
-#block(width: 100%, breakable: false, inset: (x: 10pt, y: 8pt), radius: 2pt, below: 10pt, fill: rgb("#eef2f7"))[#text(weight: "bold", "Key results")
-+ #text("Four cases were fitted: CPUE index A or B, with r fixed at 0.25 and 0.3 per year.")
-+ #text("Estimated K ranges from 823,000 t to 1,030,000 t. Biomass at the start of 2021 is between 0.39 and 0.50 of K.")
-+ #text("With r = 0.25, index B gives a K 8.7% lower than index A and a 2021 B/K of 0.40 against 0.50. Raising r from 0.25 to 0.3 lowers K by 13.5% but changes 2021 B/K by only 0.01.")
-+ #text("All fits converged and passed the numerical checks.")
-]
+= Summary
+<summary>
++ Estimated K ranges from 823,000 t to 1,030,000 t. B/K at the start of 2021 ranges from 0.39 to 0.50.
++ With r = 0.25, index B gives a K 8.7% lower than index A, and 2021 B/K of 0.40 against 0.50.
++ Raising r from 0.25 to 0.30 lowers K by 13.5% (index A) and 12.4% (index B) and changes 2021 B/K by at most 0.006.
+
 = 1 Data
 <data>
-Each case uses one CPUE index from the CPUE report and the annual catch series (2000--2021), in tonnes. Selected-fleet CPUE and stock-wide catches are combined only to illustrate the workflow.
+Each case uses one CPUE index from the CPUE report and the annual catch series (2000--2021), in tonnes. The index comes from one fleet and the catches from the whole stock; stock-wide catches are paired with that index only to show the workflow.
 
 = 2 Methods
 <methods>
-Schaefer surplus-production model with annual steps. Biomass starts at carrying capacity K. Only K is estimated, by least squares on the log index; catchability q follows directly from K. The intrinsic growth rate r is fixed in each case. Index B assumes 1% a year effort creep, so it declines faster than index A.
+Schaefer surplus-production model with annual steps. Biomass in 2000 is set equal to the carrying capacity K, so B/K is measured against that starting biomass. Only K is estimated, by least squares on the log index; catchability q is estimated in closed form given K. The intrinsic growth rate r is fixed at 0.25 and 0.30 per year, giving four cases. MSY = rK/4.
 
 = 3 Results
 <results>
 #box(image("report_files/figure-typst/unnamed-chunk-1-1.svg"))
 
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Figure 1. Left: B/K at the start of each year for the four cases. Right: difference in B/K from case A1."))
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Table 1. Estimated K, MSY and B/K in the final year."))
 #table(
-  columns: (5.88%, 7.06%, 8.24%, 11.76%, 10.59%, 9.41%, 14.12%, 16.47%, 16.47%),
-  align: (left,left,right,right,right,right,right,right,right,),
-  table.header([Case], [Index], [r (/y)], [K (t)], [B/K 2021], [MSY (t)], [K vs A1 (%)], [B/K vs A1 (%)], [MSY vs A1 (%)],),
+  columns: 6,
+  align: (left,left,right,right,right,right,),
+  table.header([Case], [Index], [r (per year)], [K (t)], [MSY (t)], [B/K 2021],),
   table.hline(),
-  [A1], [A], [0.25], [1,030,000], [0.501], [64,300], [0.0], [0.0], [0.0],
-  [A2], [A], [0.30], [890,000], [0.495], [66,800], [-13.5], [-1.2], [3.8],
-  [B1], [B], [0.25], [939,000], [0.398], [58,700], [-8.7], [-20.5], [-8.7],
-  [B2], [B], [0.30], [823,000], [0.394], [61,700], [-20.1], [-21.3], [-4.1],
+  [A1], [A], [0.25], [1,030,000], [64,300], [0.50],
+  [A2], [A], [0.30], [890,000], [66,800], [0.49],
+  [B1], [B], [0.25], [939,000], [58,700], [0.40],
+  [B2], [B], [0.30], [823,000], [61,700], [0.39],
 )
-MSY is rK/4. Percent columns compare each case with A1. With r = 0.25, index B gives a K 8.7% lower than index A and a 2021 B/K of 0.40 against 0.50. Raising r from 0.25 to 0.3 lowers K by 13.5% but changes 2021 B/K by only 0.01.
-
 = Checks
 <checks>
-All fits converged and passed the numerical checks; the calculation finished without errors.
+All fits converged and passed the numerical checks.
 
 = 4 Limitations
 <limitations>
-This is a teaching model. Growth is fixed rather than estimated, there are no confidence intervals, and the fits have not been checked against a real stock assessment.
+This is a teaching model. Biomass in 2000 is assumed equal to K, so B/K is relative to that starting biomass. Growth is fixed rather than estimated. The four cases show how much the results depend on the index and on r; they are a sensitivity analysis, not an uncertainty interval, and no confidence intervals are given. The results differ from the 2024 South Pacific albacore assessment (Teears et al.~2024, WCPFC-SC20-2024/SA-WP-02) and say nothing about the status of the stock.
 
-= 5 Handover to the MSE team
-<handover-to-the-mse-team>
-#block(width: 100%, breakable: false, inset: (x: 10pt, y: 8pt), radius: 2pt, below: 10pt, stroke: 1pt + rgb("#1f3a5f"))[#text(weight: "bold", "Handover")
-- #text("All four fitted cases (r, K, q and current biomass) are handed over in this run's saved results.")
-- #text("The MSE team uses them as simulated stocks, with equal weight.")
-- #text("Checksums of every input and output are in the run record.")
-- #text("Demonstration only: not for management use.")
-]
-Data: public aggregated WCPFC/SPC statistics; see the record below for sources.
+= 5 Handed to the management trials team
+<handed-to-the-management-trials-team>
+The four fits (r, K, q and the biomass after the last catch) are in this run's saved results; the run record lists checksums of every input and output. The management trials use them, with equal weight, as operating models.
 
-#emph[Inputs:] Compare assessments (Assessment analyst, Run 15 (round 1)).
+#emph[Inputs:] Compare assessments (Assessment analyst, Run 15, round 1).
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-assessment/commit/f878209606680a10b701a0d6d734a15866deb199")[Code f8782096] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/2a2a0b45f05ca56bd045dc38cecdbe6fb4570902")[Workflow 2a2a0b45] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-assessment/commit/82b206dce4b55ba9ff7e4f941e5e272a8ea77c56")[Code 82b206dc] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/f25ba871f10fb7ebaf7a56d3021f674f07a8f5e1")[Workflow f25ba871] · Image 9dea950a713b.
 
-Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[Source 1] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[Source 2].
+Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[WCPFC\_L\_PUBLIC\_BY\_YY\_QTR\_FLAG.zip] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[YB\_WCPFC\_2026-02-25.zip].
 
 ]
 

@@ -352,7 +352,6 @@
   inset: 6pt,
   stroke: none
 )
-#set page(background: image("report-watermark.svg", width: 100%, height: 100%), header: align(right, text(size: 7pt, weight: "bold", tracking: 0.8pt, fill: rgb("#a6442e"), "DEMONSTRATION – NOT FOR MANAGEMENT USE")))
 #set text(fill: rgb("#243649"), hyphenate: false)
 #set par(leading: 0.62em, justify: false)
 #show link: set text(fill: rgb("#17688a"))
@@ -377,8 +376,11 @@
   doc,
 )
 
+#set document(title: "Compare assessments", author: "Assessment analyst")
+#set page(header: align(right, text(size: 7pt, fill: rgb("#7a8794"), "Teaching example with public data; not management advice")))
+#set par(justify: false)
 #show heading: it => block(above: 10pt, below: 5pt, text(size: 10.5pt, weight: "bold", fill: rgb("#6b4f8a"), it.body))
-#block(width: 100%, below: 12pt, inset: (x: 10pt, y: 8pt), radius: 3pt, fill: rgb("#f3f0f7"))[#text(size: 7.5pt, weight: "bold", tracking: 0.9pt, fill: rgb("#6b4f8a"), "COMPARISON NOTE") \ #text(size: 15pt, weight: "bold", "Compare assessments") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "Assessment analyst · Run 15 (round 1) · Data 2000–2021")]
+#block(width: 100%, below: 12pt, inset: (x: 10pt, y: 8pt), radius: 3pt, fill: rgb("#f3f0f7"))[#text(size: 8pt, weight: "bold", fill: rgb("#6b4f8a"), "Comparison note") \ #text(size: 15pt, weight: "bold", "Compare assessments") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "Assessment analyst · Run 15 (round 1) · Data 2000–2021")]
 = Purpose
 <purpose>
 Compare the four assessment fits: two CPUE indices (A and B), each with two fixed growth rates.
@@ -387,33 +389,35 @@ Compare the four assessment fits: two CPUE indices (A and B), each with two fixe
 <results>
 #box(image("report_files/figure-typst/unnamed-chunk-1-1.svg"))
 
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Left: B/K for each case. Right: difference in B/K from case A1."))
 #table(
-  columns: (5.88%, 7.06%, 8.24%, 11.76%, 10.59%, 9.41%, 14.12%, 16.47%, 16.47%),
-  align: (left,left,right,right,right,right,right,right,right,),
-  table.header([Case], [Index], [r (/y)], [K (t)], [B/K 2021], [MSY (t)], [K vs A1 (%)], [B/K vs A1 (%)], [MSY vs A1 (%)],),
+  columns: 7,
+  align: (left,left,right,right,right,right,right,),
+  table.header([Case], [Index], [r (per year)], [K (t)], [MSY (t)], [B/K 2021], [K vs A1 (%)],),
   table.hline(),
-  [A1], [A], [0.25], [1,030,000], [0.501], [64,300], [0.0], [0.0], [0.0],
-  [A2], [A], [0.30], [890,000], [0.495], [66,800], [-13.5], [-1.2], [3.8],
-  [B1], [B], [0.25], [939,000], [0.398], [58,700], [-8.7], [-20.5], [-8.7],
-  [B2], [B], [0.30], [823,000], [0.394], [61,700], [-20.1], [-21.3], [-4.1],
+  [A1], [A], [0.25], [1,030,000], [64,300], [0.50], [0.0],
+  [A2], [A], [0.30], [890,000], [66,800], [0.49], [-13.5],
+  [B1], [B], [0.25], [939,000], [58,700], [0.40], [-8.7],
+  [B2], [B], [0.30], [823,000], [61,700], [0.39], [-20.1],
 )
-MSY is rK/4 for the Schaefer model. Percent columns compare each case with A1; the right-hand panel shows the B/K comparison year by year. With r = 0.25, index B gives a K 8.7% lower than index A and a 2021 B/K of 0.40 against 0.50. Raising r from 0.25 to 0.3 lowers K by 13.5% but changes 2021 B/K by only 0.01.
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "MSY = rK/4 for the Schaefer model. Last column: change in K from case A1."))
+With r = 0.25, index B gives a K 8.7% lower than index A, and 2021 B/K of 0.40 against 0.50. Raising r from 0.25 to 0.30 lowers K by 13.5% (index A) and 12.4% (index B) and changes 2021 B/K by at most 0.006.
 
 = Checks
 <checks>
-All fits converged and passed the numerical checks; the calculation finished without errors.
+All fits converged and passed the numerical checks.
 
 = Next step
 <next-step>
 All four fits go to the management trials. The assessment report sets out the methods and results.
 
-#emph[Inputs:] Assessment A1 (Assessment analyst, Run 10 (round 1)); Assessment A2 (Assessment analyst, Run 11 (round 1)); Assessment B1 (Assessment analyst, Run 12 (round 1)); Assessment B2 (Assessment analyst, Run 13 (round 1)).
+#emph[Inputs:] Assessment A1 (Assessment analyst, Run 10, round 1); Assessment A2 (Assessment analyst, Run 11, round 1); Assessment B1 (Assessment analyst, Run 12, round 1); Assessment B2 (Assessment analyst, Run 13, round 1).
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-assessment/commit/f878209606680a10b701a0d6d734a15866deb199")[Code f8782096] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/2a2a0b45f05ca56bd045dc38cecdbe6fb4570902")[Workflow 2a2a0b45] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-assessment/commit/82b206dce4b55ba9ff7e4f941e5e272a8ea77c56")[Code 82b206dc] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/f25ba871f10fb7ebaf7a56d3021f674f07a8f5e1")[Workflow f25ba871] · Image 9dea950a713b.
 
-Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[Source 1] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[Source 2].
+Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[WCPFC\_L\_PUBLIC\_BY\_YY\_QTR\_FLAG.zip] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[YB\_WCPFC\_2026-02-25.zip].
 
 ]
 

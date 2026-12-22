@@ -352,7 +352,6 @@
   inset: 6pt,
   stroke: none
 )
-#set page(background: image("report-watermark.svg", width: 100%, height: 100%), header: align(right, text(size: 7pt, weight: "bold", tracking: 0.8pt, fill: rgb("#a6442e"), "DEMONSTRATION – NOT FOR MANAGEMENT USE")))
 #set text(fill: rgb("#243649"), hyphenate: false)
 #set par(leading: 0.62em, justify: false)
 #show link: set text(fill: rgb("#17688a"))
@@ -377,48 +376,45 @@
   doc,
 )
 
+#set document(title: "Constant catch", author: "MSE analyst")
+#set page(header: align(right, text(size: 7pt, fill: rgb("#7a8794"), "Teaching example with public data; not management advice")))
+#set par(justify: false)
 #show heading: it => block(above: 10pt, below: 5pt, text(size: 10.5pt, weight: "bold", fill: rgb("#17688a"), it.body))
-#block(width: 100%, below: 12pt, inset: (left: 9pt, y: 4pt), stroke: (left: 3pt + rgb("#17688a")))[#text(size: 7.5pt, weight: "bold", tracking: 0.9pt, fill: rgb("#17688a"), "ANALYSIS NOTE · WORKING DOCUMENT") \ #text(size: 15pt, weight: "bold", "Constant catch") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "MSE analyst · Run 18 (round 1) · Trial years 2022–2036")]
+#block(width: 100%, below: 12pt, inset: (left: 9pt, y: 4pt), stroke: (left: 3pt + rgb("#17688a")))[#text(size: 8pt, weight: "bold", fill: rgb("#17688a"), "Analysis note") \ #text(size: 15pt, weight: "bold", "Constant catch") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "MSE analyst · Run 18 (round 1) · Trial years 2022–2036")]
 = Purpose
 <purpose>
-Constant catch keeps the catch at the reference catch (73,600 t) every year, whatever the index does.
+Constant catch sets the catch at the reference catch (73,600 t) every year, whatever the index does.
 
 = Method
 <method>
-160 trials over 15 years, using the same saved errors and cases from Prepare MSE. Each year's catch is capped at 40% of starting biomass. No assessment is refitted during the trials.
+160 trials, 2022--2036, using the cases and saved errors from Prepare MSE. Each year's catch is capped at 40% of the biomass at the start of that year. No assessment is refitted during the trials.
 
 = Results
 <results>
-#box(image("report_files/figure-typst/unnamed-chunk-1-1.svg"))Lines are medians across trials; the shaded band holds the middle 80% of trials. The dotted line is the limit, B/K = 0.2.
+#box(image("report_files/figure-typst/unnamed-chunk-1-1.svg"))
 
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Median (line) and 10th–90th percentiles (band) across 160 trials. Dotted line: the trial limit, B/K = 0.2."))
 #table(
-  columns: (18.29%, 20.73%, 15.85%, 13.41%, 19.51%, 12.2%),
+  columns: (18.52%, 18.52%, 20.99%, 13.58%, 17.28%, 11.11%),
   align: (left,right,right,right,right,right,),
-  table.header([Rule], [Mean catch (t/y)], [Median (t/y)], [Change (%)], [Above limit (%)], [Final B/K],),
+  table.header([Rule], [Mean catch (t)], [Median catch (t)], [Change (%)], [Below 0.2 (%)], [B/K 2036],),
   table.hline(),
-  [Constant catch], [60,500], [62,100], [4.56], [23.1], [0.0744],
+  [Constant catch], [60,500], [62,100], [4.6], [77], [0.07],
 )
-Median B/K in the final year is 0.07. In 77% of trials B/K falls below 0.2 in at least one year. Mean catch is 60,500 t a year.
-
-#emph[Reading the table:] mean and median catch are per year, across trials. Change is the total year-to-year change in catch as a percentage of total catch, a measure of catch variability. Above limit is the share of trials in which B/K never fell below the limit reference point of 0.2. Final B/K is the median in the last trial year.
-
-= Checks
-<checks>
-The calculation finished without errors.
-
-These are illustrative trials with simplified cases and errors; the trial fractions are not calibrated management risks.
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Catch: mean annual catch of each trial, then the mean or median across trials. Change: sum of absolute year-to-year catch changes, from the reference catch on, as % of total catch (mean across trials). Below 0.2: % of trials with B/K below 0.2 (the trial limit) in at least one year. B/K 2036: median at the end of 2036."))
+Median catch falls from 73,600 t in 2022 to 28,400 t in 2036. The 40% harvest-rate cap reduced the catch in at least one year in 113 of 160 trials.
 
 = Next step
 <next-step>
 The results go to the MSE summary, which compares the three rules.
 
-#emph[Inputs:] Prepare MSE (MSE analyst, Run 16 (round 1)).
+#emph[Inputs:] Prepare MSE (MSE analyst, Run 16, round 1).
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-mse/commit/c4e21b4e51358b1bfa717d8b218f26c8c0fcffce")[Code c4e21b4e] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/2a2a0b45f05ca56bd045dc38cecdbe6fb4570902")[Workflow 2a2a0b45] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-mse/commit/7ac83a3124e3120e465692ef565e9c957c51da84")[Code 7ac83a31] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/f25ba871f10fb7ebaf7a56d3021f674f07a8f5e1")[Workflow f25ba871] · Image 9dea950a713b.
 
-Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[Source 1] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[Source 2].
+Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[WCPFC\_L\_PUBLIC\_BY\_YY\_QTR\_FLAG.zip] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[YB\_WCPFC\_2026-02-25.zip].
 
 ]
 

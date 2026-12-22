@@ -352,7 +352,6 @@
   inset: 6pt,
   stroke: none
 )
-#set page(background: image("report-watermark.svg", width: 100%, height: 100%), header: align(right, text(size: 7pt, weight: "bold", tracking: 0.8pt, fill: rgb("#a6442e"), "DEMONSTRATION – NOT FOR MANAGEMENT USE")))
 #set text(fill: rgb("#243649"), hyphenate: false)
 #set par(leading: 0.62em, justify: false)
 #show link: set text(fill: rgb("#17688a"))
@@ -377,43 +376,48 @@
   doc,
 )
 
+#set document(title: "Prepare MSE", author: "MSE analyst")
+#set page(header: align(right, text(size: 7pt, fill: rgb("#7a8794"), "Teaching example with public data; not management advice")))
+#set par(justify: false)
 #show heading: it => block(above: 10pt, below: 5pt, text(size: 10.5pt, weight: "bold", fill: rgb("#17688a"), it.body))
-#block(width: 100%, below: 12pt, inset: (left: 9pt, y: 4pt), stroke: (left: 3pt + rgb("#17688a")))[#text(size: 7.5pt, weight: "bold", tracking: 0.9pt, fill: rgb("#17688a"), "ANALYSIS NOTE · WORKING DOCUMENT") \ #text(size: 15pt, weight: "bold", "Prepare MSE") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "MSE analyst · Run 16 (round 1) · Data to 2021")]
+#block(width: 100%, below: 12pt, inset: (left: 9pt, y: 4pt), stroke: (left: 3pt + rgb("#17688a")))[#text(size: 8pt, weight: "bold", fill: rgb("#17688a"), "Analysis note") \ #text(size: 15pt, weight: "bold", "Prepare MSE") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "MSE analyst · Run 16 (round 1) · Data to 2021")]
 = Purpose
 <purpose>
-Set up the operating models for the management trials, so that every harvest rule is tested on the same simulated stocks and the same random errors.
+Set up the operating models for the management trials, so that every harvest control rule is tested on the same simulated stocks and the same random errors.
 
 = Operating models
 <operating-models>
-The operating models are the four fitted assessments. Each keeps its own K, r and q and starts in 2022 from the biomass its assessment projects after the last catch. Each year, random errors change stock growth (CV 20%) and the index seen by the rule (CV 15%). The errors are drawn once from seed 20260915 and reused for every rule.
+The operating models are the four fitted assessments. Each keeps its own K, r and q and starts from its biomass at the start of 2022, after the 2021 catch. Each year, random errors change stock growth (CV 20%) and the index seen by the rule (CV 15%).
 
 #table(
-  columns: (8.45%, 8.45%, 9.86%, 14.08%, 28.17%, 30.99%),
-  align: (left,left,right,right,right,right,),
-  table.header([Model], [Index], [r (/y)], [K (t)], [Starting B/K (2022)], [Reference catch (t/y)],),
+  columns: (7.23%, 7.23%, 15.66%, 12.05%, 9.64%, 21.69%, 26.51%),
+  align: (left,left,right,right,right,right,right,),
+  table.header([Model], [Index], [r (per year)], [K (t)], [MSY (t)], [B/K start of 2022], [Reference catch / MSY],),
   table.hline(),
-  [A1], [A], [0.25], [1,030,000], [0.495], [73,600],
-  [A2], [A], [0.30], [890,000], [0.491], [73,600],
-  [B1], [B], [0.25], [939,000], [0.383], [73,600],
-  [B2], [B], [0.30], [823,000], [0.380], [73,600],
+  [A1], [A], [0.25], [1,030,000], [64,300], [0.50], [1.14],
+  [A2], [A], [0.30], [890,000], [66,800], [0.49], [1.10],
+  [B1], [B], [0.25], [939,000], [58,700], [0.38], [1.25],
+  [B2], [B], [0.30], [823,000], [61,700], [0.38], [1.19],
 )
-Each rule is tested on 4 models × 2 growth scenarios (Baseline growth and Growth dip and recovery) × 20 replicates = 160 trials, each 15 years long. The reference catch is the mean catch of the last three assessment years.
+The reference catch, 73,600 t, is the mean catch of 2019--2021; it is above MSY in all four cases (MSY 58,700--66,800 t), so biomass is expected to decline under a constant catch at this level.
+
+Each rule is tested on 4 models × 2 growth scenarios × 20 replicates = 160 trials, 2022--2036. The growth scenarios are r as estimated and r reduced by 30% in 2022--2027. Each trial has its own seed (160 seeds derived from 20260915). The errors are drawn once and reused for every rule.
 
 = Checks
 <checks>
-160 saved error streams match the trial design; the calculation finished without errors.
+160 saved error streams match the trial design.
 
 = Next step
 <next-step>
 The constant catch, index and buffered rules run on these same trials.
 
-#emph[Inputs:] Assessment A1 (Assessment analyst, Run 10 (round 1)); Assessment A2 (Assessment analyst, Run 11 (round 1)); Assessment B1 (Assessment analyst, Run 12 (round 1)); Assessment B2 (Assessment analyst, Run 13 (round 1)).
+#emph[Inputs:] Assessment A1 (Assessment analyst, Run 10, round 1); Assessment A2 (Assessment analyst, Run 11, round 1); Assessment B1 (Assessment analyst, Run 12, round 1); Assessment B2 (Assessment analyst, Run 13, round 1).
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-mse/commit/c4e21b4e51358b1bfa717d8b218f26c8c0fcffce")[Code c4e21b4e] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/2a2a0b45f05ca56bd045dc38cecdbe6fb4570902")[Workflow 2a2a0b45] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-mse/commit/7ac83a3124e3120e465692ef565e9c957c51da84")[Code 7ac83a31] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/f25ba871f10fb7ebaf7a56d3021f674f07a8f5e1")[Workflow f25ba871] · Image 9dea950a713b.
 
-Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[Source 1] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[Source 2].
+Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[WCPFC\_L\_PUBLIC\_BY\_YY\_QTR\_FLAG.zip] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[YB\_WCPFC\_2026-02-25.zip].
 
 ]
 

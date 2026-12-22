@@ -20,7 +20,6 @@ format:
     toc: false
     include-in-header:
       text: |
-        #set page(background: image("report-watermark.svg", width: 100%, height: 100%), header: align(right, text(size: 7pt, weight: "bold", tracking: 0.8pt, fill: rgb("#a6442e"), "DEMONSTRATION – NOT FOR MANAGEMENT USE")))
         #set text(fill: rgb("#243649"), hyphenate: false)
         #set par(leading: 0.62em, justify: false)
         #show link: set text(fill: rgb("#17688a"))
@@ -38,10 +37,9 @@ execute:
 
 <style>
 body { max-width: 860px; margin: 24px auto; padding: 0 22px; font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #243649; background: #fff; }
-body::before { content: "DEMONSTRATION – not for management use"; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-50deg); font-size: 44px; font-weight: 700; color: rgba(166, 68, 46, 0.13); white-space: nowrap; pointer-events: none; z-index: 10; }
-.demo-strip { margin: 0 0 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #a6442e; text-align: right; }
+.demo-strip { margin: 0 0 10px; font-size: 12px; color: #7a8794; text-align: right; }
 .report-head { margin: 0 0 16px; }
-.report-head .kind { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+.report-head .kind { margin: 0; font-size: 12px; font-weight: 700; }
 .report-head h1 { font-size: 23px; font-weight: 650; line-height: 1.25; margin: 2px 0 0; }
 .report-head .meta { font-size: 13px; color: #5d6b78; margin: 3px 0 0; }
 .kind-data { border-bottom: 2px solid #2f6b4f; padding-bottom: 7px; }
@@ -50,17 +48,13 @@ body::before { content: "DEMONSTRATION – not for management use"; position: fi
 .kind-analysis .kind, .kind-analysis ~ h2 { color: #17688a; }
 .kind-summary { background: #f3f0f7; border-radius: 4px; padding: 10px 14px; }
 .kind-summary .kind, .kind-summary ~ h2 { color: #6b4f8a; }
-.kind-report { text-align: center; }
 .kind-report .kind, .kind-report ~ h2 { color: #1f3a5f; }
-.kind-report h1 { font-size: 27px; }
+.kind-report h1 { font-size: 25px; }
 .kind-report .subtitle { margin: 4px 0 10px; color: #5d6b78; }
 .report-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; margin: 0; padding: 7px 0; border-top: 2px solid #1f3a5f; border-bottom: 1px solid #1f3a5f; text-align: left; }
 .report-meta dt { font-size: 11px; color: #5d6b78; }
 .report-meta dd { margin: 0; font-size: 13px; }
-.report-box { background: #eef2f7; border-radius: 3px; padding: 9px 14px; margin: 12px 0; }
-.report-box.outline { background: none; border: 1.5px solid #1f3a5f; }
-.report-box .box-title { font-weight: 700; margin: 0 0 4px; }
-.report-box ol, .report-box ul { margin: 0; padding-left: 20px; }
+.caption { margin: 2px 0 12px; font-size: 13px; color: #4d5b68; }
 h2 { font-size: 16px; font-weight: 700; margin: 18px 0 6px; }
 p { margin: 8px 0; }
 a { color: #17688a; overflow-wrap: anywhere; }
@@ -72,32 +66,31 @@ th { font-weight: 600; color: #243649; border-bottom: 1px solid #8e9ba5; }
 .report-record p { margin: 4px 0; }
 .report-record a { color: #637485; }
 .cell-output-display { overflow-x: auto; }
-@media (max-width: 600px) { body { margin: 16px auto; padding: 0 14px; } body::before { font-size: 22px; } th, td { padding: 5px; } .report-meta { justify-content: flex-start; } }
+@media (max-width: 600px) { body { margin: 16px auto; padding: 0 14px; } th, td { padding: 5px; } .report-meta { justify-content: flex-start; } }
 </style>
 
 
 ```{=typst}
+#set document(title: "Albacore longline CPUE indices, 2000–2021", author: "CPUE analyst")
+#set page(header: align(right, text(size: 7pt, fill: rgb("#7a8794"), "Teaching example with public data; not management advice")))
+#set par(justify: false)
 #show heading: it => block(above: 10pt, below: 5pt, text(size: 10.5pt, weight: "bold", fill: rgb("#1f3a5f"), it.body))
-#align(center)[#text(size: 7.5pt, weight: "bold", tracking: 1.2pt, fill: rgb("#1f3a5f"), "STAGE REPORT · CPUE TEAM TO ASSESSMENT TEAM")]
+#text(size: 16pt, weight: "bold", "Albacore longline CPUE indices, 2000–2021")
+\ #text(size: 10pt, fill: rgb("#5d6b78"), "Report to the assessment team")
 #v(2pt)
-#align(center)[#text(size: 17pt, weight: "bold", "Albacore longline CPUE indices, 2000–2021")]
-#align(center)[#text(size: 10pt, fill: rgb("#5d6b78"), "A short report for the assessment team")]
-#v(4pt)
-#line(length: 100%, stroke: 1.5pt + rgb("#1f3a5f"))
+#line(length: 100%, stroke: 1.2pt + rgb("#1f3a5f"))
 #v(-4pt)
-#grid(columns: (1fr, 1fr, 1fr, 1fr, 1fr), column-gutter: 8pt, [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Prepared by") \ #text(size: 9pt, "CPUE analyst")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Job") \ #text(size: 9pt, "CPUE report")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Run") \ #text(size: 9pt, "Run 14 (round 1)")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Data") \ #text(size: 9pt, "2000–2021")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Date") \ #text(size: 9pt, "15 December 2026")])
+#grid(columns: (1fr, 1fr, 1fr, 1fr, 1fr), column-gutter: 8pt, [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Prepared by") \ #text(size: 9pt, "CPUE analyst")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Job") \ #text(size: 9pt, "CPUE report")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Run") \ #text(size: 9pt, "Run 14 (round 1)")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Data") \ #text(size: 9pt, "2000–2021")], [#text(size: 7.5pt, fill: rgb("#5d6b78"), "Date") \ #text(size: 9pt, "22 December 2026")])
 #v(-4pt)
 #line(length: 100%, stroke: 0.5pt + rgb("#1f3a5f"))
 #v(4pt)
 ```
 
-```{=typst}
-#block(width: 100%, breakable: false, inset: (x: 10pt, y: 8pt), radius: 2pt, below: 10pt, fill: rgb("#eef2f7"))[#text(weight: "bold", "Key results")
-+ #text("Two standardised CPUE indices (A and B) were estimated from 132 aggregated longline records.")
-+ #text("Both indices equal 1 in their first year. In 2021 index A is 0.56 and index B is 0.50. The largest difference in any year is 0.08 (2018). Most of the gap comes from the 1% a year effort creep assumed for index B.")
-+ #text("Both models converged and passed the numerical checks.")
-]
-```
+
+## Summary
+
+1. Two standardised CPUE indices (A and B) were estimated from 132 aggregated longline records. Both indices fall from 1 in 2000 to 0.56 (index A) and 0.50 (index B) in 2021. The largest difference in any year is 0.08 (2018).
+2. Without the assumed creep, index B would be 0.61 in 2021 (index A: 0.56); the creep lowers it by 19% by 2021. The mean absolute difference between the indices is 0.05 with the creep and 0.03 without it. The remaining difference comes from fitting quarter rather than cell–quarter stratum effects.
 
 
 ## 1 Data
@@ -107,7 +100,7 @@ Public aggregated longline records: Fiji fleet; six observed cell–quarter stra
 
 ## 2 Methods
 
-Index A: Quasipoisson GLM with year and cell–quarter stratum effects. Index B: Quasipoisson GLM with year and quarter effects. Both use log(hooks) as an offset. The index for each year is the average predicted catch per 1,000 hooks over the six fixed strata, each given equal weight. Nominal CPUE is shown for comparison (nominal = 1,000 × annual fish / annual hooks). The relative index passed to assessment equals 1 in its first year (2000).
+Index A: Quasi-Poisson GLM with year and cell–quarter stratum effects. Index B: Quasi-Poisson GLM with year and quarter effects. Both use log(hooks) as an offset. The index for each year is the average predicted catch per 1,000 hooks over the six fixed strata, each given equal weight. Nominal CPUE is shown for comparison (nominal = 1,000 × annual fish / annual hooks). The relative index passed to assessment equals 1 in its first year (2000).
 
 Index B assumes effort creep of 1% a year: each hook is taken to catch 1% more than a hook set a year earlier. The rate is assumed, not estimated; it makes the index fall about 1% a year faster than it would without creep.
 
@@ -117,49 +110,50 @@ No effort filter was applied.
 ## 3 Results
 
 ![](report_files/figure-typst/unnamed-chunk-1-1.svg)
+```{=typst}
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Figure 1. Standardised index (solid) and nominal CPUE (dashed), each relative to 2000. Index B includes the assumed effort creep; nominal CPUE does not."))
+```
 
-|Index | Records used| Records dropped| Dispersion| Final-year index|
-|:-----|------------:|---------------:|----------:|----------------:|
-|A     |          132|               0|      1,213|            0.563|
-|B     |          132|               0|      3,011|            0.499|
+```{=typst}
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Table 1. Records used and the final-year relative index for each analysis."))
+```
 
 
-Dispersion (Pearson statistic divided by residual degrees of freedom) is 1,213 and 3,011. Values far above 1 mean much more variation than a Poisson model assumes; the quasipoisson fit allows for this.
+
+|Index | Records used| Records dropped| Dispersion| Index 2021|
+|:-----|------------:|---------------:|----------:|----------:|
+|A     |          132|               0|      1,213|       0.56|
+|B     |          132|               0|      3,011|       0.50|
+
+```{=typst}
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Dispersion: Pearson chi-squared divided by the residual degrees of freedom, the quasi-Poisson scale (variance = dispersion × mean)."))
+```
 
 
 ## Checks
 
-Both models converged; largest score residual 4.241e-13 (should be near zero); the calculation finished without errors.
+Both models converged; largest absolute score at the estimates 4e-13.
 
 
 ## 4 Limitations
 
-The index covers one fleet in a few fixed areas, not the whole stock. The records are aggregated, so vessel effects cannot be estimated. No confidence intervals are given. The effort creep rate for index B is a teaching assumption; the true rate for this fleet is unknown. Data used: Fiji fleet; six observed cell–quarter strata, 2000–2021.
+The index covers one fleet in a few fixed areas, not the whole stock. The records are aggregated, so vessel effects cannot be estimated. No confidence intervals are given. The effort creep rate for index B is assumed; the true rate for this fleet is unknown.
 
 
-## 5 Handover to the assessment team
+## 5 Handed to the assessment team
 
-```{=typst}
-#block(width: 100%, breakable: false, inset: (x: 10pt, y: 8pt), radius: 2pt, below: 10pt, stroke: 1pt + rgb("#1f3a5f"))[#text(weight: "bold", "Handover")
-- #text("Indices A and B are handed over in this run's saved results, each scaled to 1 in its first year.")
-- #text("The assessment fits each index with two fixed growth rates.")
-- #text("Checksums of every input and output are in the run record.")
-- #text("Demonstration only: not for management use.")
-]
-```
+Indices A and B, each scaled to 1 in 2000, are in this run's saved results; the run record lists checksums of every input and output. The assessment fits each index with two fixed growth rates.
 
-Data: public aggregated WCPFC/SPC statistics; see the record below for sources.
-
-*Inputs:* Compare CPUE results (CPUE analyst, Run 09 (round 1)).
+*Inputs:* Compare CPUE results (CPUE analyst, Run 09, round 1).
 
 ```{=typst}
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
 ```
 
-Saved files: report-data.json · record.json · [Code 4009d908](https://github.com/kyuhank/cpue-workflow-cpue/commit/4009d908f69b7e8fdd4a775c7ca936acd2566a77) · [Workflow 2a2a0b45](https://github.com/kyuhank/cpue-workflow-demo/commit/2a2a0b45f05ca56bd045dc38cecdbe6fb4570902) · Image 9dea950a713b.
+Saved files: report-data.json · record.json · [Code 54dc3728](https://github.com/kyuhank/cpue-workflow-cpue/commit/54dc3728b8434442faa52cfc5f9d58889ef114d3) · [Workflow f25ba871](https://github.com/kyuhank/cpue-workflow-demo/commit/f25ba871f10fb7ebaf7a56d3021f674f07a8f5e1) · Image 9dea950a713b.
 
-Data: WCPFC/SPC public statistics. [Source 1](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [Source 2](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
+Data: WCPFC/SPC public statistics. [WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [YB_WCPFC_2026-02-25.zip](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 
 ```{=typst}
 ]

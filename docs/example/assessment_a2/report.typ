@@ -352,7 +352,6 @@
   inset: 6pt,
   stroke: none
 )
-#set page(background: image("report-watermark.svg", width: 100%, height: 100%), header: align(right, text(size: 7pt, weight: "bold", tracking: 0.8pt, fill: rgb("#a6442e"), "DEMONSTRATION – NOT FOR MANAGEMENT USE")))
 #set text(fill: rgb("#243649"), hyphenate: false)
 #set par(leading: 0.62em, justify: false)
 #show link: set text(fill: rgb("#17688a"))
@@ -377,46 +376,48 @@
   doc,
 )
 
+#set document(title: "Assessment A2", author: "Assessment analyst")
+#set page(header: align(right, text(size: 7pt, fill: rgb("#7a8794"), "Teaching example with public data; not management advice")))
+#set par(justify: false)
 #show heading: it => block(above: 10pt, below: 5pt, text(size: 10.5pt, weight: "bold", fill: rgb("#17688a"), it.body))
-#block(width: 100%, below: 12pt, inset: (left: 9pt, y: 4pt), stroke: (left: 3pt + rgb("#17688a")))[#text(size: 7.5pt, weight: "bold", tracking: 0.9pt, fill: rgb("#17688a"), "ANALYSIS NOTE · WORKING DOCUMENT") \ #text(size: 15pt, weight: "bold", "Assessment A2") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "Assessment analyst · Run 11 (round 1) · Data 2000–2021")]
+#block(width: 100%, below: 12pt, inset: (left: 9pt, y: 4pt), stroke: (left: 3pt + rgb("#17688a")))[#text(size: 8pt, weight: "bold", fill: rgb("#17688a"), "Analysis note") \ #text(size: 15pt, weight: "bold", "Assessment A2") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "Assessment analyst · Run 11 (round 1) · Data 2000–2021")]
 = Purpose
 <purpose>
 Fit a surplus-production model to CPUE index A and the annual catches, with the intrinsic growth rate r fixed at 0.3 per year.
 
 = Method
 <method>
-Schaefer model with annual steps. Biomass starts at carrying capacity K in 2000. Only K is estimated, by least squares on the log index; catchability q follows directly from K. Catches are in tonnes.
+Schaefer surplus-production model with annual steps. Biomass in 2000 is set equal to the carrying capacity K, so B/K is measured against that starting biomass. Only K is estimated, by least squares on the log index; catchability q is estimated in closed form given K. Catches are in tonnes.
 
 = Results
 <results>
 #box(image("report_files/figure-typst/unnamed-chunk-1-1.svg"))
 
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Left: index A (points) and the fitted index (line). Right: biomass relative to K."))
 #table(
-  columns: (19.4%, 22.39%, 22.39%, 22.39%, 13.43%),
+  columns: 5,
   align: (right,right,right,left,right,),
-  table.header([Fixed r (/y)], [Capacity K (t)], [MSY = rK/4 (t)], [Catchability q], [B/K 2021],),
+  table.header([r (per year)], [K (t)], [MSY = rK/4 (t)], [Catchability q], [B/K 2021],),
   table.hline(),
-  [0.3], [890,200], [66,770], [1.039e-06], [0.495],
+  [0.3], [890,000], [66,800], [1.04e-06], [0.49],
 )
-Assessment A2 uses CPUE index A with r = 0.3 per year: K is about 890,000 t, MSY about 66,800 t, and biomass at the start of 2021 is 0.49 of K. The left panel shows how closely the model follows index A.
+The root-mean-square log residual is 0.14.
 
 = Checks
 <checks>
-The fit converged and the numerical checks passed; catch balance residual 5.821e-11 t (limit 9.45e-04 t); projected gradient 2.838e-09 (limit 1e-04); the calculation finished without errors.
-
-This is a teaching model: no confidence intervals are given, and stock-wide catches are paired with one fleet's CPUE only to illustrate the workflow.
+The fit converged and the numerical checks passed; catch balance error 6e-11 t (tolerance 9e-04 t); gradient for log K 3e-09 (tolerance 1e-04).
 
 = Next step
 <next-step>
 This fit goes to the assessment comparison and to the management trials.
 
-#emph[Inputs:] Prepare inputs A (Assessment analyst, Run 07 (round 1)).
+#emph[Inputs:] Prepare inputs A (Assessment analyst, Run 07, round 1).
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-assessment/commit/f878209606680a10b701a0d6d734a15866deb199")[Code f8782096] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/2a2a0b45f05ca56bd045dc38cecdbe6fb4570902")[Workflow 2a2a0b45] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-assessment/commit/82b206dce4b55ba9ff7e4f941e5e272a8ea77c56")[Code 82b206dc] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/f25ba871f10fb7ebaf7a56d3021f674f07a8f5e1")[Workflow f25ba871] · Image 9dea950a713b.
 
-Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[Source 1] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[Source 2].
+Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[WCPFC\_L\_PUBLIC\_BY\_YY\_QTR\_FLAG.zip] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[YB\_WCPFC\_2026-02-25.zip].
 
 ]
 

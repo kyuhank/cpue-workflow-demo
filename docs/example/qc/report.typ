@@ -352,7 +352,6 @@
   inset: 6pt,
   stroke: none
 )
-#set page(background: image("report-watermark.svg", width: 100%, height: 100%), header: align(right, text(size: 7pt, weight: "bold", tracking: 0.8pt, fill: rgb("#a6442e"), "DEMONSTRATION – NOT FOR MANAGEMENT USE")))
 #set text(fill: rgb("#243649"), hyphenate: false)
 #set par(leading: 0.62em, justify: false)
 #show link: set text(fill: rgb("#17688a"))
@@ -377,8 +376,11 @@
   doc,
 )
 
+#set document(title: "Quality check", author: "Data curator")
+#set page(header: align(right, text(size: 7pt, fill: rgb("#7a8794"), "Teaching example with public data; not management advice")))
+#set par(justify: false)
 #show heading: it => block(above: 10pt, below: 5pt, text(size: 10.5pt, weight: "bold", fill: rgb("#2f6b4f"), it.body))
-#block(width: 100%, below: 12pt)[#text(size: 7.5pt, weight: "bold", tracking: 0.9pt, fill: rgb("#2f6b4f"), "DATA STEP") \ #text(size: 15pt, weight: "bold", "Quality check") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "Data curator · Run 02 (round 1) · Data to 2021")
+#block(width: 100%, below: 12pt)[#text(size: 8pt, weight: "bold", fill: rgb("#2f6b4f"), "Data step") \ #text(size: 15pt, weight: "bold", "Quality check") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "Data curator · Run 02 (round 1) · Data to 2021")
 #v(-3pt)
 #line(length: 100%, stroke: 1.4pt + rgb("#2f6b4f"))]
 = Purpose
@@ -393,10 +395,10 @@ Check the submitted records before they are stored. Any record that fails goes b
   table.header([Check], [Result],),
   table.hline(),
   [Positive effort], [Pass],
-  [Non-negative released catch], [Pass],
-  [Unique aggregate source-row IDs], [Pass],
+  [Catch not negative], [Pass],
+  [No duplicate records], [Pass],
 )
-One record failed on first submission and went back to the provider (wcpfc\_ll\_row\_44348). The corrected submission passed every check. 639 records were accepted.
+One record failed on first submission and went back to the provider (wcpfc\_ll\_row\_44348). The workflow set its hooks to zero to show this step; the data submission report gives the released value. The corrected submission passed every check. 639 records were accepted.
 
 Zero catches that were reported stay in the data as real observations. Missing or suppressed values are not treated as zero catch.
 
@@ -407,21 +409,17 @@ Zero catches that were reported stay in the data as real observations. Missing o
   table.hline(),
   [639], [1],
 )
-= Checks
-<checks>
-The calculation finished without errors.
-
 = Next step
 <next-step>
 The accepted records are loaded into the database snapshot.
 
-#emph[Inputs:] Data submission (Data provider, Run 01 (round 1)).
+#emph[Inputs:] Data submission (Data provider, Run 01, round 1).
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-cpue/commit/4009d908f69b7e8fdd4a775c7ca936acd2566a77")[Code 4009d908] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/2a2a0b45f05ca56bd045dc38cecdbe6fb4570902")[Workflow 2a2a0b45] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-cpue/commit/54dc3728b8434442faa52cfc5f9d58889ef114d3")[Code 54dc3728] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/f25ba871f10fb7ebaf7a56d3021f674f07a8f5e1")[Workflow f25ba871] · Image 9dea950a713b.
 
-Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[Source 1] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[Source 2].
+Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[WCPFC\_L\_PUBLIC\_BY\_YY\_QTR\_FLAG.zip] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[YB\_WCPFC\_2026-02-25.zip].
 
 ]
 

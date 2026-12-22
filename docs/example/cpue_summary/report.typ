@@ -352,7 +352,6 @@
   inset: 6pt,
   stroke: none
 )
-#set page(background: image("report-watermark.svg", width: 100%, height: 100%), header: align(right, text(size: 7pt, weight: "bold", tracking: 0.8pt, fill: rgb("#a6442e"), "DEMONSTRATION – NOT FOR MANAGEMENT USE")))
 #set text(fill: rgb("#243649"), hyphenate: false)
 #set par(leading: 0.62em, justify: false)
 #show link: set text(fill: rgb("#17688a"))
@@ -377,43 +376,48 @@
   doc,
 )
 
+#set document(title: "Compare CPUE results", author: "CPUE analyst")
+#set page(header: align(right, text(size: 7pt, fill: rgb("#7a8794"), "Teaching example with public data; not management advice")))
+#set par(justify: false)
 #show heading: it => block(above: 10pt, below: 5pt, text(size: 10.5pt, weight: "bold", fill: rgb("#6b4f8a"), it.body))
-#block(width: 100%, below: 12pt, inset: (x: 10pt, y: 8pt), radius: 3pt, fill: rgb("#f3f0f7"))[#text(size: 7.5pt, weight: "bold", tracking: 0.9pt, fill: rgb("#6b4f8a"), "COMPARISON NOTE") \ #text(size: 15pt, weight: "bold", "Compare CPUE results") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "CPUE analyst · Run 09 (round 1) · Data 2000–2021")]
+#block(width: 100%, below: 12pt, inset: (x: 10pt, y: 8pt), radius: 3pt, fill: rgb("#f3f0f7"))[#text(size: 8pt, weight: "bold", fill: rgb("#6b4f8a"), "Comparison note") \ #text(size: 15pt, weight: "bold", "Compare CPUE results") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "CPUE analyst · Run 09 (round 1) · Data 2000–2021")]
 = Purpose
 <purpose>
 Compare CPUE indices A and B before they go to the assessment.
+
+Data: Fiji fleet; six observed cell--quarter strata, 2000--2021. The public records are aggregated by fleet, cell and quarter, so there are no vessel effects.
 
 = Results
 <results>
 #box(image("report_files/figure-typst/unnamed-chunk-1-1.svg"))
 
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Standardised indices, each scaled to 1 in its first year."))
 #table(
   columns: 5,
   align: (left,right,right,right,right,),
-  table.header([Index], [Records used], [Records dropped], [Dispersion], [Final-year index],),
+  table.header([Index], [Records used], [Records dropped], [Dispersion], [Index 2021],),
   table.hline(),
-  [A], [132], [0], [1,213], [0.563],
-  [B], [132], [0], [3,011], [0.499],
+  [A], [132], [0], [1,213], [0.56],
+  [B], [132], [0], [3,011], [0.50],
 )
-Both indices equal 1 in their first year. In 2021 index A is 0.56 and index B is 0.50. The largest difference in any year is 0.08 (2018). Most of the gap comes from the 1% a year effort creep assumed for index B.
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Dispersion: Pearson chi-squared divided by the residual degrees of freedom, the quasi-Poisson scale (variance = dispersion × mean)."))
+Both indices fall from 1 in 2000 to 0.56 (index A) and 0.50 (index B) in 2021. The largest difference in any year is 0.08 (2018). Without the assumed creep, index B would be 0.61 in 2021 (index A: 0.56); the creep lowers it by 19% by 2021. The mean absolute difference between the indices is 0.05 with the creep and 0.03 without it. The remaining difference comes from fitting quarter rather than cell--quarter stratum effects.
 
 = Checks
 <checks>
-Both models converged; largest score residual 4.241e-13 (should be near zero); the calculation finished without errors.
-
-Data used: Fiji fleet; six observed cell--quarter strata, 2000--2021. These are aggregated public records, so the model has no vessel effects, and no confidence intervals are given.
+Both models converged; largest absolute score at the estimates 4e-13.
 
 = Next step
 <next-step>
 Both indices go to the assessment team. The CPUE report sets out the methods and results.
 
-#emph[Inputs:] CPUE analysis A (CPUE analyst, Run 05 (round 1)); CPUE analysis B (CPUE analyst, Run 06 (round 1)).
+#emph[Inputs:] CPUE analysis A (CPUE analyst, Run 05, round 1); CPUE analysis B (CPUE analyst, Run 06, round 1).
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-cpue/commit/4009d908f69b7e8fdd4a775c7ca936acd2566a77")[Code 4009d908] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/2a2a0b45f05ca56bd045dc38cecdbe6fb4570902")[Workflow 2a2a0b45] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-cpue/commit/54dc3728b8434442faa52cfc5f9d58889ef114d3")[Code 54dc3728] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/f25ba871f10fb7ebaf7a56d3021f674f07a8f5e1")[Workflow f25ba871] · Image 9dea950a713b.
 
-Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[Source 1] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[Source 2].
+Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[WCPFC\_L\_PUBLIC\_BY\_YY\_QTR\_FLAG.zip] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[YB\_WCPFC\_2026-02-25.zip].
 
 ]
 

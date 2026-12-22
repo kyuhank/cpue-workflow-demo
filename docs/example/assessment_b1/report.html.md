@@ -20,7 +20,6 @@ format:
     toc: false
     include-in-header:
       text: |
-        #set page(background: image("report-watermark.svg", width: 100%, height: 100%), header: align(right, text(size: 7pt, weight: "bold", tracking: 0.8pt, fill: rgb("#a6442e"), "DEMONSTRATION – NOT FOR MANAGEMENT USE")))
         #set text(fill: rgb("#243649"), hyphenate: false)
         #set par(leading: 0.62em, justify: false)
         #show link: set text(fill: rgb("#17688a"))
@@ -38,10 +37,9 @@ execute:
 
 <style>
 body { max-width: 860px; margin: 24px auto; padding: 0 22px; font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #243649; background: #fff; }
-body::before { content: "DEMONSTRATION – not for management use"; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-50deg); font-size: 44px; font-weight: 700; color: rgba(166, 68, 46, 0.13); white-space: nowrap; pointer-events: none; z-index: 10; }
-.demo-strip { margin: 0 0 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #a6442e; text-align: right; }
+.demo-strip { margin: 0 0 10px; font-size: 12px; color: #7a8794; text-align: right; }
 .report-head { margin: 0 0 16px; }
-.report-head .kind { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+.report-head .kind { margin: 0; font-size: 12px; font-weight: 700; }
 .report-head h1 { font-size: 23px; font-weight: 650; line-height: 1.25; margin: 2px 0 0; }
 .report-head .meta { font-size: 13px; color: #5d6b78; margin: 3px 0 0; }
 .kind-data { border-bottom: 2px solid #2f6b4f; padding-bottom: 7px; }
@@ -50,17 +48,13 @@ body::before { content: "DEMONSTRATION – not for management use"; position: fi
 .kind-analysis .kind, .kind-analysis ~ h2 { color: #17688a; }
 .kind-summary { background: #f3f0f7; border-radius: 4px; padding: 10px 14px; }
 .kind-summary .kind, .kind-summary ~ h2 { color: #6b4f8a; }
-.kind-report { text-align: center; }
 .kind-report .kind, .kind-report ~ h2 { color: #1f3a5f; }
-.kind-report h1 { font-size: 27px; }
+.kind-report h1 { font-size: 25px; }
 .kind-report .subtitle { margin: 4px 0 10px; color: #5d6b78; }
 .report-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; margin: 0; padding: 7px 0; border-top: 2px solid #1f3a5f; border-bottom: 1px solid #1f3a5f; text-align: left; }
 .report-meta dt { font-size: 11px; color: #5d6b78; }
 .report-meta dd { margin: 0; font-size: 13px; }
-.report-box { background: #eef2f7; border-radius: 3px; padding: 9px 14px; margin: 12px 0; }
-.report-box.outline { background: none; border: 1.5px solid #1f3a5f; }
-.report-box .box-title { font-weight: 700; margin: 0 0 4px; }
-.report-box ol, .report-box ul { margin: 0; padding-left: 20px; }
+.caption { margin: 2px 0 12px; font-size: 13px; color: #4d5b68; }
 h2 { font-size: 16px; font-weight: 700; margin: 18px 0 6px; }
 p { margin: 8px 0; }
 a { color: #17688a; overflow-wrap: anywhere; }
@@ -72,12 +66,12 @@ th { font-weight: 600; color: #243649; border-bottom: 1px solid #8e9ba5; }
 .report-record p { margin: 4px 0; }
 .report-record a { color: #637485; }
 .cell-output-display { overflow-x: auto; }
-@media (max-width: 600px) { body { margin: 16px auto; padding: 0 14px; } body::before { font-size: 22px; } th, td { padding: 5px; } .report-meta { justify-content: flex-start; } }
+@media (max-width: 600px) { body { margin: 16px auto; padding: 0 14px; } th, td { padding: 5px; } .report-meta { justify-content: flex-start; } }
 </style>
 
 
 ```{=html}
-<p class="demo-strip">DEMONSTRATION – not for management use</p><header class="report-head kind-analysis"><p class="kind">ANALYSIS NOTE · WORKING DOCUMENT</p><h1>Assessment B1</h1><p class="meta">Assessment analyst · Run 12 (round 1) · Data 2000–2021</p></header>
+<p class="demo-strip">Teaching example with public data; not management advice</p><header class="report-head kind-analysis"><p class="kind">Analysis note</p><h1>Assessment B1</h1><p class="meta">Assessment analyst · Run 12 (round 1) · Data 2000–2021</p></header>
 ```
 
 
@@ -88,18 +82,23 @@ Fit a surplus-production model to CPUE index B and the annual catches, with the 
 
 ## Method
 
-Schaefer model with annual steps. Biomass starts at carrying capacity K in 2000. Only K is estimated, by least squares on the log index; catchability q follows directly from K. Catches are in tonnes.
+Schaefer surplus-production model with annual steps. Biomass in 2000 is set equal to the carrying capacity K, so B/K is measured against that starting biomass. Only K is estimated, by least squares on the log index; catchability q is estimated in closed form given K. Catches are in tonnes.
 
 
 ## Results
 
 ![](report_files/figure-html/unnamed-chunk-1-1.svg)
+```{=html}
+<p class="caption">Left: index B (points) and the fitted index (line). Right: biomass relative to K.</p>
+```
+
+
 
 <table>
  <thead>
   <tr>
-   <th style="text-align:right;"> Fixed r (/y) </th>
-   <th style="text-align:right;"> Capacity K (t) </th>
+   <th style="text-align:right;"> r (per year) </th>
+   <th style="text-align:right;"> K (t) </th>
    <th style="text-align:right;"> MSY = rK/4 (t) </th>
    <th style="text-align:left;"> Catchability q </th>
    <th style="text-align:right;"> B/K 2021 </th>
@@ -108,38 +107,36 @@ Schaefer model with annual steps. Biomass starts at carrying capacity K in 2000.
 <tbody>
   <tr>
    <td style="text-align:right;"> 0.25 </td>
-   <td style="text-align:right;"> 939,300 </td>
-   <td style="text-align:right;"> 58,710 </td>
-   <td style="text-align:left;"> 9.871e-07 </td>
-   <td style="text-align:right;"> 0.398 </td>
+   <td style="text-align:right;"> 939,000 </td>
+   <td style="text-align:right;"> 58,700 </td>
+   <td style="text-align:left;"> 9.87e-07 </td>
+   <td style="text-align:right;"> 0.40 </td>
   </tr>
 </tbody>
 </table>
 
 
-Assessment B1 uses CPUE index B with r = 0.25 per year: K is about 939,000 t, MSY about 58,700 t, and biomass at the start of 2021 is 0.40 of K. The left panel shows how closely the model follows index B.
+The root-mean-square log residual is 0.15.
 
 
 ## Checks
 
-The fit converged and the numerical checks passed; catch balance residual 5.821e-11 t (limit 9.45e-04 t); projected gradient -4.657e-10 (limit 1e-04); the calculation finished without errors.
-
-This is a teaching model: no confidence intervals are given, and stock-wide catches are paired with one fleet's CPUE only to illustrate the workflow.
+The fit converged and the numerical checks passed; catch balance error 6e-11 t (tolerance 9e-04 t); gradient for log K -5e-10 (tolerance 1e-04).
 
 
 ## Next step
 
 This fit goes to the assessment comparison and to the management trials.
 
-*Inputs:* Prepare inputs B (Assessment analyst, Run 08 (round 1)).
+*Inputs:* Prepare inputs B (Assessment analyst, Run 08, round 1).
 
 ```{=html}
 <footer class="report-record">
 ```
 
-[Saved results](report-data.json) · [Run record](record.json) · [Code f8782096](https://github.com/kyuhank/cpue-workflow-assessment/commit/f878209606680a10b701a0d6d734a15866deb199) · [Workflow 2a2a0b45](https://github.com/kyuhank/cpue-workflow-demo/commit/2a2a0b45f05ca56bd045dc38cecdbe6fb4570902) · Image 9dea950a713b.
+[Saved results](report-data.json) · [Run record](record.json) · [Code 82b206dc](https://github.com/kyuhank/cpue-workflow-assessment/commit/82b206dce4b55ba9ff7e4f941e5e272a8ea77c56) · [Workflow f25ba871](https://github.com/kyuhank/cpue-workflow-demo/commit/f25ba871f10fb7ebaf7a56d3021f674f07a8f5e1) · Image 9dea950a713b.
 
-Data: WCPFC/SPC public statistics. [Source 1](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [Source 2](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
+Data: WCPFC/SPC public statistics. [WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [YB_WCPFC_2026-02-25.zip](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 
 ```{=html}
 </footer>

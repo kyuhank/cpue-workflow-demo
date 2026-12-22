@@ -352,7 +352,6 @@
   inset: 6pt,
   stroke: none
 )
-#set page(background: image("report-watermark.svg", width: 100%, height: 100%), header: align(right, text(size: 7pt, weight: "bold", tracking: 0.8pt, fill: rgb("#a6442e"), "DEMONSTRATION – NOT FOR MANAGEMENT USE")))
 #set text(fill: rgb("#243649"), hyphenate: false)
 #set par(leading: 0.62em, justify: false)
 #show link: set text(fill: rgb("#17688a"))
@@ -377,8 +376,11 @@
   doc,
 )
 
+#set document(title: "Prepare inputs A", author: "Assessment analyst")
+#set page(header: align(right, text(size: 7pt, fill: rgb("#7a8794"), "Teaching example with public data; not management advice")))
+#set par(justify: false)
 #show heading: it => block(above: 10pt, below: 5pt, text(size: 10.5pt, weight: "bold", fill: rgb("#17688a"), it.body))
-#block(width: 100%, below: 12pt, inset: (left: 9pt, y: 4pt), stroke: (left: 3pt + rgb("#17688a")))[#text(size: 7.5pt, weight: "bold", tracking: 0.9pt, fill: rgb("#17688a"), "ANALYSIS NOTE · WORKING DOCUMENT") \ #text(size: 15pt, weight: "bold", "Prepare inputs A") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "Assessment analyst · Run 07 (round 1) · Data 2000–2021")]
+#block(width: 100%, below: 12pt, inset: (left: 9pt, y: 4pt), stroke: (left: 3pt + rgb("#17688a")))[#text(size: 8pt, weight: "bold", fill: rgb("#17688a"), "Analysis note") \ #text(size: 15pt, weight: "bold", "Prepare inputs A") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "Assessment analyst · Run 07 (round 1) · Data 2000–2021")]
 = Purpose
 <purpose>
 Join CPUE index A to the annual catches, year by year, to make the input file for assessments A1 and A2.
@@ -394,23 +396,23 @@ Join CPUE index A to the annual catches, year by year, to make the input file fo
   table.hline(),
   [22], [2000--2021], [0.563], [70,329],
 )
-Catch rates from one selected fleet are paired with stock-wide catches only to illustrate the workflow.
+The catch rates come from one fleet and the catches from the whole stock. They are paired here only to show the workflow.
 
 = Checks
 <checks>
-Years unique and consecutive; index values positive; catches non-negative; the calculation finished without errors.
+Years unique and consecutive; index values positive; catches non-negative.
 
 = Next step
 <next-step>
 Assessments A1 and A2 read this file.
 
-#emph[Inputs:] CPUE analysis A (CPUE analyst, Run 05 (round 1)); Extract data (Data analyst, Run 04 (round 1)).
+#emph[Inputs:] CPUE analysis A (CPUE analyst, Run 05, round 1); Extract (Data analyst, Run 04, round 1).
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-assessment/commit/f878209606680a10b701a0d6d734a15866deb199")[Code f8782096] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/2a2a0b45f05ca56bd045dc38cecdbe6fb4570902")[Workflow 2a2a0b45] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-assessment/commit/82b206dce4b55ba9ff7e4f941e5e272a8ea77c56")[Code 82b206dc] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/f25ba871f10fb7ebaf7a56d3021f674f07a8f5e1")[Workflow f25ba871] · Image 9dea950a713b.
 
-Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[Source 1] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[Source 2].
+Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[WCPFC\_L\_PUBLIC\_BY\_YY\_QTR\_FLAG.zip] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[YB\_WCPFC\_2026-02-25.zip].
 
 ]
 

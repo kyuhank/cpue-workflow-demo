@@ -20,7 +20,6 @@ format:
     toc: false
     include-in-header:
       text: |
-        #set page(background: image("report-watermark.svg", width: 100%, height: 100%), header: align(right, text(size: 7pt, weight: "bold", tracking: 0.8pt, fill: rgb("#a6442e"), "DEMONSTRATION – NOT FOR MANAGEMENT USE")))
         #set text(fill: rgb("#243649"), hyphenate: false)
         #set par(leading: 0.62em, justify: false)
         #show link: set text(fill: rgb("#17688a"))
@@ -38,10 +37,9 @@ execute:
 
 <style>
 body { max-width: 860px; margin: 24px auto; padding: 0 22px; font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #243649; background: #fff; }
-body::before { content: "DEMONSTRATION – not for management use"; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-50deg); font-size: 44px; font-weight: 700; color: rgba(166, 68, 46, 0.13); white-space: nowrap; pointer-events: none; z-index: 10; }
-.demo-strip { margin: 0 0 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #a6442e; text-align: right; }
+.demo-strip { margin: 0 0 10px; font-size: 12px; color: #7a8794; text-align: right; }
 .report-head { margin: 0 0 16px; }
-.report-head .kind { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+.report-head .kind { margin: 0; font-size: 12px; font-weight: 700; }
 .report-head h1 { font-size: 23px; font-weight: 650; line-height: 1.25; margin: 2px 0 0; }
 .report-head .meta { font-size: 13px; color: #5d6b78; margin: 3px 0 0; }
 .kind-data { border-bottom: 2px solid #2f6b4f; padding-bottom: 7px; }
@@ -50,17 +48,13 @@ body::before { content: "DEMONSTRATION – not for management use"; position: fi
 .kind-analysis .kind, .kind-analysis ~ h2 { color: #17688a; }
 .kind-summary { background: #f3f0f7; border-radius: 4px; padding: 10px 14px; }
 .kind-summary .kind, .kind-summary ~ h2 { color: #6b4f8a; }
-.kind-report { text-align: center; }
 .kind-report .kind, .kind-report ~ h2 { color: #1f3a5f; }
-.kind-report h1 { font-size: 27px; }
+.kind-report h1 { font-size: 25px; }
 .kind-report .subtitle { margin: 4px 0 10px; color: #5d6b78; }
 .report-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; margin: 0; padding: 7px 0; border-top: 2px solid #1f3a5f; border-bottom: 1px solid #1f3a5f; text-align: left; }
 .report-meta dt { font-size: 11px; color: #5d6b78; }
 .report-meta dd { margin: 0; font-size: 13px; }
-.report-box { background: #eef2f7; border-radius: 3px; padding: 9px 14px; margin: 12px 0; }
-.report-box.outline { background: none; border: 1.5px solid #1f3a5f; }
-.report-box .box-title { font-weight: 700; margin: 0 0 4px; }
-.report-box ol, .report-box ul { margin: 0; padding-left: 20px; }
+.caption { margin: 2px 0 12px; font-size: 13px; color: #4d5b68; }
 h2 { font-size: 16px; font-weight: 700; margin: 18px 0 6px; }
 p { margin: 8px 0; }
 a { color: #17688a; overflow-wrap: anywhere; }
@@ -72,23 +66,23 @@ th { font-weight: 600; color: #243649; border-bottom: 1px solid #8e9ba5; }
 .report-record p { margin: 4px 0; }
 .report-record a { color: #637485; }
 .cell-output-display { overflow-x: auto; }
-@media (max-width: 600px) { body { margin: 16px auto; padding: 0 14px; } body::before { font-size: 22px; } th, td { padding: 5px; } .report-meta { justify-content: flex-start; } }
+@media (max-width: 600px) { body { margin: 16px auto; padding: 0 14px; } th, td { padding: 5px; } .report-meta { justify-content: flex-start; } }
 </style>
 
 
 ```{=html}
-<p class="demo-strip">DEMONSTRATION – not for management use</p><header class="report-head kind-analysis"><p class="kind">ANALYSIS NOTE · WORKING DOCUMENT</p><h1>Prepare MSE</h1><p class="meta">MSE analyst · Run 16 (round 1) · Data to 2021</p></header>
+<p class="demo-strip">Teaching example with public data; not management advice</p><header class="report-head kind-analysis"><p class="kind">Analysis note</p><h1>Prepare MSE</h1><p class="meta">MSE analyst · Run 16 (round 1) · Data to 2021</p></header>
 ```
 
 
 ## Purpose
 
-Set up the operating models for the management trials, so that every harvest rule is tested on the same simulated stocks and the same random errors.
+Set up the operating models for the management trials, so that every harvest control rule is tested on the same simulated stocks and the same random errors.
 
 
 ## Operating models
 
-The operating models are the four fitted assessments. Each keeps its own K, r and q and starts in 2022 from the biomass its assessment projects after the last catch. Each year, random errors change stock growth (CV 20%) and the index seen by the rule (CV 15%). The errors are drawn once from seed 20260915 and reused for every rule.
+The operating models are the four fitted assessments. Each keeps its own K, r and q and starts from its biomass at the start of 2022, after the 2021 catch. Each year, random errors change stock growth (CV 20%) and the index seen by the rule (CV 15%).
 
 
 
@@ -97,10 +91,11 @@ The operating models are the four fitted assessments. Each keeps its own K, r an
   <tr>
    <th style="text-align:left;"> Model </th>
    <th style="text-align:left;"> Index </th>
-   <th style="text-align:right;"> r (/y) </th>
+   <th style="text-align:right;"> r (per year) </th>
    <th style="text-align:right;"> K (t) </th>
-   <th style="text-align:right;"> Starting B/K (2022) </th>
-   <th style="text-align:right;"> Reference catch (t/y) </th>
+   <th style="text-align:right;"> MSY (t) </th>
+   <th style="text-align:right;"> B/K start of 2022 </th>
+   <th style="text-align:right;"> Reference catch / MSY </th>
   </tr>
  </thead>
 <tbody>
@@ -109,58 +104,64 @@ The operating models are the four fitted assessments. Each keeps its own K, r an
    <td style="text-align:left;"> A </td>
    <td style="text-align:right;"> 0.25 </td>
    <td style="text-align:right;"> 1,030,000 </td>
-   <td style="text-align:right;"> 0.495 </td>
-   <td style="text-align:right;"> 73,600 </td>
+   <td style="text-align:right;"> 64,300 </td>
+   <td style="text-align:right;"> 0.50 </td>
+   <td style="text-align:right;"> 1.14 </td>
   </tr>
   <tr>
    <td style="text-align:left;"> A2 </td>
    <td style="text-align:left;"> A </td>
    <td style="text-align:right;"> 0.30 </td>
    <td style="text-align:right;"> 890,000 </td>
-   <td style="text-align:right;"> 0.491 </td>
-   <td style="text-align:right;"> 73,600 </td>
+   <td style="text-align:right;"> 66,800 </td>
+   <td style="text-align:right;"> 0.49 </td>
+   <td style="text-align:right;"> 1.10 </td>
   </tr>
   <tr>
    <td style="text-align:left;"> B1 </td>
    <td style="text-align:left;"> B </td>
    <td style="text-align:right;"> 0.25 </td>
    <td style="text-align:right;"> 939,000 </td>
-   <td style="text-align:right;"> 0.383 </td>
-   <td style="text-align:right;"> 73,600 </td>
+   <td style="text-align:right;"> 58,700 </td>
+   <td style="text-align:right;"> 0.38 </td>
+   <td style="text-align:right;"> 1.25 </td>
   </tr>
   <tr>
    <td style="text-align:left;"> B2 </td>
    <td style="text-align:left;"> B </td>
    <td style="text-align:right;"> 0.30 </td>
    <td style="text-align:right;"> 823,000 </td>
-   <td style="text-align:right;"> 0.380 </td>
-   <td style="text-align:right;"> 73,600 </td>
+   <td style="text-align:right;"> 61,700 </td>
+   <td style="text-align:right;"> 0.38 </td>
+   <td style="text-align:right;"> 1.19 </td>
   </tr>
 </tbody>
 </table>
 
 
-Each rule is tested on 4 models × 2 growth scenarios (Baseline growth and Growth dip and recovery) × 20 replicates = 160 trials, each 15 years long. The reference catch is the mean catch of the last three assessment years.
+The reference catch, 73,600 t, is the mean catch of 2019–2021; it is above MSY in all four cases (MSY 58,700–66,800 t), so biomass is expected to decline under a constant catch at this level.
+
+Each rule is tested on 4 models × 2 growth scenarios × 20 replicates = 160 trials, 2022–2036. The growth scenarios are r as estimated and r reduced by 30% in 2022–2027. Each trial has its own seed (160 seeds derived from 20260915). The errors are drawn once and reused for every rule.
 
 
 ## Checks
 
-160 saved error streams match the trial design; the calculation finished without errors.
+160 saved error streams match the trial design.
 
 
 ## Next step
 
 The constant catch, index and buffered rules run on these same trials.
 
-*Inputs:* Assessment A1 (Assessment analyst, Run 10 (round 1)); Assessment A2 (Assessment analyst, Run 11 (round 1)); Assessment B1 (Assessment analyst, Run 12 (round 1)); Assessment B2 (Assessment analyst, Run 13 (round 1)).
+*Inputs:* Assessment A1 (Assessment analyst, Run 10, round 1); Assessment A2 (Assessment analyst, Run 11, round 1); Assessment B1 (Assessment analyst, Run 12, round 1); Assessment B2 (Assessment analyst, Run 13, round 1).
 
 ```{=html}
 <footer class="report-record">
 ```
 
-[Saved results](report-data.json) · [Run record](record.json) · [Code c4e21b4e](https://github.com/kyuhank/cpue-workflow-mse/commit/c4e21b4e51358b1bfa717d8b218f26c8c0fcffce) · [Workflow 2a2a0b45](https://github.com/kyuhank/cpue-workflow-demo/commit/2a2a0b45f05ca56bd045dc38cecdbe6fb4570902) · Image 9dea950a713b.
+[Saved results](report-data.json) · [Run record](record.json) · [Code 7ac83a31](https://github.com/kyuhank/cpue-workflow-mse/commit/7ac83a3124e3120e465692ef565e9c957c51da84) · [Workflow f25ba871](https://github.com/kyuhank/cpue-workflow-demo/commit/f25ba871f10fb7ebaf7a56d3021f674f07a8f5e1) · Image 9dea950a713b.
 
-Data: WCPFC/SPC public statistics. [Source 1](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [Source 2](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
+Data: WCPFC/SPC public statistics. [WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [YB_WCPFC_2026-02-25.zip](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 
 ```{=html}
 </footer>

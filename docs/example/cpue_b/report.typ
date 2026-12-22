@@ -352,7 +352,6 @@
   inset: 6pt,
   stroke: none
 )
-#set page(background: image("report-watermark.svg", width: 100%, height: 100%), header: align(right, text(size: 7pt, weight: "bold", tracking: 0.8pt, fill: rgb("#a6442e"), "DEMONSTRATION – NOT FOR MANAGEMENT USE")))
 #set text(fill: rgb("#243649"), hyphenate: false)
 #set par(leading: 0.62em, justify: false)
 #show link: set text(fill: rgb("#17688a"))
@@ -377,15 +376,20 @@
   doc,
 )
 
+#set document(title: "CPUE analysis B", author: "CPUE analyst")
+#set page(header: align(right, text(size: 7pt, fill: rgb("#7a8794"), "Teaching example with public data; not management advice")))
+#set par(justify: false)
 #show heading: it => block(above: 10pt, below: 5pt, text(size: 10.5pt, weight: "bold", fill: rgb("#17688a"), it.body))
-#block(width: 100%, below: 12pt, inset: (left: 9pt, y: 4pt), stroke: (left: 3pt + rgb("#17688a")))[#text(size: 7.5pt, weight: "bold", tracking: 0.9pt, fill: rgb("#17688a"), "ANALYSIS NOTE · WORKING DOCUMENT") \ #text(size: 15pt, weight: "bold", "CPUE analysis B") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "CPUE analyst · Run 06 (round 1) · Data 2000–2021")]
+#block(width: 100%, below: 12pt, inset: (left: 9pt, y: 4pt), stroke: (left: 3pt + rgb("#17688a")))[#text(size: 8pt, weight: "bold", fill: rgb("#17688a"), "Analysis note") \ #text(size: 15pt, weight: "bold", "CPUE analysis B") \ #text(size: 8.5pt, fill: rgb("#5d6b78"), "CPUE analyst · Run 06 (round 1) · Data 2000–2021")]
 = Purpose
 <purpose>
 Estimate an alternative catch-rate index with a simpler model and an assumed rise in fishing power (effort creep of 1% a year), to show how much the index depends on these choices.
 
 = Method
 <method>
-Quasipoisson GLM with year and quarter effects, with log(hooks) as an offset. The index for each year is the average predicted catch per 1,000 hooks over the six fixed strata, each given equal weight. Nominal CPUE is shown for comparison (nominal = 1,000 × annual fish / annual hooks). The relative index passed to assessment equals 1 in its first year (2000).
+Data: Fiji fleet; six observed cell--quarter strata, 2000--2021. The public records are aggregated by fleet, cell and quarter, so there are no vessel effects.
+
+Quasi-Poisson GLM with year and quarter effects, with log(hooks) as an offset. The index for each year is the average predicted catch per 1,000 hooks over the six fixed strata, each given equal weight. Nominal CPUE is shown for comparison (nominal = 1,000 × annual fish / annual hooks). The relative index passed to assessment equals 1 in its first year (2000).
 
 This index assumes effort creep of 1% a year: each hook is taken to catch 1% more than a hook set a year earlier, so a hook in 2021 counts as 1.23 hooks of 2000. Its standardised CPUE is per 1,000 hooks of 2000 fishing power. The rate is assumed, not estimated; it makes the index fall about 1% a year faster than it would without creep.
 
@@ -396,31 +400,30 @@ No effort filter was applied.
 #box(image("report_files/figure-typst/unnamed-chunk-1-1.svg"))
 
 #table(
-  columns: (19.12%, 23.53%, 41.18%, 16.18%),
+  columns: 4,
   align: (right,right,right,right,),
-  table.header([Records used], [Records dropped], [Index 2021 (first year = 1)], [Dispersion],),
+  table.header([Records used], [Records dropped], [Index 2021 (2000 = 1)], [Dispersion],),
   table.hline(),
   [132], [0], [0.499], [3,011],
 )
-The standardised index falls from 1.00 in 2000 to 0.50 in 2021. Dispersion (Pearson statistic divided by residual degrees of freedom) is 3,011. Values far above 1 mean much more variation than a Poisson model assumes; the quasipoisson fit allows for this.
+#block(above: 2pt, below: 8pt, text(size: 8pt, fill: rgb("#4d5b68"), "Dispersion: Pearson chi-squared divided by the residual degrees of freedom, the quasi-Poisson scale (variance = dispersion × mean)."))
+The standardised index falls from 1.00 in 2000 to 0.50 in 2021.
 
 = Checks
 <checks>
-The model converged; largest score residual 9.992e-16 (should be near zero); the calculation finished without errors.
-
-Data used: Fiji fleet; six observed cell--quarter strata, 2000--2021. These are aggregated public records, so the model has no vessel effects, and no confidence intervals are given.
+The model converged; largest absolute score at the estimates 1e-15.
 
 = Next step
 <next-step>
 Index B goes to the assessment team (Prepare inputs B) and to the CPUE comparison.
 
-#emph[Inputs:] Extract data (Data analyst, Run 04 (round 1)).
+#emph[Inputs:] Extract (Data analyst, Run 04, round 1).
 
 #block(above: 12pt, width: 100%, stroke: (top: 0.5pt + rgb("#dce3e8")), inset: (top: 5pt))[
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
-Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-cpue/commit/4009d908f69b7e8fdd4a775c7ca936acd2566a77")[Code 4009d908] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/2a2a0b45f05ca56bd045dc38cecdbe6fb4570902")[Workflow 2a2a0b45] · Image 9dea950a713b.
+Saved files: report-data.json · record.json · #link("https://github.com/kyuhank/cpue-workflow-cpue/commit/54dc3728b8434442faa52cfc5f9d58889ef114d3")[Code 54dc3728] · #link("https://github.com/kyuhank/cpue-workflow-demo/commit/f25ba871f10fb7ebaf7a56d3021f674f07a8f5e1")[Workflow f25ba871] · Image 9dea950a713b.
 
-Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[Source 1] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[Source 2].
+Data: WCPFC/SPC public statistics. #link("https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip")[WCPFC\_L\_PUBLIC\_BY\_YY\_QTR\_FLAG.zip] · #link("https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip")[YB\_WCPFC\_2026-02-25.zip].
 
 ]
 
