@@ -38,7 +38,8 @@ offline_package_sources <- function(
   receipts <- list()
   for (package in closure$order) {
     version <- unname(installed[package, "Version"])
-    if (!grepl("^[A-Za-z][A-Za-z0-9.]*$", package) || !grepl("^[0-9][A-Za-z0-9.-]*$", version)) stop("Invalid host package identity")
+    if (!grepl("^[A-Za-z][A-Za-z0-9.]*$", package) || !grepl("^[0-9][A-Za-z0-9.-]*$",
+      version)) stop("Invalid host package identity")
     name <- paste0(package, "_", version, ".tar.gz")
     source <- source_path(cache, name, exists = FALSE)
     if (!file.exists(source) || dir.exists(source)) stop("Missing source archive: ", name)
@@ -53,11 +54,13 @@ offline_package_sources <- function(
       },
       finally = unlink(temporary, recursive = TRUE)
     )
-    if (!identical(unname(description[1L, "Package"]), package) || !identical(unname(description[1L, "Version"]), version)) {
+    if (!identical(unname(description[1L, "Package"]), package) ||
+      !identical(unname(description[1L, "Version"]), version)) {
       stop("Package source differs from the installed version: ", name)
     }
     target <- file.path(destination, name)
-    if (!file.copy(source, target, overwrite = FALSE) || !identical(file_sha256(source), file_sha256(target))) stop("Cannot preserve package source: ", name)
+    if (!file.copy(source, target, overwrite = FALSE) || !identical(file_sha256(source),
+      file_sha256(target))) stop("Cannot preserve package source: ", name)
     dependencies <- unlist(tools::package_dependencies(package,
       db = installed,
       which = c("Depends", "Imports", "LinkingTo"), recursive = FALSE
@@ -65,7 +68,8 @@ offline_package_sources <- function(
     receipts[[package]] <- list(
       package = package, version = version, file = name, sha256 = file_sha256(target),
       dependencies = as.list(intersect(dependencies, closure$order)),
-      system_requirements = if ("SystemRequirements" %in% colnames(description)) unname(description[1L, "SystemRequirements"]) else NULL
+      system_requirements = if ("SystemRequirements" %in% colnames(description))
+        unname(description[1L, "SystemRequirements"]) else NULL
     )
   }
   receipt <- list(
@@ -74,8 +78,10 @@ offline_package_sources <- function(
     prerequisites = "R with development headers, Make, Docker and the C/C++ compiler/toolchain required by these package sources."
   )
   json_write(receipt, file.path(destination, "packages.json"))
-  table <- do.call(rbind, lapply(receipts, function(item) as.data.frame(item[c("package", "version", "file", "sha256")], stringsAsFactors = FALSE)))
-  utils::write.table(table, file.path(destination, "sources.tsv"), sep = "\t", quote = FALSE, row.names = FALSE, na = "", eol = "\n")
+  table <- do.call(rbind, lapply(receipts, function(item) as.data.frame(item[c("package", "version", "file", "sha256")],
+    stringsAsFactors = FALSE)))
+  utils::write.table(table, file.path(destination, "sources.tsv"), sep = "\t", quote = FALSE, row.names = FALSE,
+    na = "", eol = "\n")
   receipt
 }
 offline_install_script <- function(path, manifest_sha256) {
@@ -95,7 +101,8 @@ offline_install_script <- function(path, manifest_sha256) {
     "  if (!is.null(attr(output, 'status')) || !length(output) || !grepl('^[a-f0-9]{64}[[:space:]]', output[[1L]])) stop('Cannot verify source checksum')",
     "  substring(output[[1L]], 1L, 64L)",
     "}",
-    paste0("if (!identical(sha256(file.path(sources, 'sources.tsv')), '", manifest_sha256, "')) stop('Package source list checksum differs')"),
+    paste0("if (!identical(sha256(file.path(sources, 'sources.tsv')), '", manifest_sha256,
+    "')) stop('Package source list checksum differs')"),
     "manifest <- read.delim(file.path(sources, 'sources.tsv'), colClasses = 'character', check.names = FALSE)",
     "if (!identical(names(manifest), c('package', 'version', 'file', 'sha256')) || !nrow(manifest) || anyDuplicated(manifest$package)) stop('Invalid preserved package list')",
     "for (i in seq_len(nrow(manifest))) {",
@@ -132,20 +139,26 @@ prepare_offline <- function(bundle, output, package_sources) {
   release_unpack(bundle, project)
   required <- c(
     "index.html", "offline.html", "R/local.R", "scripts/run-local.R", "scripts/local.sh",
-    "R/sources.R", "R/workflow.R", "R/runtime.R", "scripts/offline.R", "runtime-catalogue.json", "reference/state.json", "Makefile"
+    "R/sources.R", "R/workflow.R", "R/runtime.R", "scripts/offline.R", "runtime-catalogue.json", "reference/state.json",
+    "Makefile"
   )
-  if (!all(file.exists(file.path(project, required)))) stop("Use a completed full release ZIP containing the local interface, R server, sources and saved results")
+  if (!all(file.exists(file.path(project, required))))
+    stop("Use a completed full release ZIP containing the local interface, R server, sources and saved results")
   state <- json_read(file.path(project, "reference/state.json"))
-  if (!identical(state$schema_version, 2L) || !length(state$records)) stop("The offline share requires completed schema2 results")
+  if (!identical(state$schema_version, 2L) ||
+    !length(state$records)) stop("The offline share requires completed schema2 results")
   original_manifest <- file_sha256(file.path(project, "SHA256SUMS.json"))
   packages <- offline_package_sources(package_sources, file.path(stage, "host-r-packages"))
-  offline_install_script(file.path(stage, "offline-host-install.R"), file_sha256(file.path(stage, "host-r-packages/sources.tsv")))
+  offline_install_script(file.path(stage, "offline-host-install.R"),
+    file_sha256(file.path(stage, "host-r-packages/sources.tsv")))
   offline_archives(project, file.path(stage, "runtime-copy"), mode = "save")
-  if (!identical(file_sha256(file.path(project, "SHA256SUMS.json")), original_manifest)) stop("The preserved workflow manifest changed")
+  if (!identical(file_sha256(file.path(project, "SHA256SUMS.json")),
+    original_manifest)) stop("The preserved workflow manifest changed")
   json_write(
     list(
       schema_version = 1L, input_bundle = basename(bundle), input_bundle_sha256 = file_sha256(bundle),
-      workflow_manifest_sha256 = original_manifest, host_packages_sha256 = file_sha256(file.path(stage, "host-r-packages/packages.json")),
+      workflow_manifest_sha256 = original_manifest, host_packages_sha256 = file_sha256(file.path(stage,
+      "host-r-packages/packages.json")),
       runtime_archives_sha256 = file_sha256(file.path(stage, "runtime-copy/runtime-archives.json")),
       created_utc = format(Sys.time(), tz = "UTC", usetz = TRUE),
       note = "workflow/ retains the original release and its manifest. Host package sources and image archives are separate preserved layers."
@@ -154,7 +167,8 @@ prepare_offline <- function(bundle, output, package_sources) {
   )
   writeLines(
     c(
-      "# Local fisheries workflow", "", "Open workflow/index.html to read the saved results. To calculate locally without CRAN or registry access:", "",
+      "# Local fisheries workflow", "",
+      "Open workflow/index.html to read the saved results. To calculate locally without CRAN or registry access:", "",
       "1. Provide R with development headers, Make, Docker and a suitable C/C++ compiler. Verify this directory's published checksums.",
       "2. Run `Rscript offline-host-install.R --library /your/offline-R-library` to verify and install the preserved host packages.",
       "3. Run `R_LIBS_USER=/your/offline-R-library Rscript workflow/scripts/offline.R archive-load runtime-copy`, then `R_LIBS_USER=/your/offline-R-library make -C workflow local`.", "",
@@ -172,7 +186,8 @@ prepare_offline <- function(bundle, output, package_sources) {
   release_manifest(stage, verify = FALSE)
   if (!file.rename(stage, output)) stop("Cannot publish the prepared local share directory")
   cat(output, "\n")
-  invisible(list(directory = output, packages = length(packages$packages), workflow_manifest_sha256 = original_manifest))
+  invisible(list(directory = output, packages = length(packages$packages),
+    workflow_manifest_sha256 = original_manifest))
 }
 prepare_offline_main <- function(args = commandArgs(TRUE)) {
   script <- sub("^--file=", "", commandArgs()[startsWith(commandArgs(), "--file=")][[1L]])
@@ -184,7 +199,8 @@ prepare_offline_main <- function(args = commandArgs(TRUE)) {
   options <- list(bundle = NULL, output = NULL, package_sources = NULL)
   while (length(args)) {
     key <- gsub("-", "_", sub("^--", "", args[[1L]]))
-    if (!startsWith(args[[1L]], "--") || !key %in% names(options) || length(args) < 2L) stop("Use --bundle RELEASE.zip --output NEW-DIRECTORY --package-sources SOURCE-CACHE")
+    if (!startsWith(args[[1L]], "--") || !key %in% names(options) ||
+      length(args) < 2L) stop("Use --bundle RELEASE.zip --output NEW-DIRECTORY --package-sources SOURCE-CACHE")
     options[[key]] <- args[[2L]]
     args <- args[-c(1L, 2L)]
   }

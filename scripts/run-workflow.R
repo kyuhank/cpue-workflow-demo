@@ -46,7 +46,8 @@ if (exists("runtime_mode", mode = "function") && identical(runtime_mode(), "proc
 }
 settings <- if (is.null(options_cli$settings)) list() else json_read(options_cli$settings)
 if (isTRUE(options_cli$offline)) Sys.setenv(PAPER_OFFLINE = "1")
-execution <- list(max_workers = as.integer(options_cli$max_workers), offline = isTRUE(options_cli$offline), local = isTRUE(options_cli$local))
+execution <- list(max_workers = as.integer(options_cli$max_workers), offline = isTRUE(options_cli$offline),
+  local = isTRUE(options_cli$local))
 workflow <- new_workflow(options_cli$output,
   settings = settings, source_lock = options_cli$source_lock, execution = execution,
   notify = function(event, state, output = NULL) {

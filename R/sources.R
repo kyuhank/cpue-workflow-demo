@@ -56,7 +56,8 @@ value_sha256 <- function(value) digest::digest(json_encode(value), algo = "sha25
 
 source_groups <- list(
   cpue = c("submission", "qc", "database", "extract", "cpue_a", "cpue_b", "cpue_summary", "cpue_report"),
-  assessment = c("prepare_a", "prepare_b", "assessment_a1", "assessment_a2", "assessment_b1", "assessment_b2", "assessment_summary", "assessment_report"),
+  assessment = c("prepare_a", "prepare_b", "assessment_a1", "assessment_a2", "assessment_b1", "assessment_b2",
+    "assessment_summary", "assessment_report"),
   mse = c("mse_prepare", "mse_constant", "mse_index", "mse_buffered", "mse_summary", "mse_report")
 )
 source_group <- function(key) {
@@ -111,19 +112,26 @@ source_pin_coordinator <- function(root) {
   # Commit source first; generated pages and run outputs can follow separately.
   commit <- source_git(root, c("rev-parse", "HEAD"))
   tracked <- source_git(root, c("ls-tree", "-r", "--name-only", commit))
-  selected <- tracked[grepl("^(R/|app/|tests-r/|\\.github/workflows/|scripts/.*\\.(R|sh)$|workflow/.*\\.(json|sql|qmd|R)$|data/)", tracked) |
-    tracked %in% c("Makefile", "README.md", "OFFLINE.md", "ADAPT.md", "LICENSE", "THIRD_PARTY.md", "CITATION.cff", "build-info.json", "source-lock.template.json", "source-files.sha256.json", "runtime-overrides.json")]
+  selected <- tracked[grepl(
+    "^(R/|app/|tests-r/|\\.github/workflows/|scripts/.*\\.(R|sh)$|workflow/.*\\.(json|sql|qmd|R)$|data/)", tracked
+  ) |
+    tracked %in% c("Makefile", "README.md", "OFFLINE.md", "ADAPT.md", "LICENSE", "THIRD_PARTY.md", "CITATION.cff",
+      "build-info.json", "source-lock.template.json", "source-files.sha256.json", "runtime-overrides.json")]
   receipt <- file.path(root, "data/public-data.json")
   if (file.exists(receipt)) selected <- union(selected, json_read(receipt)$adapter$path)
-  required <- c("R/workflow.R", "R/sources.R", "R/inputs.R", "R/runtime.R", "R/cloud.R", "scripts/run-workflow.R", "scripts/run-live.R", "Makefile")
+  required <- c("R/workflow.R", "R/sources.R", "R/inputs.R", "R/runtime.R", "R/cloud.R", "scripts/run-workflow.R",
+    "scripts/run-live.R", "Makefile")
   if (!all(required %in% selected)) stop("Commit the coordinator sources before hydration")
   hashes <- lapply(setNames(selected, selected), function(name) {
-    expected <- digest::digest(source_git(root, c("show", paste0(commit, ":", name)), raw = TRUE), algo = "sha256", serialize = FALSE)
-    if (!identical(file_sha256(source_path(root, name)), expected)) stop("Coordinator source differs from its commit: ", name)
+    expected <- digest::digest(source_git(root, c("show", paste0(commit, ":", name)), raw = TRUE),
+      algo = "sha256", serialize = FALSE)
+    if (!identical(file_sha256(source_path(root, name)), expected))
+      stop("Coordinator source differs from its commit: ", name)
     expected
   })
   json_write(
-    list(schema_version = 1L, repository = "https://github.com/kyuhank/cpue-workflow-demo", commit = commit, files = hashes),
+    list(schema_version = 1L, repository = "https://github.com/kyuhank/cpue-workflow-demo", commit = commit,
+      files = hashes),
     file.path(root, "coordinator-origin.json")
   )
   invisible(commit)
@@ -135,7 +143,8 @@ new_sources <- function(root, source_lock = "source-lock.json") {
   lock <- json_read(lock_path)
   allowed <- c("schema_version", "repositories", "libraries", "snapshot_manifest")
   if (!identical(lock$schema_version, 1L) || !all(names(lock) %in% allowed) ||
-    !setequal(names(lock$repositories), names(source_groups)) || !setequal(names(lock$libraries), names(source_groups))) {
+    !setequal(names(lock$repositories), names(source_groups)) ||
+    !setequal(names(lock$libraries), names(source_groups))) {
     stop("Invalid source lock")
   }
   sources <- new.env(parent = emptyenv())
@@ -147,15 +156,18 @@ new_sources <- function(root, source_lock = "source-lock.json") {
   sources$files <- list()
   sources$snapshot <- !is.null(lock$snapshot_manifest)
   manifest <- if (sources$snapshot) json_read(source_path(dirname(lock_path), lock$snapshot_manifest)) else NULL
-  if (sources$snapshot && (!identical(manifest$schema_version, 1L) || !length(manifest$sources))) stop("Invalid source origin manifest")
-  sources$manifest_hash <- if (sources$snapshot) file_sha256(source_path(dirname(lock_path), lock$snapshot_manifest)) else NULL
+  if (sources$snapshot && (!identical(manifest$schema_version, 1L) || !length(manifest$sources)))
+    stop("Invalid source origin manifest")
+  sources$manifest_hash <- if (sources$snapshot)
+    file_sha256(source_path(dirname(lock_path), lock$snapshot_manifest)) else NULL
   for (group in names(source_groups)) {
     spec <- lock$repositories[[group]]
     expected <- paste0("https://github.com/kyuhank/cpue-workflow-", group)
     if (!setequal(names(spec), c("repository", "commit", "checkout", "jobs")) ||
       !identical(spec$repository, expected) || !grepl("^[a-f0-9]{40}$", spec$commit %||% "") ||
       !identical(unlist(spec$jobs, use.names = FALSE), source_groups[[group]]) ||
-      (!identical(lock$libraries[[group]]$repository, group) || !identical(lock$libraries[[group]]$path, paste0("R/", group, ".R")))) {
+      (!identical(lock$libraries[[group]]$repository, group) ||
+        !identical(lock$libraries[[group]]$path, paste0("R/", group, ".R")))) {
       stop("Invalid source registration: ", group)
     }
     spec$root <- source_path(dirname(lock_path), spec$checkout)
@@ -175,13 +187,16 @@ new_sources <- function(root, source_lock = "source-lock.json") {
         hashes[[relative]] <- origin$sha256
       }
     } else {
-      if (!identical(source_git(spec$root, c("rev-parse", "HEAD")), spec$commit)) stop("Wrong pinned source revision: ", group)
+      if (!identical(source_git(spec$root, c("rev-parse", "HEAD")), spec$commit))
+        stop("Wrong pinned source revision: ", group)
       for (name in source_git(spec$root, c("ls-tree", "-r", "--name-only", spec$commit))) {
-        hashes[[name]] <- digest::digest(source_git(spec$root, c("show", paste0(spec$commit, ":", name)), raw = TRUE), algo = "sha256", serialize = FALSE)
+        hashes[[name]] <- digest::digest(source_git(spec$root, c("show", paste0(spec$commit, ":", name)), raw = TRUE),
+          algo = "sha256", serialize = FALSE)
       }
     }
     required <- c(
-      "Makefile", "runtime.json", paste0("R/", group, ".R"), "R/common.R", "R/adapter.R", "R/runtime.R", "R/render.R", "SOURCE.json", "scripts/run-job.R", "scripts/render.R", "reports/results.qmd",
+      "Makefile", "runtime.json", paste0("R/", group, ".R"), "R/common.R", "R/adapter.R", "R/runtime.R",
+      "R/render.R", "SOURCE.json", "scripts/run-job.R", "scripts/render.R", "reports/results.qmd",
       paste0("jobs/", source_groups[[group]], "/run.R"),
       paste0("jobs/", source_groups[[group]][endsWith(source_groups[[group]], "_report")], "/report.qmd")
     )
@@ -193,7 +208,8 @@ new_sources <- function(root, source_lock = "source-lock.json") {
 }
 source_verify <- function(sources) {
   if (!identical(file_sha256(sources$lock_path), sources$lock_hash)) stop("Source lock changed during session")
-  if (sources$snapshot && !identical(file_sha256(source_path(dirname(sources$lock_path), sources$lock$snapshot_manifest)), sources$manifest_hash)) stop("Source manifest changed during session")
+  if (sources$snapshot && !identical(file_sha256(source_path(dirname(sources$lock_path),
+    sources$lock$snapshot_manifest)), sources$manifest_hash)) stop("Source manifest changed during session")
   for (group in names(sources$repositories)) {
     repo <- sources$repositories[[group]]
     if (!sources$snapshot && (!identical(source_git(repo$root, c("rev-parse", "HEAD")), repo$commit) ||
@@ -201,7 +217,8 @@ source_verify <- function(sources) {
       stop("Source checkout must be clean at pinned commit: ", group)
     }
     for (name in names(sources$files[[group]])) {
-      if (!identical(file_sha256(source_path(repo$root, name)), sources$files[[group]][[name]])) stop("Source byte mismatch: ", group, "/", name)
+      if (!identical(file_sha256(source_path(repo$root, name)), sources$files[[group]][[name]]))
+        stop("Source byte mismatch: ", group, "/", name)
     }
   }
   source_coordinator(sources)
@@ -237,7 +254,8 @@ source_code <- function(sources, key, hosted = FALSE, local = FALSE) {
   shared <- c("R/workflow.R", "R/sources.R", "R/inputs.R", "R/runtime.R", "workflow/jobs.json")
   if (isTRUE(hosted)) shared <- c(shared, "R/cloud.R")
   if (isTRUE(local)) shared <- c(shared, "R/local.R")
-  if (key == "extract") shared <- c(shared, "workflow/extract.sql", "workflow/extract-public.sql", "workflow/extract-catch.sql")
+  if (key == "extract") shared <- c(shared, "workflow/extract.sql", "workflow/extract-public.sql",
+    "workflow/extract-catch.sql")
   for (name in shared) files[[name]] <- source_path(sources$root, name)
   lapply(files, file_sha256)
 }
@@ -247,7 +265,8 @@ source_code_origins <- function(sources, key) {
   result <- lapply(names(files), function(name) {
     list(
       repository = repo$repository, commit = repo$commit,
-      path = substring(name, nchar(paste0("components/", source_group(key), "/")) + 1L), sha256 = file_sha256(files[[name]])
+      path = substring(name, nchar(paste0("components/", source_group(key), "/")) + 1L),
+      sha256 = file_sha256(files[[name]])
     )
   })
   names(result) <- names(files)
@@ -265,7 +284,8 @@ source_archive <- function(sources, destination) {
       dest <- source_path(destination, target, exists = FALSE)
       dir.create(dirname(dest), recursive = TRUE, showWarnings = FALSE)
       if (!file.copy(source_path(spec$root, name), dest, overwrite = TRUE)) stop("Cannot archive source: ", target)
-      origins[[target]] <- list(repository = spec$repository, commit = spec$commit, path = name, sha256 = sources$files[[group]][[name]])
+      origins[[target]] <- list(repository = spec$repository, commit = spec$commit, path = name,
+        sha256 = sources$files[[group]][[name]])
     }
   }
   lock$snapshot_manifest <- "source-origins.json"
@@ -310,14 +330,16 @@ hydrate_sources <- function(root = getwd(), lock = "source-lock.template.json", 
       if (status != 0L || file.info(archive)$size > 4 * 1024^2) stop("Source download failed or exceeds limit")
       entries <- utils::untar(archive, list = TRUE)
       prefix <- paste0("cpue-workflow-", group, "-", spec$commit, "/")
-      if (length(entries) > 2048L || anyDuplicated(entries) || any(!startsWith(entries, prefix))) stop("Invalid source archive layout")
+      if (length(entries) > 2048L || anyDuplicated(entries) || any(!startsWith(entries, prefix)))
+        stop("Invalid source archive layout")
       # Extract only registered files to stdout; archive links are never materialised.
       for (name in names(pin$files)) {
         source_path(target, name, exists = FALSE)
         dest <- file.path(target, name)
         dir.create(dirname(dest), recursive = TRUE, showWarnings = FALSE)
         err <- tempfile("tar-err-")
-        status <- system2("tar", vapply(c("-xOzf", archive, "--", paste0(prefix, name)), shQuote, character(1)), stdout = dest, stderr = err)
+        status <- system2("tar", vapply(c("-xOzf", archive, "--", paste0(prefix, name)), shQuote, character(1)),
+          stdout = dest, stderr = err)
         unlink(err)
         if (status != 0L) stop("Cannot extract registered source: ", name)
       }
@@ -327,13 +349,16 @@ hydrate_sources <- function(root = getwd(), lock = "source-lock.template.json", 
         dest <- source_path(target, name, exists = FALSE)
         dir.create(dirname(dest), recursive = TRUE, showWarnings = FALSE)
         con <- file(dest, "wb")
-        tryCatch(writeBin(source_git(repo, c("show", paste0(spec$commit, ":", name)), raw = TRUE), con), finally = close(con))
+        tryCatch(writeBin(source_git(repo, c("show", paste0(spec$commit, ":", name)), raw = TRUE), con),
+          finally = close(con))
       }
     }
     for (name in names(pin$files)) {
       path <- source_path(target, name)
-      if (file.info(path)$size > 8 * 1024^2 || !identical(file_sha256(path), pin$files[[name]])) stop("Hydrated source checksum mismatch: ", group, "/", name)
-      origins[[paste0("components/", group, "/", name)]] <- list(repository = spec$repository, commit = spec$commit, path = name, sha256 = pin$files[[name]])
+      if (file.info(path)$size > 8 * 1024^2 || !identical(file_sha256(path), pin$files[[name]]))
+        stop("Hydrated source checksum mismatch: ", group, "/", name)
+      origins[[paste0("components/", group, "/", name)]] <- list(repository = spec$repository, commit = spec$commit,
+        path = name, sha256 = pin$files[[name]])
     }
     template$repositories[[group]]$checkout <- paste0("components/", group)
   }
@@ -341,8 +366,10 @@ hydrate_sources <- function(root = getwd(), lock = "source-lock.template.json", 
   json_write(template, file.path(stage, "source-lock.json"))
   json_write(list(schema_version = 1L, sources = origins), file.path(stage, "source-origins.json"))
   new_sources(stage)
-  if (dir.exists(file.path(root, "components"))) stop("Existing components directory: verify or move it before hydration")
-  if (!file.rename(file.path(stage, "components"), file.path(root, "components"))) stop("Cannot install hydrated sources")
+  if (dir.exists(file.path(root, "components")))
+    stop("Existing components directory: verify or move it before hydration")
+  if (!file.rename(file.path(stage, "components"), file.path(root, "components")))
+    stop("Cannot install hydrated sources")
   file.copy(file.path(stage, c("source-lock.json", "source-origins.json")), root, overwrite = TRUE)
   invisible(new_sources(root))
 }

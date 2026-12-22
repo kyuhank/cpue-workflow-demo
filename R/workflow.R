@@ -11,24 +11,31 @@ workflow_spec <- function(root) {
       anyDuplicated(parents) || !all(parents %in% seen) || !identical(job$run, paste0("jobs/", job$key, "/run.R"))) {
       stop("Invalid job declaration: ", job$key)
     }
-    if (!all(vapply(job[c("title", "module", "owner", "description")], function(x) is.character(x) && length(x) == 1L && nzchar(trimws(x)), logical(1)))) stop("Incomplete job description: ", job$key)
+    if (!all(vapply(job[c("title", "module", "owner", "description")],
+      function(x) is.character(x) && length(x) == 1L && nzchar(trimws(x)),
+      logical(1)))) stop("Incomplete job description: ", job$key)
     seen <- c(seen, job$key)
   }
   flattened <- unlist(config$stages, use.names = FALSE)
-  if (!all(lengths(config$stages) > 0L) || anyDuplicated(flattened) || !setequal(flattened, seen)) stop("Each job must appear in one stage")
+  if (!all(lengths(config$stages) > 0L) || anyDuplicated(flattened) ||
+    !setequal(flattened, seen)) stop("Each job must appear in one stage")
   jobs <- setNames(config$jobs, seen)
   position <- setNames(rep(seq_along(config$stages), lengths(config$stages)), flattened)
-  for (job in jobs) if (any(position[unlist(job$parents)] >= position[[job$key]])) stop("Parents must precede their child stage")
+  for (job in jobs) if (any(position[unlist(job$parents)] >= position[[job$key]]))
+    stop("Parents must precede their child stage")
   for (boundary in config$handovers) {
     for (key in names(boundary)) {
       parents <- unlist(boundary[[key]], use.names = FALSE)
-      if (!key %in% seen || !length(parents) || anyDuplicated(parents) || !all(parents %in% unlist(jobs[[key]]$parents))) stop("Invalid file transfer boundary")
+      if (!key %in% seen || !length(parents) || anyDuplicated(parents) ||
+        !all(parents %in% unlist(jobs[[key]]$parents))) stop("Invalid file transfer boundary")
     }
   }
   config$jobs <- jobs
   config
 }
-workflow_jobs <- function(workflow) Filter(function(job) isTRUE(workflow$settings$mse) || job$module != "mse", workflow$config$jobs)
+workflow_jobs <- function(workflow) Filter(
+  function(job) isTRUE(workflow$settings$mse) || job$module != "mse", workflow$config$jobs
+)
 workflow_backend <- function(workflow, operation, ...) {
   fun <- workflow$runtime_backend[[operation]]
   if (is.null(fun)) fun <- get(paste0("runtime_", operation), mode = "function")
@@ -37,16 +44,19 @@ workflow_backend <- function(workflow, operation, ...) {
 workflow_runtime <- function(workflow, key) {
   if (is.null(workflow$runtimes[[key]])) {
     job <- c(workflow$config$jobs[[key]], source_job(workflow$sources, key)[c("group", "root", "repository", "commit")])
-    workflow_event(workflow, key, "activity", "Checking the assigned software image.", activity = "preparing", title = "Preparing job software")
+    workflow_event(workflow, key, "activity", "Checking the assigned software image.",
+      activity = "preparing", title = "Preparing job software")
     runtime <- workflow_backend(workflow, "prepare", job, workflow$sources, workflow$output)
-    if (!is.list(runtime) || !is.list(runtime$software)) stop("Runtime preparation must return descriptor and actual software: ", key)
+    if (!is.list(runtime) || !is.list(runtime$software))
+      stop("Runtime preparation must return descriptor and actual software: ", key)
     workflow$runtimes[[key]] <- runtime
   }
   workflow$runtimes[[key]]
 }
 workflow_runtime_material <- function(runtime) {
   descriptor <- runtime$descriptor %||% runtime
-  fields <- c("image", "image_id", "platform", "rootfs_diff_ids", "package_url", "entrypoint", "execution", "image_verification")
+  fields <- c("image", "image_id", "platform", "rootfs_diff_ids", "package_url", "entrypoint", "execution",
+    "image_verification")
   list(descriptor = descriptor[intersect(fields, names(descriptor))], software = runtime$software)
 }
 workflow_host_software <- function() {
@@ -79,9 +89,11 @@ workflow_signature <- function(workflow, key) {
   names(parents) <- unlist(workflow$config$jobs[[key]]$parents)
   if (!length(parents)) parents <- json_object()
   material <- list(
-    schema_version = 2L, encoding = "sorted-json-r-v1", code = source_code(workflow$sources, key, workflow$execution$hosted, workflow$execution$local),
+    schema_version = 2L, encoding = "sorted-json-r-v1",
+    code = source_code(workflow$sources, key, workflow$execution$hosted, workflow$execution$local),
     settings = workflow_job_settings(workflow, key), parents = parents,
-    runtime = workflow_runtime_material(workflow_runtime(workflow, key)), coordinator_software = workflow_host_software()
+    runtime = workflow_runtime_material(workflow_runtime(workflow, key)),
+    coordinator_software = workflow_host_software()
   )
   if (key == "submission") material$data <- input_files(workflow)
   value_sha256(material)
@@ -96,7 +108,8 @@ workflow_valid <- function(workflow, key) {
     return(FALSE)
   }
   expected <- source_origin(workflow$sources, key)
-  if (!all(vapply(c("repository", "path", "sha256"), function(field) identical(record$analysis_source[[field]], expected[[field]]), logical(1))) ||
+  if (!all(vapply(c("repository", "path", "sha256"),
+    function(field) identical(record$analysis_source[[field]], expected[[field]]), logical(1))) ||
     !grepl("^[a-f0-9]{40}$", record$analysis_source$commit %||% "")) {
     return(FALSE)
   }
@@ -132,7 +145,8 @@ new_workflow <- function(output, settings = list(), notify = function(event, sta
   saved <- file.path(workflow$output, "state.json")
   if (file.exists(saved)) {
     previous <- json_read(saved)
-    if (!identical(previous$schema_version, 2L)) stop("This checkpoint predates the R workflow schema. Preserve its bundle and use a new output directory.")
+    if (!identical(previous$schema_version, 2L))
+      stop("This checkpoint predates the R workflow schema. Preserve its bundle and use a new output directory.")
     workflow$settings <- utils::modifyList(workflow$settings, previous$settings)
     workflow$records <- previous$records
     workflow$run_number <- previous$run_number
@@ -151,12 +165,15 @@ workflow_configure <- function(workflow, settings) {
   if (!member(candidate$last_year, 2021:2024)) stop("Select a supplied data snapshot")
   if (!member(candidate$min_hooks_a, c(0, 1000000))) stop("Select a supplied CPUE filter")
   if (!member(candidate$growth_rate_2, c(0.25, 0.30, 0.35))) stop("Select a supplied growth setting")
-  if (!is.logical(candidate$mse) || length(candidate$mse) != 1L || is.na(candidate$mse)) stop("Select whether to include MSE")
+  if (!is.logical(candidate$mse) || length(candidate$mse) != 1L || is.na(candidate$mse))
+    stop("Select whether to include MSE")
   if (!member(candidate$mse_buffer, c(0.6, 0.8, 1))) stop("Select a supplied MSE catch buffer")
   source <- input_source(workflow)
   if (input_public(source)) {
-    years <- intersect(vapply(source$sets, function(row) row$year, numeric(1)), vapply(source$catch, function(row) row$year, numeric(1)))
-    if (!candidate$last_year %in% c(2021, 2022) || !candidate$last_year %in% years) stop("The public-data example supplies the 2021 and 2022 snapshots")
+    years <- intersect(vapply(source$sets, function(row) row$year, numeric(1)),
+      vapply(source$catch, function(row) row$year, numeric(1)))
+    if (!candidate$last_year %in% c(2021, 2022) || !candidate$last_year %in% years)
+      stop("The public-data example supplies the 2021 and 2022 snapshots")
   }
   workflow$settings <- candidate
   invisible(workflow)
@@ -185,7 +202,9 @@ workflow_plan <- function(workflow, start = "submission", scope = "workflow") {
     }
     include(start)
     selected <- character()
-    for (key in names(jobs)) if (key %in% required && (key == start || key %in% changed || any(unlist(jobs[[key]]$parents) %in% selected))) selected <- c(selected, key)
+    for (key in names(jobs)) if (key %in% required &&
+      (key == start || key %in% changed || any(unlist(jobs[[key]]$parents) %in% selected)))
+      selected <- c(selected, key)
   }
   list(
     run = as.list(selected), retained = as.list(setdiff(intersect(names(jobs), names(workflow$records)), selected)),
@@ -194,7 +213,8 @@ workflow_plan <- function(workflow, start = "submission", scope = "workflow") {
 }
 workflow_state <- function(workflow) {
   list(
-    schema_version = 2L, settings = workflow$settings, records = workflow$records, run_number = workflow$run_number, job_runs = workflow$job_runs,
+    schema_version = 2L, settings = workflow$settings, records = workflow$records, run_number = workflow$run_number,
+    job_runs = workflow$job_runs,
     last_plan = workflow$last_plan, jobs = unname(workflow_jobs(workflow)), events = workflow$events,
     handover_state = workflow$handover_state
   )
@@ -213,7 +233,8 @@ workflow_event <- function(workflow, key, state, message, ...) {
 workflow_output <- function(workflow, key) {
   if (!workflow_valid(workflow, key)) stop("Transfer input stale or checksum mismatch: ", key)
   path <- file.path(workflow$output, key, "output.json")
-  if (!identical(file_sha256(path), workflow$records[[key]]$outputs[["output.json"]])) stop("Transfer input checksum mismatch: ", key)
+  if (!identical(file_sha256(path), workflow$records[[key]]$outputs[["output.json"]]))
+    stop("Transfer input checksum mismatch: ", key)
   json_read(path)
 }
 # Each job execution gets the next number across the workflow's life, so
@@ -254,20 +275,32 @@ workflow_record <- function(workflow, key, result, run_id, folder, runtime) {
   })
   names(inputs) <- parents
   if (!length(inputs)) inputs <- json_object()
-  messages <- vapply(Filter(function(event) identical(event$job, key) || (event$state %in% c("handover", "received") && key %in% unlist(event$group)), workflow$events), function(event) event$message, character(1))
+  messages <- vapply(
+    Filter(function(event) identical(event$job, key) ||
+      (event$state %in% c("handover", "received") && key %in% unlist(event$group)), workflow$events),
+    function(event) event$message, character(1)
+  )
   code <- source_code(workflow$sources, key, workflow$execution$hosted, workflow$execution$local)
   origins <- source_code_origins(workflow$sources, key)
-  for (name in setdiff(names(code), names(origins))) origins[[name]] <- c(source_coordinator(workflow$sources), list(path = name, sha256 = code[[name]]))
+  for (name in setdiff(names(code), names(origins))) origins[[name]] <- c(source_coordinator(workflow$sources),
+    list(path = name, sha256 = code[[name]]))
   record <- list(
     schema_version = 2L, job = key, title = workflow$config$jobs[[key]]$title,
     owner = workflow$config$jobs[[key]]$owner, run_id = run_id,
-    signature = workflow_signature(workflow, key), settings = workflow_job_settings(workflow, key), snapshot = workflow$settings$last_year,
+    signature = workflow_signature(workflow, key), settings = workflow_job_settings(workflow, key),
+    snapshot = workflow$settings$last_year,
     code = code, code_sources = origins, analysis_source = source_origin(workflow$sources, key),
-    software = runtime$software, coordinator_software = workflow_host_software(), runtime = (runtime$descriptor %||% runtime)[intersect(c("image", "image_id", "platform", "rootfs_diff_ids", "package_url", "repository", "commit", "entrypoint", "execution", "image_verification"), names(runtime$descriptor %||% runtime))], outputs = outputs,
+    software = runtime$software, coordinator_software = workflow_host_software(),
+    runtime = (runtime$descriptor %||% runtime)[intersect(c("image", "image_id", "platform", "rootfs_diff_ids",
+      "package_url", "repository", "commit", "entrypoint", "execution", "image_verification"),
+      names(runtime$descriptor %||% runtime))], outputs = outputs,
     log = as.list(c(messages, paste0(workflow$config$jobs[[key]]$title, " complete."))), inputs = inputs,
     data_files = input_files(workflow), source = source_coordinator(workflow$sources)
   )
-  record$input_contract <- input_transfer(key, setNames(lapply(parents, function(parent) workflow_output(workflow, parent)), parents), workflow$records, workflow$settings)
+  record$input_contract <- input_transfer(
+    key, setNames(lapply(parents, function(parent) workflow_output(workflow, parent)), parents),
+    workflow$records, workflow$settings
+  )
   if (length(workflow$execution)) {
     record$execution <- workflow$execution
     record$execution$container <- runtime$software$container
@@ -285,7 +318,8 @@ workflow_record <- function(workflow, key, result, run_id, folder, runtime) {
     if (!identical(calculation$job, key) || calculation$exit_code != 0L ||
       !identical(calculation$running, FALSE) ||
       !identical(calculation$image_id, runtime$software$image_id) ||
-      (process && (!identical(calculation$execution, "process") || !identical(calculation$image, runtime$descriptor$image)))) {
+      (process && (!identical(calculation$execution, "process") ||
+        !identical(calculation$image, runtime$descriptor$image)))) {
       stop("Calculation receipt differs from the completed job: ", key)
     }
     response_path <- file.path(folder, "response.json")
@@ -305,8 +339,10 @@ workflow_record <- function(workflow, key, result, run_id, folder, runtime) {
   record
 }
 workflow_finish_record <- function(workflow, key, record, rendering, folder) {
-  if (!is.list(rendering) || !isTRUE(rendering$quarto_executed)) stop("A completed job requires a real Quarto rendering receipt: ", key)
-  required <- unique(c("report.html", "report.pdf", "report.qmd", "report-data.json", unlist(rendering$artifacts, use.names = FALSE)))
+  if (!is.list(rendering) || !isTRUE(rendering$quarto_executed))
+    stop("A completed job requires a real Quarto rendering receipt: ", key)
+  required <- unique(c("report.html", "report.pdf", "report.qmd", "report-data.json",
+    unlist(rendering$artifacts, use.names = FALSE)))
   for (name in required) record$outputs[[name]] <- file_sha256(source_path(folder, name))
   pdf <- file(file.path(folder, "report.pdf"), "rb")
   header <- tryCatch(readBin(pdf, "raw", n = 5L), finally = close(pdf))
@@ -319,21 +355,26 @@ workflow_finish_record <- function(workflow, key, record, rendering, folder) {
   invisible(record)
 }
 workflow_effects <- function(workflow, key, response, run_id) {
-  if (!is.list(response) || !setequal(names(response), c("result", "effects")) || !is.list(response$result) || !is.list(response$effects)) stop("Job response must contain exactly result and effects objects")
+  if (!is.list(response) || !setequal(names(response), c("result", "effects")) || !is.list(response$result) ||
+    !is.list(response$effects)) stop("Job response must contain exactly result and effects objects")
   json_finite(response)
   if (!length(response$effects)) {
     return(invisible(NULL))
   }
-  if (key != "qc" || !identical(names(response$effects), "resubmit_submission")) stop("The R job requested undeclared side effects")
+  if (key != "qc" || !identical(names(response$effects), "resubmit_submission"))
+    stop("The R job requested undeclared side effects")
   workflow_event(workflow, "qc", "failed", "Zero effort found. Return the record to the data provider.")
   workflow_event(workflow, "submission", "returned", "Returned for correction: one record has zero hooks.")
-  workflow_event(workflow, "submission", "running", "The provider resubmits the corrected records.", activity = "resubmit")
+  workflow_event(workflow, "submission", "running", "The provider resubmits the corrected records.",
+    activity = "resubmit")
   runtime <- workflow_runtime(workflow, "submission")
   folder <- file.path(workflow$output, "submission")
   result <- response$effects$resubmit_submission
   # The corrected copy replaces the provider's submission; it keeps that job's label.
-  record <- workflow_record(workflow, "submission", result, workflow$records$submission$run_id %||% run_id, folder, runtime)
-  rendering <- workflow_backend(workflow, "render", workflow$config$jobs$submission, result, record, folder, runtime, workflow$sources)
+  record <- workflow_record(workflow, "submission", result, workflow$records$submission$run_id %||% run_id,
+    folder, runtime)
+  rendering <- workflow_backend(workflow, "render", workflow$config$jobs$submission, result, record, folder,
+    runtime, workflow$sources)
   workflow_finish_record(workflow, "submission", record, rendering, folder)
   workflow_event(workflow, "qc", "running", "Check the corrected submission.")
 }
@@ -341,7 +382,8 @@ workflow_handovers <- function(workflow, keys, selected) {
   result <- list()
   for (boundary in names(workflow$config$handovers)) {
     recipients <- workflow$config$handovers[[boundary]]
-    group <- keys[vapply(keys, function(key) key %in% names(recipients) && any(unlist(recipients[[key]]) %in% selected), logical(1))]
+    group <- keys[vapply(keys,
+      function(key) key %in% names(recipients) && any(unlist(recipients[[key]]) %in% selected), logical(1))]
     if (length(group)) result[[length(result) + 1L]] <- list(boundary = boundary, group = as.list(group))
   }
   result
@@ -350,7 +392,8 @@ workflow_run <- function(workflow, start = "submission", scope = "workflow") {
   if (isTRUE(workflow$running)) stop("An execution is already in progress")
   if (.Platform$OS.type != "unix") stop("Concurrent job dispatch requires a POSIX host")
   limits <- workflow$execution$max_workers %||% 4L
-  if (!is.numeric(limits) || length(limits) != 1L || !is.finite(limits) || limits < 1 || limits != as.integer(limits)) stop("max_workers must be a positive integer")
+  if (!is.numeric(limits) || length(limits) != 1L || !is.finite(limits) || limits < 1 ||
+    limits != as.integer(limits)) stop("max_workers must be a positive integer")
   workflow$running <- TRUE
   workers <- list()
   transfer <- NULL
@@ -360,7 +403,8 @@ workflow_run <- function(workflow, start = "submission", scope = "workflow") {
         worker <- workers[[key]]
         try(tools::pskill(worker$process$pid, 15L), silent = TRUE)
         cancel <- workflow$runtime_backend$cancel
-        if (is.null(cancel) && exists("runtime_cancel", mode = "function")) cancel <- get("runtime_cancel", mode = "function")
+        if (is.null(cancel) && exists("runtime_cancel", mode = "function"))
+          cancel <- get("runtime_cancel", mode = "function")
         if (!is.null(cancel)) try(cancel(workflow$config$jobs[[key]], worker$folder, worker$runtime), silent = TRUE)
       }
       if (!is.null(transfer)) try(tools::pskill(transfer$process$pid, 15L), silent = TRUE)
@@ -385,7 +429,9 @@ workflow_run <- function(workflow, start = "submission", scope = "workflow") {
   completed <- character()
   errors <- list()
   transfers_done <- integer()
-  stage_parents <- lapply(seq_along(stages), function(i) setdiff(unique(unname(stage_for[intersect(unlist(lapply(jobs[stages[[i]]], function(job) job$parents)), selected)])), i))
+  stage_parents <- lapply(seq_along(stages), function(i) setdiff(unique(unname(stage_for[intersect(
+    unlist(lapply(jobs[stages[[i]]], function(job) job$parents)), selected
+  )])), i))
   fail <- function(key, error) {
     message <- if (inherits(error, "condition")) conditionMessage(error) else as.character(error)
     workflow$records[[key]] <- NULL
@@ -393,7 +439,10 @@ workflow_run <- function(workflow, start = "submission", scope = "workflow") {
     workflow_event(workflow, key, "failed", message)
     errors[[key]] <<- message
   }
-  spawn <- function(fun) parallel::mcparallel(tryCatch(list(ok = TRUE, value = fun()), error = function(error) list(ok = FALSE, error = conditionMessage(error))), silent = TRUE, mc.set.seed = FALSE)
+  spawn <- function(fun) parallel::mcparallel(
+    tryCatch(list(ok = TRUE, value = fun()), error = function(error) list(ok = FALSE, error = conditionMessage(error))),
+    silent = TRUE, mc.set.seed = FALSE
+  )
   collect <- function(process) {
     value <- parallel::mccollect(process, wait = FALSE)
     if (is.null(value)) {
@@ -431,11 +480,15 @@ workflow_run <- function(workflow, start = "submission", scope = "workflow") {
           fail(key, prepared)
           next
         }
-        workflow_event(workflow, key, "activity", "Saving the results and the run record.", activity = "rendering", title = "Saving results")
-        process <- spawn(function() workflow_backend(workflow, "render", jobs[[key]], prepared$result, prepared$record, worker$folder, worker$runtime, workflow$sources))
-        workers[[key]] <- c(worker[c("folder", "runtime", "label")], list(process = process, phase = "render", record = prepared$record))
+        workflow_event(workflow, key, "activity", "Saving the results and the run record.",
+          activity = "rendering", title = "Saving results")
+        process <- spawn(function() workflow_backend(workflow, "render", jobs[[key]], prepared$result,
+          prepared$record, worker$folder, worker$runtime, workflow$sources))
+        workers[[key]] <- c(worker[c("folder", "runtime", "label")],
+          list(process = process, phase = "render", record = prepared$record))
       } else {
-        done <- tryCatch(workflow_finish_record(workflow, key, worker$record, value$value, worker$folder), error = identity)
+        done <- tryCatch(workflow_finish_record(workflow, key, worker$record, value$value, worker$folder),
+          error = identity)
         if (inherits(done, "condition")) fail(key, done) else completed <- c(completed, key)
       }
     }
@@ -452,7 +505,9 @@ workflow_run <- function(workflow, start = "submission", scope = "workflow") {
           workflow$handover_state <- acknowledgment
           connected <- isTRUE(acknowledgment) || (is.list(acknowledgment) && isTRUE(acknowledgment$connected))
           if (connected) workflow$handover <- NULL
-          workflow_event(workflow, unlist(boundary$group)[[1]], "received", paste0("File transfer confirmed for ", paste(unlist(boundary$group), collapse = " and "), "."), boundary = boundary$boundary, group = boundary$group)
+          workflow_event(workflow, unlist(boundary$group)[[1]], "received",
+            paste0("File transfer confirmed for ", paste(unlist(boundary$group), collapse = " and "), "."),
+            boundary = boundary$boundary, group = boundary$group)
           transfers_done <- c(transfers_done, i)
           status[[i]] <- "pending"
         }
@@ -475,9 +530,12 @@ workflow_run <- function(workflow, start = "submission", scope = "workflow") {
       if (!is.null(workflow$handover) && length(boundaries) && !i %in% transfers_done) {
         if (!is.null(transfer)) next
         boundary <- boundaries[[1L]]
-        workflow_event(workflow, unlist(boundary$group)[[1]], "handover", "Updated inputs are ready. Confirm file transfer to continue.", boundary = boundary$boundary, group = boundary$group)
+        workflow_event(workflow, unlist(boundary$group)[[1]], "handover",
+          "Updated inputs are ready. Confirm file transfer to continue.",
+          boundary = boundary$boundary, group = boundary$group)
         callback <- workflow$handover
-        transfer <- list(stage = i, boundary = boundary, process = spawn(function() callback(boundary$boundary, unlist(boundary$group))))
+        transfer <- list(stage = i, boundary = boundary,
+          process = spawn(function() callback(boundary$boundary, unlist(boundary$group))))
         status[[i]] <- "transfer"
         next
       }
@@ -499,9 +557,11 @@ workflow_run <- function(workflow, start = "submission", scope = "workflow") {
           workflow$records[[key]] <- NULL
           workflow_persist(workflow)
           workflow_event(workflow, key, "running", jobs[[key]]$description, group = as.list(stages[[stage_for[[key]]]]))
-          workflow_event(workflow, key, "activity", "Running this job's R code in its software image.", activity = "calculating", title = "Calculating")
+          workflow_event(workflow, key, "activity", "Running this job's R code in its software image.",
+            activity = "calculating", title = "Calculating")
           process <- spawn(function() workflow_backend(workflow, "calculate", jobs[[key]], context, folder, runtime))
-          list(process = process, phase = "calculate", runtime = runtime, context = context, folder = folder, label = label)
+          list(process = process, phase = "calculate", runtime = runtime, context = context, folder = folder,
+            label = label)
         },
         error = identity
       )
@@ -525,12 +585,16 @@ workflow_runtime_catalogue <- function(workflow) {
     )
     # A process-mode result names only its declared image; a release needs image config and layers.
     if (identical(descriptor$execution, "process") || identical(software$execution, "process")) {
-      stop("A process-mode result cannot be bundled or preserved offline: ", job, " ran as a process in a declared, unverified image")
+      stop("A process-mode result cannot be bundled or preserved offline: ", job,
+        " ran as a process in a declared, unverified image")
     }
     material <- descriptor[intersect(c("image", "image_id", "platform", "rootfs_diff_ids"), names(descriptor))]
-    if (is.null(material$image_id) || is.null(material$platform) || is.null(material$rootfs_diff_ids)) stop("Saved runtime lacks offline identity: ", job, " ", role)
+    if (is.null(material$image_id) || is.null(material$platform) || is.null(material$rootfs_diff_ids))
+      stop("Saved runtime lacks offline identity: ", job, " ", role)
     id <- value_sha256(material)
-    if (is.null(catalogue[[id]])) catalogue[[id]] <<- c(material, list(archive = paste0("runtime-images/", sub("^sha256:", "", material$image_id), ".tar"), uses = list()))
+    if (is.null(catalogue[[id]])) catalogue[[id]] <<- c(material, list(
+      archive = paste0("runtime-images/", sub("^sha256:", "", material$image_id), ".tar"), uses = list()
+    ))
     catalogue[[id]]$uses[[length(catalogue[[id]]$uses) + 1L]] <<- list(job = job, role = role, run_id = run_id)
   }
   for (key in names(workflow$records)) {
@@ -555,8 +619,11 @@ workflow_bundle <- function(workflow, path) {
   on.exit(unlink(stage, recursive = TRUE), add = TRUE)
   root <- workflow$root
   names <- list.files(root, recursive = TRUE, all.files = TRUE, no.. = TRUE)
-  keep <- grepl("^(R/|app/|tests-r/|workflow/.*\\.(json|sql|qmd|R)$|scripts/.*\\.(R|sh)$|data/|jobs/.*\\.(R|qmd|md)$)", names) |
-    names %in% c("Makefile", "README.md", "OFFLINE.md", "ADAPT.md", "LICENSE", "THIRD_PARTY.md", "build-info.json", "coordinator-origin.json", "source-files.sha256.json", "source-lock.template.json")
+  keep <- grepl(
+    "^(R/|app/|tests-r/|workflow/.*\\.(json|sql|qmd|R)$|scripts/.*\\.(R|sh)$|data/|jobs/.*\\.(R|qmd|md)$)", names
+  ) |
+    names %in% c("Makefile", "README.md", "OFFLINE.md", "ADAPT.md", "LICENSE", "THIRD_PARTY.md", "build-info.json",
+      "coordinator-origin.json", "source-files.sha256.json", "source-lock.template.json")
   names <- names[keep & !dir.exists(file.path(root, names))]
   origin_file <- file.path(root, "coordinator-origin.json")
   if (file.exists(origin_file)) names <- union(names, names(json_read(origin_file)$files))
@@ -570,7 +637,8 @@ workflow_bundle <- function(workflow, path) {
     if (!file.copy(source, dest)) stop("Cannot archive coordinator source: ", name)
   }
   source_archive(workflow$sources, stage)
-  if (!is.null(workflow$hosted_data)) writeBin(charToRaw(json_encode(workflow$hosted_data)), file.path(stage, "data/frozen-source.json"))
+  if (!is.null(workflow$hosted_data))
+    writeBin(charToRaw(json_encode(workflow$hosted_data)), file.path(stage, "data/frozen-source.json"))
   dir.create(file.path(stage, "reference"))
   saved <- c("state.json", unlist(lapply(names(workflow$records), function(key) {
     paste0(key, "/", c("record.json", names(workflow$records[[key]]$outputs)))
@@ -582,8 +650,10 @@ workflow_bundle <- function(workflow, path) {
     if (!file.copy(source_path(workflow$output, name), dest)) stop("Cannot archive reference: ", name)
   }
   settings <- workflow$settings
-  if (!is.null(workflow$last_plan) && identical(workflow$last_plan$scope, "job")) settings <- json_read(file.path(workflow$output, "state.json"))$settings
-  if (!is.null(workflow$records$mse_buffered)) settings$mse_buffer <- workflow$records$mse_buffered$settings$buffer %||% 0.8
+  if (!is.null(workflow$last_plan) && identical(workflow$last_plan$scope, "job"))
+    settings <- json_read(file.path(workflow$output, "state.json"))$settings
+  if (!is.null(workflow$records$mse_buffered))
+    settings$mse_buffer <- workflow$records$mse_buffered$settings$buffer %||% 0.8
   json_write(settings, file.path(stage, "settings.json"))
   catalogue <- workflow_runtime_catalogue(workflow)
   json_write(catalogue, file.path(stage, "runtime-catalogue.json"))
@@ -604,7 +674,8 @@ workflow_bundle <- function(workflow, path) {
     paste0("  docker pull ", unique(unlist(lapply(catalogue$images, `[[`, "image")))),
     "Verify the preserved sources and image identities before running with pull and container networking disabled.",
     paste0("Run: ", command), "New results belong in offline-runs/; reference/ preserves the original producing runs.",
-    if (!is.null(target)) paste0("This bundle reproduces only ", target, "; other records retain their original run identities.") else ""
+    if (!is.null(target)) paste0("This bundle reproduces only ", target,
+      "; other records retain their original run identities.") else ""
   ), file.path(stage, "REPRODUCE.txt"))
   names <- list.files(stage, recursive = TRUE, all.files = TRUE, no.. = TRUE)
   names <- names[!dir.exists(file.path(stage, names))]

@@ -46,7 +46,8 @@ cloud_http <- function(url, headers = list(), payload = NULL, timeout = 30) {
     paste0("max-time = ", as.integer(timeout)), paste0("url = ", quote_config(url)),
     paste0("output = ", quote_config(response)), "write-out = \"%{http_code}\""
   )
-  for (name in names(headers)) fields <- c(fields, paste0("header = ", quote_config(paste0(name, ": ", headers[[name]]))))
+  for (name in names(headers))
+    fields <- c(fields, paste0("header = ", quote_config(paste0(name, ": ", headers[[name]]))))
   if (!is.null(payload)) {
     body <- file.path(directory, "body")
     writeBin(payload, body)
@@ -110,7 +111,8 @@ cloud_receipt <- function(client, operation, expected, wire_hash) {
   if (is.na(response$status) || response$status %in% c(0L, 404L, 408L, 429L, 500L, 502L, 503L, 504L)) {
     return(NULL)
   }
-  if (response$status < 200L || response$status >= 300L) stop("finish-receipt: HTTP ", response$status, ": Receipt lookup rejected.")
+  if (response$status < 200L || response$status >= 300L)
+    stop("finish-receipt: HTTP ", response$status, ": Receipt lookup rejected.")
   receipt <- response$value$receipt
   if (is.null(receipt)) {
     return(NULL)
@@ -132,7 +134,8 @@ cloud_api <- function(client, path, body = NULL) {
   if (!path %in% c("context", "data", "control", "event", "finish")) stop("Unknown runner operation")
   if (!is.null(body) && path %in% c("event", "finish") && is.null(body$operation_id)) body$operation_id <- cloud_uuid()
   payload <- if (is.null(body)) NULL else charToRaw(json_encode(body))
-  if (!is.null(payload) && length(payload) > 16000000L) stop("Runner output exceeds the service's preserved payload limit")
+  if (!is.null(payload) && length(payload) > 16000000L)
+    stop("Runner output exceeds the service's preserved payload limit")
   expected <- if (path == "finish") cloud_binding(client, body) else NULL
   wire_hash <- if (is.null(expected)) NULL else digest::digest(payload, algo = "sha256", serialize = FALSE)
   for (attempt in 0:2) {
@@ -173,7 +176,8 @@ cloud_api <- function(client, path, body = NULL) {
     failure <- if (is.na(code) || code == 0L || (code >= 200L && code < 300L)) {
       paste0(path, ": The service connection was interrupted.")
     } else {
-      paste0(path, ": HTTP ", code, ": ", if (identity) "Runner identity request failed." else substr(message, 1L, 240L))
+      paste0(path, ": HTTP ", code, ": ",
+        if (identity) "Runner identity request failed." else substr(message, 1L, 240L))
     }
     if (!isTRUE(transient)) stop(failure)
     # An uncertain finish is read back using its original operation before any resend.
@@ -191,7 +195,8 @@ cloud_api <- function(client, path, body = NULL) {
 # A directory lock serialises parent status updates and forked handover polling.
 new_event_delivery <- function(client, directory) {
   dir.create(directory, recursive = TRUE, showWarnings = FALSE, mode = "0700")
-  delivery <- list(client = client, path = file.path(directory, "events.json"), lock = file.path(directory, "events.lock"))
+  delivery <- list(client = client, path = file.path(directory, "events.json"),
+    lock = file.path(directory, "events.lock"))
   if (!file.exists(delivery$path)) json_write(list(pending = list(), retry_at = 0), delivery$path)
   delivery
 }
@@ -390,7 +395,8 @@ cloud_restore <- function(encoded, directory) {
         content <- charToRaw(enc2utf8(value))
       }
       total <- total + length(content)
-      if (length(content) > limits$file || total > limits$total) stop("Preserved checkpoint exceeds the file size limit")
+      if (length(content) > limits$file || total > limits$total)
+        stop("Preserved checkpoint exceeds the file size limit")
       if (!identical(digest::digest(content, algo = "sha256", serialize = FALSE), member$sha256)) {
         stop("Preserved checkpoint file checksum mismatch")
       }
@@ -455,7 +461,8 @@ cloud_checkpoint <- function(directory) {
   if (file.exists(state_path)) {
     state <- json_read(state_path)
     recorded <- is.list(state$records) && (length(state$records) == 0L ||
-      all(vapply(state$records, function(record) is.list(record$outputs) && !is.null(names(record$outputs)), logical(1))))
+      all(vapply(state$records, function(record) is.list(record$outputs) && !is.null(names(record$outputs)),
+        logical(1))))
     if (identical(state$schema_version, 2L) && recorded) {
       names <- "state.json"
       for (key in names(state$records)) {
@@ -557,7 +564,8 @@ cloud_run <- function(client, directory = file.path(tempdir(), "paper-results"),
   root <- normalizePath(getOption("workflow.root", getwd()), mustWork = TRUE)
   if (file.exists(file.path(root, "data/public-source.json"))) {
     expected <- input_public_source(list(root = root))
-    input_projection(hosted_data, expected, context$settings$last_year, file_sha256(file.path(root, "data/public-source.json")))
+    input_projection(hosted_data, expected, context$settings$last_year,
+      file_sha256(file.path(root, "data/public-source.json")))
   }
   delivery <- new_event_delivery(client, file.path(tempdir(), paste0("paper-status-", client$request)))
   control <- new.env(parent = emptyenv())
@@ -604,7 +612,8 @@ cloud_run <- function(client, directory = file.path(tempdir(), "paper-results"),
   execution <- list(
     hosted = TRUE, provider = "GitHub Actions", repository = "kyuhank/cpue-workflow-demo",
     commit = context$commit_sha, github_run = context$github_run, coordinator = cloud_host_software(),
-    data_source = if (input_public(hosted_data)) "Preserved WCPFC public albacore tables" else "Supabase PostgreSQL: fixed synthetic records",
+    data_source = if (input_public(hosted_data)) "Preserved WCPFC public albacore tables" else
+      "Supabase PostgreSQL: fixed synthetic records",
     data_checksum = value_sha256(hosted_data), max_workers = 4L
   )
   runner <- new_workflow(directory,

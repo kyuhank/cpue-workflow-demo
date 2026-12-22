@@ -113,21 +113,26 @@ runtime_declared_image <- function(entry) {
   }
   markers <- getOption("workflow.container_markers", c("/.dockerenv", "/run/.containerenv"))
   if (!any(file.exists(markers))) stop("The process runtime must run inside the declared container image")
-  if (!identical(entry$platform, "linux/amd64") || !identical(R.version$arch, "x86_64") || !identical(R.version$os, "linux-gnu")) {
+  if (!identical(entry$platform, "linux/amd64") || !identical(R.version$arch, "x86_64") ||
+      !identical(R.version$os, "linux-gnu")) {
     stop("The supplied workflow images require linux/amd64")
   }
   declared_by <- "environment"
   ad <- Sys.getenv("_CONDOR_JOB_AD")
   if (nzchar(ad) && file.exists(ad)) {
     lines <- readLines(ad, warn = FALSE)
-    found <- sub('^(DockerImage|ContainerImage) *= *"(.*)"$', "\\2", grep('^(DockerImage|ContainerImage) *= *"', lines, value = TRUE))
+    found <- sub('^(DockerImage|ContainerImage) *= *"(.*)"$', "\\2",
+                 grep('^(DockerImage|ContainerImage) *= *"', lines, value = TRUE))
     # The container universe names Docker images with a docker:// prefix; other
     # sources (an image file, another registry protocol) cannot be compared.
     found <- sub("^docker://", "", found)
     other <- found[grepl("^[a-z][a-z0-9+.-]*://|^/", found)]
-    if (length(other)) stop("The scheduler records a non-Docker image source that cannot be compared with the declared digest: ", other[[1L]])
+    if (length(other))
+      stop("The scheduler records a non-Docker image source that cannot be compared with the declared digest: ",
+           other[[1L]])
     if (length(found)) {
-      if (!all(found == declared)) stop("The scheduler records image ", found[[1L]], " but the batch job declares ", declared)
+      if (!all(found == declared)) stop("The scheduler records image ", found[[1L]], " but the batch job declares ",
+                                        declared)
       declared_by <- "environment and scheduler job ad"
     }
   }
@@ -142,7 +147,8 @@ runtime_declared_image <- function(entry) {
 # (Git metadata aside in a Git checkout), so a job's write fails every later launch, as in Docker.
 runtime_pins <- function(sources) {
   lapply(names(sources$repositories), function(group) {
-    list(group = group, root = sources$repositories[[group]]$root, files = sources$files[[group]], git = !isTRUE(sources$snapshot))
+    list(group = group, root = sources$repositories[[group]]$root, files = sources$files[[group]],
+         git = !isTRUE(sources$snapshot))
   })
 }
 runtime_check_pins <- function(pins, job, target, phase) {
@@ -154,13 +160,15 @@ runtime_check_pins <- function(pins, job, target, phase) {
     expected <- names(pin$files)
     extra <- setdiff(present, expected)
     missing <- setdiff(expected, present)
-    changed <- Filter(function(name) !identical(file_sha256(file.path(pin$root, name)), pin$files[[name]]), intersect(expected, present))
+    changed <- Filter(function(name) !identical(file_sha256(file.path(pin$root, name)), pin$files[[name]]),
+                      intersect(expected, present))
     problems <- c(problems, if (length(extra)) paste0(pin$group, "/", extra, " (added)"),
       if (length(missing)) paste0(pin$group, "/", missing, " (missing)"),
       if (length(changed)) paste0(pin$group, "/", unlist(changed), " (changed)"))
   }
   if (length(problems)) {
-    stop("Component sources differ from their pins ", phase, " Make target ", target, " of job ", job, ": ", paste(utils::head(problems, 10L), collapse = ", "),
+    stop("Component sources differ from their pins ", phase, " Make target ", target, " of job ", job, ": ",
+      paste(utils::head(problems, 10L), collapse = ", "),
       if (length(problems) > 10L) paste0(" and ", length(problems) - 10L, " more"))
   }
   invisible(TRUE)
@@ -168,16 +176,20 @@ runtime_check_pins <- function(pins, job, target, phase) {
 
 # Stop a target's process group, named by its group file, if its time limiter still leads it.
 runtime_stop_group <- function(group_file) {
-  group <- if (file.exists(group_file)) suppressWarnings(as.integer(readLines(group_file, n = 1L, warn = FALSE))) else NA_integer_
+  group <- if (file.exists(group_file)) suppressWarnings(as.integer(readLines(group_file, n = 1L, warn = FALSE))) else
+    NA_integer_
   if (is.na(group)) return(invisible(FALSE))
-  command <- tryCatch(suppressWarnings(readBin(file.path("/proc", group, "cmdline"), "raw", 4096L)), error = function(e) raw())
-  program <- if (length(command)) strsplit(rawToChar(replace(command, command == as.raw(0L), as.raw(32L))), " ")[[1L]][[1L]] else ""
+  command <- tryCatch(suppressWarnings(readBin(file.path("/proc", group, "cmdline"), "raw", 4096L)),
+                      error = function(e) raw())
+  program <- if (length(command)) strsplit(rawToChar(replace(command, command == as.raw(0L), as.raw(32L))),
+                                           " ")[[1L]][[1L]] else ""
   if (!grepl("(^|/)timeout$", program)) return(invisible(FALSE))
   # A negative process ID names the whole group (tools::pskill does not accept one).
   runtime_process("kill", c("-s", "TERM", "--", paste0("-", group)), timeout = 5)
   # Wait for the limiter to end (it forwards the signal), then stop anything left in the group.
   for (i in 1:50) {
-    state <- tryCatch(suppressWarnings(readLines(file.path("/proc", group, "stat"), warn = FALSE)), error = function(e) "")
+    state <- tryCatch(suppressWarnings(readLines(file.path("/proc", group, "stat"), warn = FALSE)),
+                      error = function(e) "")
     if (!length(state) || !nzchar(state[[1L]]) || grepl("^[0-9]+ \\(.*\\) Z", state[[1L]])) break
     Sys.sleep(0.1)
   }
@@ -204,7 +216,8 @@ runtime_launch_process <- function(root, folder, job, identity, target, timeout,
   passed <- Sys.getenv(runtime_process_passed, unset = NA)
   passed <- passed[!is.na(passed)]
   variables <- c(
-    paste0(names(passed), "=", passed), paste0("HOME=", file.path(scratch, "home")), paste0("TMPDIR=", file.path(scratch, "tmp")),
+    paste0(names(passed), "=", passed), paste0("HOME=", file.path(scratch, "home")),
+    paste0("TMPDIR=", file.path(scratch, "tmp")),
     paste0("XDG_CACHE_HOME=", file.path(scratch, "cache")), paste0("XDG_DATA_HOME=", file.path(scratch, "data")),
     paste0("XDG_CONFIG_HOME=", file.path(scratch, "config")),
     paste0("PAPER_RUNTIME_IMAGE=", identity$image), paste0("PAPER_RUNTIME_IMAGE_URL=", identity$package_url),
@@ -217,7 +230,8 @@ runtime_launch_process <- function(root, folder, job, identity, target, timeout,
   group <- file.path(folder, paste0("active-process-", target, ".pid"))
   # A group file left by an earlier target that ended without unwinding names no process of this one.
   unlink(group)
-  json_write(list(job = job, image = identity$image, output = value_sha256(folder), group_file = basename(group)), active)
+  json_write(list(job = job, image = identity$image, output = value_sha256(folder), group_file = basename(group)),
+             active)
   # Leaving early (an error or a signal to the worker) must not leave the target running.
   on.exit({
     runtime_stop_group(group)
@@ -246,14 +260,16 @@ runtime_launch_process <- function(root, folder, job, identity, target, timeout,
   writeLines(result$stderr, file.path(folder, paste0(target, ".stderr")))
   runtime_check_pins(pins, job, target, "after")
   if (result$status != 0L) {
-    stop("Job ", job, " failed in Make target ", target, if (receipt$timed_out) " (time limit)", ": ", substr(result$stderr, 1L, 2000L))
+    stop("Job ", job, " failed in Make target ", target, if (receipt$timed_out) " (time limit)", ": ",
+         substr(result$stderr, 1L, 2000L))
   }
   list(stdout = result$stdout, receipt = receipt)
 }
 
 # Docker launches keep their original call; only process launches carry the source pins.
 runtime_target <- function(root, folder, job, identity, target, timeout, pins) {
-  if (is.null(pins)) runtime_launch(root, folder, job, identity, target, timeout) else runtime_launch(root, folder, job, identity, target, timeout, pins = pins)
+  if (is.null(pins)) runtime_launch(root, folder, job, identity, target, timeout) else
+    runtime_launch(root, folder, job, identity, target, timeout, pins = pins)
 }
 
 # Receipt file of one Make target, as named in result artifacts.
@@ -266,14 +282,16 @@ runtime_launch <- function(root, folder, job, identity, target, timeout = 180, p
     root <- normalizePath(root, mustWork = TRUE)
     dir.create(folder, recursive = TRUE, showWarnings = FALSE)
     folder <- normalizePath(folder, mustWork = TRUE)
-    if (!job %in% source_groups[[source_group(job)]] || !target %in% c("inside-job", "render", "info")) stop("Invalid Make target")
+    if (!job %in% source_groups[[source_group(job)]] || !target %in% c("inside-job", "render", "info"))
+      stop("Invalid Make target")
     return(runtime_launch_process(root, folder, job, identity, target, timeout, pins))
   }
   root <- normalizePath(root, mustWork = TRUE)
   dir.create(folder, recursive = TRUE, showWarnings = FALSE)
   folder <- normalizePath(folder, mustWork = TRUE)
   if (any(grepl("[,\n\r]", c(root, folder)))) stop("Docker source and output paths must not contain commas or newlines")
-  if (!job %in% source_groups[[source_group(job)]] || !target %in% c("inside-job", "render", "info")) stop("Invalid Make target")
+  if (!job %in% source_groups[[source_group(job)]] || !target %in% c("inside-job", "render", "info"))
+    stop("Invalid Make target")
   unlink(file.path(folder, paste0("process-", target, ".json")))
   uid <- runtime_checked("id", "-u", 5)
   gid <- runtime_checked("id", "-g", 5)
@@ -291,7 +309,8 @@ runtime_launch <- function(root, folder, job, identity, target, timeout = 180, p
     "--env", paste0("PAPER_RUNTIME_IMAGE_URL=", identity$package_url),
     "--env", "XDG_CACHE_HOME=/tmp/cache", "--env", "XDG_DATA_HOME=/tmp/data", "--env", "XDG_CONFIG_HOME=/tmp/config",
     "--env", "OMP_NUM_THREADS=1", "--entrypoint", "make", identity$image_id,
-    "--no-print-directory", "--silent", target, paste0("JOB=", job), "CONTEXT=/io/context.json", "OUT=/io", "REPORT_DIR=/io"
+    "--no-print-directory", "--silent", target, paste0("JOB=", job), "CONTEXT=/io/context.json", "OUT=/io",
+    "REPORT_DIR=/io"
   )
   id <- trimws(runtime_checked("docker", args, 30))
   if (!grepl("^[a-f0-9]{64}$", id)) stop("Docker did not return a container ID")
@@ -396,7 +415,8 @@ runtime_prepare <- function(job, sources, output) {
   probe <- file.path(output, ".runtime", probe_key)
   result <- runtime_target(binding$origin$root, probe, job$key, identity, "info", 40, pins)
   native <- jsonlite::fromJSON(result$stdout, simplifyVector = FALSE)
-  if (!is.list(native) || !is.character(native$r) || !is.character(native$quarto)) stop("Runtime did not identify R and Quarto")
+  if (!is.list(native) || !is.character(native$r) || !is.character(native$quarto))
+    stop("Runtime did not identify R and Quarto")
   if (scope == "component_environment" && !identical(native$scope, scope)) {
     stop("Runtime did not confirm its declared component environment inventory")
   }
@@ -422,7 +442,8 @@ runtime_calculate <- function(job, context, folder, runtime) {
   if (file.exists(response)) unlink(response)
   runtime_target(runtime$root, folder, job$key, runtime$descriptor, "inside-job", 180, runtime$pins)
   value <- json_read(response)
-  if (!is.list(value) || !setequal(names(value), c("result", "effects")) || !is.list(value$result) || !is.list(value$effects)) {
+  if (!is.list(value) || !setequal(names(value), c("result", "effects")) || !is.list(value$result) ||
+      !is.list(value$effects)) {
     stop("Job must return result and effects JSON objects: ", job$key)
   }
   json_finite(value)
@@ -445,8 +466,10 @@ runtime_render <- function(job, result, record, folder, runtime, sources) {
   close(con)
   if (!identical(header, "%PDF-")) stop("Quarto did not produce a PDF: ", job$key)
   rendering$runtime <- runtime$descriptor
-  if (identical(runtime$descriptor$execution, "process")) rendering$process <- launch$receipt else rendering$container <- launch$receipt
-  receipts <- vapply(c("inside-job", "render"), runtime_receipt, character(1), identity = runtime$descriptor, USE.NAMES = FALSE)
+  if (identical(runtime$descriptor$execution, "process")) rendering$process <- launch$receipt else
+    rendering$container <- launch$receipt
+  receipts <- vapply(c("inside-job", "render"), runtime_receipt, character(1), identity = runtime$descriptor,
+                     USE.NAMES = FALSE)
   rendering$artifacts <- unique(c(unlist(rendering$artifacts, use.names = FALSE), "rendering.json", receipts))
   for (name in rendering$artifacts) if (!file.exists(file.path(folder, name))) stop("Missing result artifact: ", name)
   rendering
