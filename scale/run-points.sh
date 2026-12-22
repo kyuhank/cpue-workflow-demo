@@ -18,6 +18,7 @@ mkdir -p "$out_root"
 failed=0
 for point in "$@"; do
   o="$out_root/$point"; w="$here/work/$point"
+  rm -rf "$o" "$w"
   mkdir -p "$o" "$w"
   python3 - "$scale/grid.json" "$point" "$o" <<'PY'
 import json, sys
@@ -32,7 +33,6 @@ PY
     --output "$w/fresh" --settings "$o/settings.json" > "$o/fresh-run.json" 2> "$o/fresh-run.log"
   echo "fresh_exit: $?" > "$o/times.txt"
   echo "fresh_ms: $(( ($(date +%s%N) - start) / 1000000 ))" >> "$o/times.txt"
-  python3 "$scale/summarise.py" "$w/fresh" > "$o/fresh-before-change.json"
   cp -r "$w/fresh" "$w/changed"
   Rscript --vanilla scripts/run-workflow.R plan --start mse_report --output "$w/changed" \
     --settings "$o/changed-settings.json" > "$o/plan.json" 2> "$o/plan.log"
@@ -46,7 +46,7 @@ PY
     python3 "$scale/summarise.py" "$w/$folder" > "$o/$folder.json"
     python3 "$scale/check_records.py" "$w/$folder" > "$o/$folder-check.txt" 2>&1
   done
-  python3 "$scale/tamper.py" "$w/fresh" "$point" > "$o/tamper.json" 2>&1
+  python3 "$scale/tamper.py" "$w/fresh" "$point" > "$o/tamper.json" 2> "$o/tamper.log"
   tail -c 4000 "$o/fresh-run.log" > "$o/fresh-run.tail"; tail -c 4000 "$o/changed-run.log" > "$o/changed-run.tail"
   rm -f "$o/fresh-run.log" "$o/changed-run.log"
   grep -q "_exit: [^0]" "$o/times.txt" && failed=$((failed + 1))

@@ -44,13 +44,21 @@ def closure(start, links):
 
 
 def load(path):
-    return json.loads(path.read_text())
+    """Read a result file; a missing or broken one is a problem of its point, not a crash."""
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError) as error:
+        raise ResultError(f"{path.parent.name}/{path.name}: {error}") from error
+
+
+class ResultError(Exception):
+    pass
 
 
 def folder_problems(summary, settings, keys):
     problems = []
     if set(summary["jobs"]) != keys or set(summary["state_records"]) != keys:
-        problems.append("records missing or extra")
+        return ["records missing or extra"]
     if not summary["state_matches_records"]:
         problems.append("state.json differs from records")
     if summary["settings"] != settings:
@@ -62,45 +70,67 @@ def folder_problems(summary, settings, keys):
     return problems
 
 
+def check_point(point, d, keys, children, report, fresh):
+    """Check one grid point's two folders, its tamper test and its rerun."""
+    pid = point["id"]
+    times = dict(line.split(": ", 1) for line in (d / "times.txt").read_text().split("\n") if ": " in line)
+    if times.get("fresh_exit") != "0" or times.get("changed_exit") != "0":
+        report["problems"].append(f"{pid}: run exit {times}")
+        return
+    changed_settings = dict(point["settings"], **{point["change"]["setting"]: point["change"]["to"]})
+    before, after = load(d / "fresh.json"), load(d / "changed.json")
+    complete = True
+    for name, summary, settings in (("fresh", before, point["settings"]), ("changed", after, changed_settings)):
+        problems = folder_problems(summary, settings, keys)
+        report["problems"] += [f"{pid} {name}: {p}" for p in problems]
+        complete = complete and "records missing or extra" not in problems
+        check = d / f"{name}-check.txt"
+        if not check.is_file() or check.read_text().strip() != "all run records agree":
+            report["problems"].append(f"{pid} {name}: record check failed")
+    if not complete:
+        return
+    fresh[pid] = before
+    tamper = load(d / "tamper.json")
+    report["tamper_files"].add(tamper.get("file"))
+    if not (tamper.get("detected") and tamper.get("restored_clean")):
+        report["problems"].append(f"{pid}: tamper test {tamper}")
+    expected = closure(SETTING_FIELDS[point["change"]["setting"]], children)
+    observed = {k for k in keys if before["jobs"][k]["run_id"] != after["jobs"][k]["run_id"]}
+    planned = set(load(d / "plan.json")["run"])
+    if not expected == observed == planned:
+        report["problems"].append(f"{pid}: reruns expected {sorted(expected)}, planned {sorted(planned)}, observed {sorted(observed)}")
+    for k in keys - observed:
+        if before["jobs"][k] != after["jobs"][k]:
+            report["problems"].append(f"{pid}: kept job {k} changed")
+    report["reruns"][point["change"]["setting"]].append((len(expected), len(observed)))
+    point["_times"] = times
+
+
 def main(results):
     grid = load(ROOT / "scale/grid.json")
     parents, children = graph()
     keys = set(parents)
-    found = {d.name: d for d in results.glob("*/out*/*") if (d / "times.txt").is_file()}
+    found = defaultdict(list)
+    for d in results.glob("*/out*/*"):
+        if (d / "times.txt").is_file():
+            found[d.name].append(d)
     report = {"points": len(grid["points"]), "points_found": len(found), "problems": [], "reruns": defaultdict(list),
               "tamper_files": set(), "distinct_outputs": {}}
+    report["problems"] += [f"{pid}: results in {len(ds)} folders" for pid, ds in found.items() if len(ds) > 1]
+    found = {pid: ds[0] for pid, ds in found.items() if len(ds) == 1}
     fresh = {}
     for point in grid["points"]:
         pid = point["id"]
         if pid not in found:
-            report["problems"].append(f"{pid}: no result")
+            report["problems"].append(f"{pid}: no single result")
             continue
-        d = found[pid]
-        times = dict(line.split(": ") for line in (d / "times.txt").read_text().split("\n") if line)
-        if times.get("fresh_exit") != "0" or times.get("changed_exit") != "0":
-            report["problems"].append(f"{pid}: run exit {times}")
-            continue
-        changed_settings = dict(point["settings"], **{point["change"]["setting"]: point["change"]["to"]})
-        before, after = load(d / "fresh.json"), load(d / "changed.json")
-        fresh[pid] = before
-        for name, summary, settings in (("fresh", before, point["settings"]), ("changed", after, changed_settings)):
-            report["problems"] += [f"{pid} {name}: {p}" for p in folder_problems(summary, settings, keys)]
-            if (d / f"{name}-check.txt").read_text().strip() != "all run records agree":
-                report["problems"].append(f"{pid} {name}: record check failed")
-        tamper = load(d / "tamper.json")
-        report["tamper_files"].add(tamper["file"])
-        if not (tamper["detected"] and tamper["restored_clean"]):
-            report["problems"].append(f"{pid}: tamper test {tamper}")
-        expected = closure(SETTING_FIELDS[point["change"]["setting"]], children)
-        observed = {k for k in keys if before["jobs"][k]["run_id"] != after["jobs"][k]["run_id"]}
-        planned = set(load(d / "plan.json")["run"])
-        if not expected == observed == planned:
-            report["problems"].append(f"{pid}: reruns expected {sorted(expected)}, planned {sorted(planned)}, observed {sorted(observed)}")
-        for k in keys - observed:
-            if before["jobs"][k] != after["jobs"][k]:
-                report["problems"].append(f"{pid}: kept job {k} changed")
-        report["reruns"][point["change"]["setting"]].append((len(expected), len(observed)))
-        point["_times"] = times
+        try:
+            check_point(point, found[pid], keys, children, report, fresh)
+        except ResultError as error:
+            report["problems"].append(f"{pid}: {error}")
+            fresh.pop(pid, None)
+            point.pop("_times", None)
+
     for point in grid["points"]:
         pid, nb = point["id"], point["neighbour"]
         if pid in found and nb in fresh and (found[pid] / "changed.json").is_file():
@@ -111,17 +141,27 @@ def main(results):
     for job in sorted(keys):
         upstream = closure([job], parents)
         relevant = [s for s, fields in SETTING_FIELDS.items() if upstream & set(fields)]
-        combos = {tuple(p["settings"][s] for s in relevant) for p in grid["points"] if p["id"] in fresh}
-        outputs = {fresh[p]["jobs"][job]["output_on_disk"] for p in fresh}
-        report["distinct_outputs"][job] = {"outputs": len(outputs), "setting_combinations": len(combos)}
-        if len(outputs) != len(combos):
-            report["problems"].append(f"{job}: {len(outputs)} distinct outputs for {len(combos)} setting combinations")
+        by_combination = defaultdict(set)
+        for p in grid["points"]:
+            if p["id"] in fresh:
+                by_combination[tuple(p["settings"][s] for s in relevant)].add(fresh[p["id"]]["jobs"][job]["output_on_disk"])
+        outputs = set().union(*by_combination.values()) if by_combination else set()
+        report["distinct_outputs"][job] = {"outputs": len(outputs), "setting_combinations": len(by_combination)}
+        # One output per combination of upstream settings (same settings, same bytes), and a
+        # different output for each combination (every upstream setting reaches the job).
+        if any(len(o) != 1 for o in by_combination.values()):
+            report["problems"].append(f"{job}: one combination of upstream settings gave different outputs")
+        if len(outputs) != len(by_combination):
+            report["problems"].append(f"{job}: {len(outputs)} distinct outputs for {len(by_combination)} setting combinations")
     timing = []
     for point in grid["points"]:
         if "_times" not in point:
             continue
         jobs = fresh[point["id"]]["jobs"].values()
-        inside = sum((j["calculation_seconds"] or 0) + (j["rendering_seconds"] or 0) for j in jobs)
+        if any(j["calculation_seconds"] is None or j["rendering_seconds"] is None for j in jobs):
+            report["problems"].append(f"{point['id']}: a process receipt is missing")
+            continue
+        inside = sum(j["calculation_seconds"] + j["rendering_seconds"] for j in jobs)
         wall = int(point["_times"]["fresh_ms"]) / 1000
         timing.append({"wall": wall, "inside_jobs": inside, "outside_per_job": (wall - inside) / len(keys),
                        "changed_wall": int(point["_times"]["changed_ms"]) / 1000})
@@ -142,6 +182,8 @@ def main(results):
         "distinct_computations": sum(v["outputs"] for v in report["distinct_outputs"].values()),
         "workflow_seconds": summary([t["wall"] for t in timing]),
         "inside_job_seconds_per_workflow": summary([t["inside_jobs"] for t in timing]),
+        # Upper bound: also holds child processes that keep no receipt (the first submission
+        # run before the QC return, image and software probes) and the coordinator's R start.
         "coordinator_seconds_per_job": summary([t["outside_per_job"] for t in timing]),
         "changed_workflow_seconds": summary([t["changed_wall"] for t in timing]),
         "grid_wall_minutes": round((max(stamps) - min(stamps)).total_seconds() / 60, 1) if stamps else None,

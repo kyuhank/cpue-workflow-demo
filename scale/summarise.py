@@ -1,8 +1,10 @@
 """Summarise one workflow output folder in a few kilobytes for the grid check.
 
 Keeps, per job: run label, recorded settings, the output checksum in the record
-and of the file on disk, the input checksums, and the calculation and report
-rendering times. Also keeps the workflow settings and record keys in state.json.
+and of the file on disk, the input checksums, and the times of the job's
+calculation and report processes from their receipts (process-inside-job.json,
+process-render.json; null when a receipt is missing). Also keeps the workflow
+settings and record keys in state.json.
 
     python3 scale/summarise.py FOLDER > summary.json
 """
@@ -13,8 +15,11 @@ import sys
 from pathlib import Path
 
 
-def seconds(process):
-    if not process or not process.get("started_at") or not process.get("finished_at"):
+def seconds(receipt):
+    if not receipt.is_file():
+        return None
+    process = json.loads(receipt.read_text())
+    if not process.get("started_at") or not process.get("finished_at"):
         return None
     start, end = (datetime.fromisoformat(process[key].replace("Z", "+00:00")) for key in ("started_at", "finished_at"))
     return (end - start).total_seconds()
@@ -27,8 +32,8 @@ def job_summary(folder, record):
         "output_recorded": record["outputs"]["output.json"],
         "output_on_disk": hashlib.sha256((folder / "output.json").read_bytes()).hexdigest(),
         "inputs": {producer: link["checksum"] for producer, link in record.get("inputs", {}).items()},
-        "calculation_seconds": seconds(record.get("execution", {}).get("calculation")),
-        "rendering_seconds": seconds(record.get("report_rendering", {}).get("process")),
+        "calculation_seconds": seconds(folder / "process-inside-job.json"),
+        "rendering_seconds": seconds(folder / "process-render.json"),
     }
 
 

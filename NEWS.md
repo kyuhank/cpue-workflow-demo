@@ -5,6 +5,10 @@
 - New workflow setting `effort_creep_b`: the effort creep that CPUE analysis B
   assumes (0, 0.005, 0.01 or 0.02 a year; default 0.01). It was fixed in code;
   a change now reruns CPUE B and the jobs that use index B only.
+  The live check sends only the settings the hosted service accepts and
+  expects the hosted coordinator to fill the rest from its defaults.
+- `scale/`: a scale test that runs the workflow at all 144 combinations of the
+  supplied settings and checks reruns, run records and a one-byte tamper.
 - Job reports read more like an analyst's notes (analysis repositories cpue
   f53975a, assessment ab61f8e, mse 5236021). CPUE notes give the lowest year
   and the last year's change, iterations and residual degrees of freedom.
