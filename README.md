@@ -1,6 +1,6 @@
 # Traceable CPUE Workflow
 
-[Open the demo](https://kyuhank.github.io/cpue-workflow-demo/) · [Offline copy, version 1.19.0](https://kyuhank.github.io/cpue-workflow-demo/downloads/fisheries-workflow-offline-1.19.0.zip)
+[Open the demo](https://kyuhank.github.io/cpue-workflow-demo/) · [Offline copy, version 1.20.0](https://kyuhank.github.io/cpue-workflow-demo/downloads/fisheries-workflow-offline-1.20.0.zip)
 
 This demo follows public longline catch and effort data through CPUE
 standardisation, stock assessment and management strategy evaluation (MSE). It

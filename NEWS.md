@@ -1,6 +1,6 @@
 # cpue-workflow-demo NEWS
 
-## Unreleased
+## 1.20.0 (2026-12-23)
 
 - Code layout: R lines wrapped at 120 characters in the coordinator and the
   analysis repositories; folder map in README; `scripts/README.md` lists every
