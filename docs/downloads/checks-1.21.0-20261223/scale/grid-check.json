@@ -1,0 +1,168 @@
+{
+ "points": 144,
+ "points_found": 144,
+ "problems": [],
+ "reruns": {
+  "last_year": {
+   "points": 29,
+   "expected": [
+    22
+   ],
+   "observed": [
+    22
+   ]
+  },
+  "min_hooks_a": {
+   "points": 29,
+   "expected": [
+    14
+   ],
+   "observed": [
+    14
+   ]
+  },
+  "effort_creep_b": {
+   "points": 29,
+   "expected": [
+    14
+   ],
+   "observed": [
+    14
+   ]
+  },
+  "growth_rate_2": {
+   "points": 29,
+   "expected": [
+    10
+   ],
+   "observed": [
+    10
+   ]
+  },
+  "mse_buffer": {
+   "points": 28,
+   "expected": [
+    3
+   ],
+   "observed": [
+    3
+   ]
+  }
+ },
+ "tamper_files": 121,
+ "distinct_outputs": {
+  "assessment_a1": {
+   "outputs": 4,
+   "setting_combinations": 4
+  },
+  "assessment_a2": {
+   "outputs": 12,
+   "setting_combinations": 12
+  },
+  "assessment_b1": {
+   "outputs": 8,
+   "setting_combinations": 8
+  },
+  "assessment_b2": {
+   "outputs": 24,
+   "setting_combinations": 24
+  },
+  "assessment_report": {
+   "outputs": 48,
+   "setting_combinations": 48
+  },
+  "assessment_summary": {
+   "outputs": 48,
+   "setting_combinations": 48
+  },
+  "cpue_a": {
+   "outputs": 4,
+   "setting_combinations": 4
+  },
+  "cpue_b": {
+   "outputs": 8,
+   "setting_combinations": 8
+  },
+  "cpue_report": {
+   "outputs": 16,
+   "setting_combinations": 16
+  },
+  "cpue_summary": {
+   "outputs": 16,
+   "setting_combinations": 16
+  },
+  "database": {
+   "outputs": 2,
+   "setting_combinations": 2
+  },
+  "extract": {
+   "outputs": 2,
+   "setting_combinations": 2
+  },
+  "mse_buffered": {
+   "outputs": 144,
+   "setting_combinations": 144
+  },
+  "mse_constant": {
+   "outputs": 48,
+   "setting_combinations": 48
+  },
+  "mse_index": {
+   "outputs": 48,
+   "setting_combinations": 48
+  },
+  "mse_prepare": {
+   "outputs": 48,
+   "setting_combinations": 48
+  },
+  "mse_report": {
+   "outputs": 144,
+   "setting_combinations": 144
+  },
+  "mse_summary": {
+   "outputs": 144,
+   "setting_combinations": 144
+  },
+  "prepare_a": {
+   "outputs": 4,
+   "setting_combinations": 4
+  },
+  "prepare_b": {
+   "outputs": 8,
+   "setting_combinations": 8
+  },
+  "qc": {
+   "outputs": 2,
+   "setting_combinations": 2
+  },
+  "submission": {
+   "outputs": 2,
+   "setting_combinations": 2
+  }
+ },
+ "jobs_per_workflow": 22,
+ "job_runs_fresh": 3168,
+ "job_runs_changed": 1824,
+ "distinct_computations": 784,
+ "workflow_seconds": {
+  "median": 149.35,
+  "min": 100.24,
+  "max": 283.92
+ },
+ "inside_job_seconds_per_workflow": {
+  "median": 102.68,
+  "min": 70.25,
+  "max": 194.18
+ },
+ "coordinator_seconds_per_job_upper_bound": {
+  "median": 2.12,
+  "min": 1.27,
+  "max": 4.11
+ },
+ "changed_workflow_seconds": {
+  "median": 88.14,
+  "min": 19.31,
+  "max": 297.05
+ },
+ "grid_wall_minutes": 27.7
+}

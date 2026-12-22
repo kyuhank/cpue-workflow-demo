@@ -1,0 +1,33 @@
+{
+  "changed": [
+    "cpue_b"
+  ],
+  "retained": [
+    "submission",
+    "qc",
+    "database",
+    "extract",
+    "cpue_a",
+    "prepare_a",
+    "assessment_a1",
+    "assessment_a2"
+  ],
+  "run": [
+    "cpue_b",
+    "cpue_summary",
+    "cpue_report",
+    "prepare_b",
+    "assessment_b1",
+    "assessment_b2",
+    "assessment_summary",
+    "assessment_report",
+    "mse_prepare",
+    "mse_constant",
+    "mse_index",
+    "mse_buffered",
+    "mse_summary",
+    "mse_report"
+  ],
+  "scope": "workflow",
+  "start": "mse_report"
+} 

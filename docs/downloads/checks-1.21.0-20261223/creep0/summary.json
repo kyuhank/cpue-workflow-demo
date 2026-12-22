@@ -1,0 +1,26 @@
+{
+ "B_over_K_last_year": {
+  "assessment_a1": {
+   "year": 2021,
+   "B_over_K": 0.5011
+  },
+  "assessment_a2": {
+   "year": 2021,
+   "B_over_K": 0.4949
+  },
+  "assessment_b1": {
+   "year": 2021,
+   "B_over_K": 0.4845
+  },
+  "assessment_b2": {
+   "year": 2021,
+   "B_over_K": 0.4792
+  }
+ },
+ "constant_catch_baseline_below_0.2": {
+  "Assessment A1": "3 of 20 trials",
+  "Assessment A2": "2 of 20 trials",
+  "Assessment B1": "5 of 20 trials",
+  "Assessment B2": "5 of 20 trials"
+ }
+}
