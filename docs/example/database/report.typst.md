@@ -109,7 +109,7 @@ The data analyst extracts the CPUE records with saved SQL.
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
 ```
 
-Saved files: report-data.json · record.json · [Code 15c995b0](https://github.com/kyuhank/cpue-workflow-cpue/commit/15c995b078dcfbf359390ddcf13ff0a87ef24b17) · [Workflow 1d5f0f69](https://github.com/kyuhank/cpue-workflow-demo/commit/1d5f0f69c89e1726e6918e69d077582c5865d990) · Image 95bed2c974a1.
+Saved files: report-data.json · record.json · [Code 15c995b0](https://github.com/kyuhank/cpue-workflow-cpue/commit/15c995b078dcfbf359390ddcf13ff0a87ef24b17) · [Workflow 108ccd92](https://github.com/kyuhank/cpue-workflow-demo/commit/108ccd92fc77929b51d60de646f4f1d9ad14284b) · Image 95bed2c974a1.
 
 Data: WCPFC/SPC public statistics. [WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [YB_WCPFC_2026-02-25.zip](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

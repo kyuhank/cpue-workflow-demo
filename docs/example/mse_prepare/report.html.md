@@ -159,7 +159,7 @@ The constant catch, index and buffered rules run on these trials.
 <footer class="report-record">
 ```
 
-[Saved results](report-data.json) · [Run record](record.json) · [Code b3c67c5f](https://github.com/kyuhank/cpue-workflow-mse/commit/b3c67c5f05a260bf3d1164c2b402ca4acfdeb31e) · [Workflow 1d5f0f69](https://github.com/kyuhank/cpue-workflow-demo/commit/1d5f0f69c89e1726e6918e69d077582c5865d990) · Image 95bed2c974a1.
+[Saved results](report-data.json) · [Run record](record.json) · [Code b3c67c5f](https://github.com/kyuhank/cpue-workflow-mse/commit/b3c67c5f05a260bf3d1164c2b402ca4acfdeb31e) · [Workflow 108ccd92](https://github.com/kyuhank/cpue-workflow-demo/commit/108ccd92fc77929b51d60de646f4f1d9ad14284b) · Image 95bed2c974a1.
 
 Data: WCPFC/SPC public statistics. [WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [YB_WCPFC_2026-02-25.zip](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 
