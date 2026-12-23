@@ -28,7 +28,7 @@ copies them into `components/`.
 
 To change an analysis, edit it in its own checkout, test it and commit it. Then
 update its pin in the coordinator and run `python3 scripts/pin-guide-links.py`,
-so the job guides link to the same commits.
+so the job guides link to the same commits (`make check` fails until they do).
 
 Each analysis repository can also run on its own:
 

@@ -54,6 +54,7 @@ compare:
 	exec Rscript --vanilla scripts/run-workflow.R "$$@"
 
 check:
+	@python3 scripts/pin-guide-links.py --check
 	@Rscript --vanilla tests-r/test-workflow.R
 	@Rscript --vanilla tests-r/test-qc-return.R
 	@Rscript --vanilla tests-r/test-inputs.R
