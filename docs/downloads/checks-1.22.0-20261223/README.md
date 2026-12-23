@@ -60,15 +60,15 @@ The 144 combinations of the supplied settings, as for 1.21.0: each point a
 separate 22-job workflow, run in full, then rerun from the last job after one
 setting was changed. Points ran in process mode, one worker per workflow, in
 18 batch jobs of two lanes split between two HTCondor clusters (coordinator
-commit fd908d6, which differs from the release only in job guide links, the
-guide link check and NEWS; results checked with `scale/check-grid.py` at
-5ebdb43).
+commit fd908d6, whose workflow code is that of the release; the release adds
+the guide links and their check, NEWS, and the rebuilt example, site and
+archive. Results checked with `scale/check-grid.py` at 5ebdb43).
 
 | Measure | Result |
 | --- | --- |
 | Workflows; job runs | 144; 3,168 full and 1,824 after a change |
 | Distinct computations | 784 (distinct output checksums over all jobs) |
-| Wall time of the grid | 52.6 min (36 lanes; jobs at the second cluster waited for machines) |
+| Wall time of the grid | 52.6 min (36 lanes in 18 batch jobs) |
 | Reruns after a change, expected = planned = observed at every point | last_year 22, min_hooks_a 14, effort_creep_b 14, growth_rate_2 10, mse_buffer 3 |
 | Kept jobs after a change | unchanged at every point |
 | Outputs after a change against a fresh run of the neighbouring point | equal, all 22 jobs at all 144 points |
@@ -79,9 +79,11 @@ guide link check and NEWS; results checked with `scale/check-grid.py` at
 | Job processes per job, median (range) | 5.7 s (2.9 to 15.8), mostly report rendering |
 | Coordinator time per job, median (range) | 2.7 s (1.4 to 6.2) |
 
-The times are longer than for 1.21.0 (149 s, 4.6 s and 2.1 s): report
-rendering with Quarto 1.11.10 took a median 3.8 s per job on the first cluster
-and 6.9 s on the second, against 3.2 s and 4.8 s with Quarto 1.9.37. The
+The times are longer than for 1.21.0 (149 s, 4.6 s and 2.1 s), mostly in
+report rendering: with Quarto 1.11.10 it took a median 3.8 s per job on one
+cluster and 6.9 s on the other, against 3.2 s and 4.8 s on the same clusters
+with Quarto 1.9.37 (`scale/job-times.py` on each version's
+`results.tar.gz`; per-job times in `scale/job-times.json`). The
 coordinator time per job is the workflow's wall time minus the times in the
 jobs' process receipts, divided by 22: an upper bound, as for 1.21.0.
 
@@ -108,6 +110,8 @@ place.
   information and the last lines of `make reproduce` in process mode.
 - `creep0/`: the setting, the plan, the 22 outputs and their summary.
 - `scale/grid-check.json`: the output of `scale/check-grid.py`.
+- `scale/job-times.py`, `scale/job-times.json`: per-job process times of the
+  full runs, overall and by group of batch jobs (one group per cluster).
 - `scale/results.tar.gz`: per point, the settings, plan, run summaries
   (checksums, recorded settings, process times), record checks, tamper test
   and times.
