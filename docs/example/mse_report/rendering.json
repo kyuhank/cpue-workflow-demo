@@ -1,6 +1,6 @@
 {
   "engine": "Quarto",
-  "version": "1.9.37",
+  "version": "1.11.10",
   "calculation": "R",
   "quarto_executed": true,
   "source": "jobs/mse_report/report.qmd",
@@ -15,21 +15,21 @@
   ],
   "view": "report.pdf",
   "pdf_engine": "Typst",
-  "pdf_engine_version": "typst 0.14.2 (b33de9de)",
+  "pdf_engine_version": "typst 0.15.1 (9dfd3a08)",
   "job": "mse_report",
   "timeout_seconds": 300,
   "input_sha256": {
-    "report-data.json": "d8b786649d835f77939bf7ca3ce4998512edd26def05934f5971e088f1123421"
+    "report-data.json": "ca6a78f323b509d2b7c0ff538bf986bdf80f61ca3c01387aef686052dc7d3e4c"
   },
   "presentation_source_sha256": "8cc683b51effc8840a7b36ae8e3b86367150532a8b00345136a389481fba77b5",
   "software": {
-    "R": "R version 4.6.0 (2026-04-24)",
-    "Quarto": "1.9.37",
-    "Typst": "typst 0.14.2 (b33de9de)",
-    "jsonlite": "2.0.0",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "Quarto": "1.11.10",
+    "Typst": "typst 0.15.1 (9dfd3a08)",
+    "jsonlite": "2.1.0",
     "knitr": "1.52",
-    "rmarkdown": "2.32",
-    "image": "ghcr.io/pacificcommunity/fisheries-workflow@sha256:9dea950a713b87daad728517138bcb664a151f0f5b44a1d5370623734a5bca9d"
+    "rmarkdown": "2.33",
+    "image": "ghcr.io/pacificcommunity/fisheries-workflow@sha256:95bed2c974a17ab026f63f973da2a71ecd18e3a79aa90a84e7b32dc6888b6e30"
   },
   "commands": [
     "quarto render report.qmd --to html --output report.html --no-clean",
@@ -50,17 +50,17 @@
     "report-view.R"
   ],
   "artifact_sha256": {
-    "report.html": "e2f6c092156cdfdfb2debb069a1ca8304cfe83c91371e9f0e7321887934d5129",
-    "report.pdf": "1490d59b74069d9f7a43e91654af84836b8df8be2651b99612dda1725726f834",
+    "report.html": "94110cc12fe9964b701b8aca007fdc4116ca29cea5f5ea67032eab8bf72c9aba",
+    "report.pdf": "6ba0352aee42f8d35b6147e111ad4c0383667fc2f6ccb075efb5c9b3a746787f",
     "report.qmd": "8cc683b51effc8840a7b36ae8e3b86367150532a8b00345136a389481fba77b5",
-    "report-data.json": "d8b786649d835f77939bf7ca3ce4998512edd26def05934f5971e088f1123421",
-    "report.typ": "e1c8d3d37f98ad5a4534872d73c2601835de965bba4690aab54a8f05bc6eb359",
-    "report.html.md": "089cb3936a38c0a687da8695cad873a42b087421e09aa81321f9960f04b4f8fe",
-    "report.typst.md": "ab3d049d7dc717eab312feac3c9bf594513e6593e5f0020cb610982055b98f01",
+    "report-data.json": "ca6a78f323b509d2b7c0ff538bf986bdf80f61ca3c01387aef686052dc7d3e4c",
+    "report.typ": "f3623b5a1246ecfc7ca205da7240f274e4adee4599e945b2c248758c97034d20",
+    "report.html.md": "5c63ecfd2b7e3bbc6214d89251bb121ee2ee4daac050c5876901eb366d935fd3",
+    "report.typst.md": "74054f3a39ca2e1b7c363d0bc5ef4efceca57942b19fb17705ccf191b707e1e6",
     "report_files/figure-html/unnamed-chunk-1-1.svg": "285671572208f4679600b21a0138685d7a01f139c3489cf42ba2c42db45f08ed",
     "report_files/figure-typst/unnamed-chunk-1-1.svg": "285671572208f4679600b21a0138685d7a01f139c3489cf42ba2c42db45f08ed",
-    "report-html.log": "98abd266646ada1e8e7973ced31629999b7d9feab9330ecfd3e53833ede0ce00",
-    "report-typst.log": "8e48dc5159695b544c75bac0cee43af4bfd7c1fc8edd005018077b3a5e9c5574",
+    "report-html.log": "897aa06c592a88db9320d9404f4535a9637a990aff86e3ffa58683952806b5b9",
+    "report-typst.log": "cdf8f8f149612e8d62fe64b6c7a91a207eb8d499046ae15153d781f80c77e001",
     "report-view.R": "b0b720c5980a31e896466b84e052b9f87f1188d6a3d323c3ff7450016f23678a"
   }
 }

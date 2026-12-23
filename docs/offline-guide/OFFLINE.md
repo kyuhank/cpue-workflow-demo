@@ -74,7 +74,7 @@ If you have no saved image copy, pull the image named in
 `runtime-catalogue.json` once while online. For the current saved example this is:
 
 ```sh
-docker pull ghcr.io/pacificcommunity/fisheries-workflow@sha256:9dea950a713b87daad728517138bcb664a151f0f5b44a1d5370623734a5bca9d
+docker pull ghcr.io/pacificcommunity/fisheries-workflow@sha256:95bed2c974a17ab026f63f973da2a71ecd18e3a79aa90a84e7b32dc6888b6e30
 ```
 
 If you saved the image earlier, load it instead:
@@ -154,13 +154,13 @@ An example submit file, using the extracted offline ZIP:
 
 ```
 universe                = docker
-docker_image            = ghcr.io/pacificcommunity/fisheries-workflow@sha256:9dea950a713b87daad728517138bcb664a151f0f5b44a1d5370623734a5bca9d
+docker_image            = ghcr.io/pacificcommunity/fisheries-workflow@sha256:95bed2c974a17ab026f63f973da2a71ecd18e3a79aa90a84e7b32dc6888b6e30
 executable              = run-on-cluster.sh
 transfer_input_files    = fisheries-workflow-offline.zip
 should_transfer_files   = YES
 when_to_transfer_output = ON_EXIT
 transfer_output_files   = offline-runs.tar.gz
-environment             = "PAPER_RUNTIME=process PAPER_RUNTIME_DECLARED_IMAGE=ghcr.io/pacificcommunity/fisheries-workflow@sha256:9dea950a713b87daad728517138bcb664a151f0f5b44a1d5370623734a5bca9d"
+environment             = "PAPER_RUNTIME=process PAPER_RUNTIME_DECLARED_IMAGE=ghcr.io/pacificcommunity/fisheries-workflow@sha256:95bed2c974a17ab026f63f973da2a71ecd18e3a79aa90a84e7b32dc6888b6e30"
 request_cpus            = 2
 request_memory          = 8GB
 request_disk            = 10GB

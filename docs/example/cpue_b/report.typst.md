@@ -129,7 +129,7 @@ Index B goes to Prepare inputs B and to the CPUE comparison.
 #set text(size: 7.5pt, fill: rgb("#7a8794"))
 ```
 
-Saved files: report-data.json · record.json · [Code f53975a3](https://github.com/kyuhank/cpue-workflow-cpue/commit/f53975a32435635583c6a9108e9d85502451be6f) · [Workflow 3ab18258](https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8) · Image 9dea950a713b.
+Saved files: report-data.json · record.json · [Code 15c995b0](https://github.com/kyuhank/cpue-workflow-cpue/commit/15c995b078dcfbf359390ddcf13ff0a87ef24b17) · [Workflow 1d5f0f69](https://github.com/kyuhank/cpue-workflow-demo/commit/1d5f0f69c89e1726e6918e69d077582c5865d990) · Image 95bed2c974a1.
 
 Data: WCPFC/SPC public statistics. [WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [YB_WCPFC_2026-02-25.zip](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

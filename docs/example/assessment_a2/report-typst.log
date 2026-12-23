@@ -14,11 +14,8 @@ processing file: report.qmd
   wrap: none
   citeproc: false
   toc: false
-  variables: {}
   
 [1mmetadata[22m
-  engines:
-    - path: /opt/quarto-1.9.37/share/extension-subtrees/julia-engine/_extensions/julia-engine/julia-engine.js
   lang: en-NZ
   knitr:
     opts_chunk:

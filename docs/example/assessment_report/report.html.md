@@ -71,7 +71,7 @@ th { font-weight: 600; color: #243649; border-bottom: 1px solid #8e9ba5; }
 
 
 ```{=html}
-<p class="demo-strip">Teaching example with public data; not management advice</p><header class="report-head kind-report"><h1>Albacore stock assessment with a teaching model</h1><p class="subtitle">Report to the MSE analysts</p><dl class="report-meta"><div><dt>Prepared by</dt><dd>Assessment analyst</dd></div><div><dt>Job</dt><dd>Assessment report</dd></div><div><dt>Run</dt><dd>Run 17 (round 1)</dd></div><div><dt>Data</dt><dd>2000–2021</dd></div><div><dt>Date</dt><dd>22 December 2026</dd></div></dl></header>
+<p class="demo-strip">Teaching example with public data; not management advice</p><header class="report-head kind-report"><h1>Albacore stock assessment with a teaching model</h1><p class="subtitle">Report to the MSE analysts</p><dl class="report-meta"><div><dt>Prepared by</dt><dd>Assessment analyst</dd></div><div><dt>Job</dt><dd>Assessment report</dd></div><div><dt>Run</dt><dd>Run 17 (round 1)</dd></div><div><dt>Data</dt><dd>2000–2021</dd></div><div><dt>Date</dt><dd>23 December 2026</dd></div></dl></header>
 ```
 
 
@@ -179,7 +179,7 @@ For each case, r, K, q and the biomass after the last catch. The MSE uses the fo
 <footer class="report-record">
 ```
 
-[Saved results](report-data.json) · [Run record](record.json) · [Code ab61f8e1](https://github.com/kyuhank/cpue-workflow-assessment/commit/ab61f8e1f2e78fd961eefc4126b9336d20544795) · [Workflow 3ab18258](https://github.com/kyuhank/cpue-workflow-demo/commit/3ab182584bc1809c4680dccabd0e3d4b6dbe09e8) · Image 9dea950a713b.
+[Saved results](report-data.json) · [Run record](record.json) · [Code 5dd070ca](https://github.com/kyuhank/cpue-workflow-assessment/commit/5dd070ca198378251c28fd6189c956d77f49c654) · [Workflow 1d5f0f69](https://github.com/kyuhank/cpue-workflow-demo/commit/1d5f0f69c89e1726e6918e69d077582c5865d990) · Image 95bed2c974a1.
 
 Data: WCPFC/SPC public statistics. [WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip](https://www.wcpfc.int/sites/default/files/2026-04/WCPFC_L_PUBLIC_BY_YY_QTR_FLAG.zip) · [YB_WCPFC_2026-02-25.zip](https://www.wcpfc.int/sites/default/files/2026-03/YB_WCPFC_2026-02-25.zip).
 

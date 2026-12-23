@@ -13,13 +13,10 @@ processing file: report.qmd
   wrap: none
   default-image-extension: png
   toc: false
-  variables: {}
   
 [1mmetadata[22m
   document-css: false
   lang: en-NZ
-  engines:
-    - path: /opt/quarto-1.9.37/share/extension-subtrees/julia-engine/_extensions/julia-engine/julia-engine.js
   knitr:
     opts_chunk:
       dev.args:
