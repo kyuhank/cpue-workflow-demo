@@ -12,6 +12,9 @@
   byte-identical to 1.21.0.
 - Checked with current coordinator packages: jsonlite 2.1.0, digest 0.6.39,
   DBI 1.4.0 and RSQLite 3.54.1 on R 4.6.2.
+- `make check` now fails when a job guide links to a commit other than the
+  pinned one (`scripts/pin-guide-links.py --check`); the guides had kept the
+  1.21.0 commits.
 
 ## 1.21.0 (2026-12-23)
 
