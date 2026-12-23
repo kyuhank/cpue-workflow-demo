@@ -31,7 +31,7 @@ From an extracted offline copy, get the software image once while online (or
 load a saved copy, see [OFFLINE.md](OFFLINE.md)), then rerun the saved jobs:
 
 ```sh
-docker pull ghcr.io/pacificcommunity/fisheries-workflow@sha256:9dea950a713b87daad728517138bcb664a151f0f5b44a1d5370623734a5bca9d
+docker pull ghcr.io/pacificcommunity/fisheries-workflow@sha256:95bed2c974a17ab026f63f973da2a71ecd18e3a79aa90a84e7b32dc6888b6e30
 make reproduce          # rerun the saved jobs and compare the outputs
 ```
 

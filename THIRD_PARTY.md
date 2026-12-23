@@ -14,7 +14,7 @@ The public [fisheries-workflow container](https://github.com/PacificCommunity/of
 provides R, RTMB, TMB, Quarto and the report dependencies. Its
 [build source and package lock](https://github.com/PacificCommunity/ofp-sam-docker-images/tree/main/fisheries-workflow)
 identify exact package archives and checksums. R and RTMB use GPL licences.
-Quarto uses the MIT licence (`/opt/quarto-1.9.37/share/COPYING.md` in the
+Quarto uses the MIT licence (`/opt/quarto-1.11.10/share/COPYING.md` in the
 image); the Pandoc and Typst programs it bundles keep their own licences.
 Other package licences are retained in their installed DESCRIPTION files and
 the image. Python and SQLite provide orchestration and
