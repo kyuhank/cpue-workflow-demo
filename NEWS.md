@@ -1,5 +1,18 @@
 # cpue-workflow-demo NEWS
 
+## 1.22.0 (2026-12-23)
+
+- Jobs run in `fisheries-workflow` v1.3
+  (`sha256:95bed2c974a17ab026f63f973da2a71ecd18e3a79aa90a84e7b32dc6888b6e30`):
+  R 4.6.2, RTMB 3.0, TMB 1.9.27, RcppEigen 0.5.0.1-1, Matrix 1.7-8,
+  jsonlite 2.1.0 and Quarto 1.11.10 (Typst 0.15.1), all current on
+  2026-12-23. Version 1.21.0 used v1.1 (R 4.6.0, RTMB 2.0, TMB 1.9.25,
+  Quarto 1.9.37). Analysis repositories: cpue 15c995b, assessment 5dd070c,
+  mse b3c67c5 (only `runtime.json` changed). All 22 `output.json` files are
+  byte-identical to 1.21.0.
+- Checked with current coordinator packages: jsonlite 2.1.0, digest 0.6.39,
+  DBI 1.4.0 and RSQLite 3.54.1 on R 4.6.2.
+
 ## 1.21.0 (2026-12-23)
 
 - New workflow setting `effort_creep_b`: the effort creep that CPUE analysis B
